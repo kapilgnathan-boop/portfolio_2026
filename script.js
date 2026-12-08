@@ -98,6 +98,14 @@ class AiseeHeroBackground {
     if (this.waves.length > 5) this.waves.shift();
   }
 
+  // A ripple from the centre of the MOVE IT word (it is drawn level with the
+  // character's middle).
+  rippleFromWord() {
+    const canvasBounds = this.canvas.getBoundingClientRect();
+    const characterBounds = this.character.getBoundingClientRect();
+    this.triggerRipple(canvasBounds.left + canvasBounds.width / 2, characterBounds.top + characterBounds.height / 2);
+  }
+
   setParallax(offsetX) {
     this.parallaxX = offsetX;
   }
@@ -576,7 +584,7 @@ if (hero && heroCharacter) {
 
   // Phones: a fixed pill above the character, styled like the desktop cursor tag.
   // In neutral mode it is a hint ("Drag to change mode"); in Factual (blue) and
-  // Creative (orange) it becomes a "Click to switch normal" button back to neutral.
+  // Creative (orange) it becomes a "Tap to switch back normal" button back to neutral.
   let modeHint = null;
   let modeHintLabel = null;
   const currentMode = () => modeControl?.dataset.mode ?? "neutral";
@@ -594,7 +602,13 @@ if (hero && heroCharacter) {
     modeHint.type = "button";
     modeHint.className = "hero-mode-hint";
     modeHint.addEventListener("click", () => {
-      if (currentMode() !== "neutral") selectMode("neutral");
+      if (currentMode() === "neutral") return;
+      selectMode("neutral");
+      // Once the page has faded back to normal, MOVE IT ripples out from its
+      // centre in two waves and settles.
+      const fade = reducedMotionPreference.matches ? 0 : 600;
+      window.setTimeout(() => aiseeHeroBackground?.rippleFromWord(), fade);
+      window.setTimeout(() => aiseeHeroBackground?.rippleFromWord(), fade + 260);
     });
     modeHint.innerHTML = '<span class="hero-mode-hint__arrow">←</span><span class="hero-mode-hint__label"></span><span class="hero-mode-hint__arrow">→</span>';
     modeHintLabel = modeHint.querySelector(".hero-mode-hint__label");
@@ -613,10 +627,10 @@ if (hero && heroCharacter) {
         setModeHint();
       } else {
         modeHint.removeAttribute("aria-hidden");
-        modeHint.setAttribute("aria-label", "Switch to normal mode");
+        modeHint.setAttribute("aria-label", "Switch back to normal mode");
         delete modeHint.dataset.direction;
         modeHint.classList.remove("is-armed");
-        modeHintLabel.textContent = "Click to switch normal";
+        modeHintLabel.textContent = "Tap to switch back normal";
       }
     };
     // Centre the hint in the gap above the character's cap or "I LIKE TO",

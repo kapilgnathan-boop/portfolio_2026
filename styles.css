@@ -6038,12 +6038,18 @@ html.has-dialog {
   display: none;
 }
 
-/* One width for every state (wide enough for "Release for creative mode"
-   with its arrows), text centred. */
+/* One width for every state, text centred. While a drag is armed only the
+   arrow pointing the way of the drag shows, so "Release for creative mode"
+   fits too. */
 .hero-mode-hint {
   justify-content: center;
-  width: 248px;
+  width: 224px;
   text-align: center;
+}
+
+.hero-mode-hint.is-armed[data-direction="left"] .hero-mode-hint__arrow:last-child,
+.hero-mode-hint.is-armed[data-direction="right"] .hero-mode-hint__arrow:first-child {
+  display: none;
 }
 
 .hero-mode-hint[data-mode="factual"]:active,
@@ -6054,4 +6060,16 @@ html.has-dialog {
 .hero-mode-hint:focus-visible {
   outline: 2px solid #050505;
   outline-offset: 3px;
+}
+
+/* Phones: social icons stacked vertically on the right of the first fold,
+   like desktop, their bottom level with the bottom of the brand logos. */
+@media (max-width: 760px) {
+  .social-links {
+    top: auto;
+    right: 20px;
+    bottom: 30px; /* level with the visible bottom of the logo labels */
+    flex-direction: column;
+    gap: 14px;
+  }
 }
