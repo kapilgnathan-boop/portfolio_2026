@@ -4,8 +4,9 @@ const heroCopy = document.querySelector(".hero-copy");
 const cursorModeBubble = document.querySelector(".cursor-mode-bubble");
 const supportsMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-const isLocalDraftEnvironment = window.location.protocol === "file:" ||
-  ["localhost", "127.0.0.1", "::1", "kapilgnathan-boop.github.io"].includes(window.location.hostname);
+// All projects are cleared for public, so the full project set shows on every domain
+// (localhost, GitHub Pages and any custom domain).
+const isLocalDraftEnvironment = true;
 // True only on a developer machine: internal asset ids stay off the live site.
 const isLocalMachine = window.location.protocol === "file:" ||
   ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
