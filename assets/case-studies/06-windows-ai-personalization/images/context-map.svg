@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1356 1044" width="1356" height="1044" font-family="Inter, sans-serif" role="img" aria-labelledby="context-map-title context-map-desc">
+<title id="context-map-title">Where personalization lives: ways to change the background</title>
+<desc id="context-map-desc">From the background settings, people choose Picture, Slideshow or Color. Picture paths are up to 3 levels deep: select from recent, browse, modify, or create with Copilot. Slideshow paths go up to 6 levels deep through a OneDrive memory, a OneDrive folder or a local folder, ending in a choice to replace the image, hide the source and keep the new one, or keep the modified image separate. Color is a single level.</desc>
+<rect x="56" y="124" width="1284" height="208" rx="16" fill="#fafafa" stroke="#ededed"/>
+<rect x="56" y="348" width="1284" height="532" rx="16" fill="#fafafa" stroke="#ededed"/>
+<rect x="56" y="896" width="1284" height="96" rx="16" fill="#fafafa" stroke="#ededed"/>
+<text x="24" y="44" font-size="12" font-weight="600" letter-spacing="1.4" fill="#656660">START</text>
+<text x="48" y="86" font-size="28" font-weight="800" letter-spacing="-0.6" fill="#050505">Land on settings to change background</text>
+<circle cx="30" cy="77" r="5" fill="#050505"/>
+<path d="M30 77V926Q30 940 44 940H80" fill="none" stroke="#050505" stroke-width="1.5"/>
+<path d="M30 214Q30 228 44 228H80" fill="none" stroke="#050505" stroke-width="1.5"/>
+<path d="M30 501.28125Q30 515.28125 44 515.28125H80" fill="none" stroke="#050505" stroke-width="1.5"/>
+<path d="M212 228C232 228 232 165 252 165" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<path d="M212 228C232 228 232 207 252 207" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<path d="M212 228C232 228 232 249 252 249" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<path d="M212 228C232 228 232 291 252 291" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<rect x="80" y="209" width="132" height="38" rx="19" fill="#050505"/>
+<text x="146" y="234" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Picture</text>
+<rect x="88.29787750244141" y="255" width="115.40424499511718" height="20" rx="10" fill="#ededed"/>
+<text x="146" y="269" text-anchor="middle" font-size="11" font-weight="600" letter-spacing="1.2" fill="#050505">3 LEVELS DEEP</text>
+<rect x="252" y="149" width="174.33204650878906" height="32" rx="16" fill="#ededed"/>
+<circle cx="267" cy="165" r="3.5" fill="#050505"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="280" y="170">Select from recent</tspan></text>
+<rect x="252" y="191" width="201.37789916992188" height="32" rx="16" fill="#ededed"/>
+<circle cx="267" cy="207" r="3.5" fill="#050505"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="280" y="212">Browse for new image</tspan></text>
+<path d="M493.1337585449219 249C513.1337585449219 249 513.1337585449219 249 533.1337585449219 249" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<rect x="252" y="233" width="241.13375854492188" height="32" rx="16" fill="#ffffff" stroke="#d7d7d7"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="266" y="254">Modify a recent or new image</tspan></text>
+<rect x="533.1337585449219" y="233" width="220.7120361328125" height="32" rx="16" fill="#ededed"/>
+<circle cx="548.1337585449219" cy="249" r="3.5" fill="#050505"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="561.1337585449219" y="254">Add new image to recent</tspan></text>
+<path d="M498.8867492675781 291C518.8867492675781 291 518.8867492675781 291 538.8867492675781 291" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<rect x="252" y="275" width="246.88674926757812" height="32" rx="16" fill="#ffffff" stroke="#d7d7d7"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="266" y="296">Create new image with Copilot</tspan></text>
+<rect x="538.8867492675781" y="275" width="220.7120361328125" height="32" rx="16" fill="#ededed"/>
+<circle cx="553.8867492675781" cy="291" r="3.5" fill="#050505"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="566.8867492675781" y="296">Add new image to recent</tspan></text>
+<path d="M212 515.28125C232 515.28125 232 389 252 389" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<path d="M212 515.28125C232 515.28125 232 641.5625 252 641.5625" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<rect x="80" y="496.28125" width="132" height="38" rx="19" fill="#050505"/>
+<text x="146" y="521.28125" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Slideshow</text>
+<rect x="88.27768249511719" y="542.28125" width="115.44463500976562" height="20" rx="10" fill="#d4ff5b"/>
+<text x="146" y="556.28125" text-anchor="middle" font-size="11" font-weight="600" letter-spacing="1.2" fill="#050505">6 LEVELS DEEP</text>
+<rect x="252" y="373" width="303.0359191894531" height="32" rx="16" fill="#ededed"/>
+<circle cx="267" cy="389" r="3.5" fill="#050505"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="280" y="394">Select from recent collection/photos</tspan></text>
+<path d="M390.4990234375 641.5625C410.4990234375 641.5625 410.4990234375 557.375 430.4990234375 557.375" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<path d="M390.4990234375 641.5625C410.4990234375 641.5625 410.4990234375 725.75 430.4990234375 725.75" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<rect x="252" y="625.5625" width="138.4990234375" height="32" rx="16" fill="#ffffff" stroke="#d7d7d7"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="266" y="646.5625">Select a source</tspan></text>
+<path d="M525.49560546875 557.375C545.49560546875 557.375 545.49560546875 479.75 565.49560546875 479.75" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<path d="M525.49560546875 557.375C545.49560546875 557.375 545.49560546875 635 565.49560546875 635" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<rect x="430.4990234375" y="541.375" width="94.99658203125" height="32" rx="16" fill="#ffffff" stroke="#d7d7d7"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="444.4990234375" y="562.375">OneDrive</tspan></text>
+<path d="M724.2299652099609 479.75C744.2299652099609 479.75 744.2299652099609 431 764.2299652099609 431" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<path d="M724.2299652099609 479.75C744.2299652099609 479.75 744.2299652099609 528.5 764.2299652099609 528.5" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<rect x="565.49560546875" y="463.75" width="158.73435974121094" height="32" rx="16" fill="#ffffff" stroke="#d7d7d7"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="579.49560546875" y="484.75">Choose a memory</tspan></text>
+<rect x="764.2299652099609" y="415" width="156.09169006347656" height="32" rx="16" fill="#ededed"/>
+<circle cx="779.2299652099609" cy="431" r="3.5" fill="#050505"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="792.2299652099609" y="436">Select an image</tspan></text>
+<path d="M990.8856353759766 528.5C1010.8856353759766 528.5 1010.8856353759766 473 1030.8856353759766 473" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<path d="M990.8856353759766 528.5C1010.8856353759766 528.5 1010.8856353759766 524 1030.8856353759766 524" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<path d="M990.8856353759766 528.5C1010.8856353759766 528.5 1010.8856353759766 584 1030.8856353759766 584" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<rect x="764.2299652099609" y="512.5" width="226.65567016601562" height="32" rx="16" fill="#ffffff" stroke="#d7d7d7"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="778.2299652099609" y="533.5">Select an image and modify</tspan></text>
+<rect x="1030.8856353759766" y="457" width="284.3415069580078" height="32" rx="16" fill="#ededed"/>
+<circle cx="1045.8856353759766" cy="473" r="3.5" fill="#050505"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="1058.8856353759766" y="478">Replace the image within memory</tspan></text>
+<rect x="1030.8856353759766" y="499" width="202.83041381835938" height="50" rx="16" fill="#ededed"/>
+<circle cx="1045.8856353759766" cy="524" r="3.5" fill="#050505"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="1058.8856353759766" y="519.5">Hide the source image</tspan><tspan x="1058.8856353759766" y="538.5">and keep new one</tspan></text>
+<rect x="1030.8856353759766" y="559" width="260.192138671875" height="50" rx="16" fill="#ededed"/>
+<circle cx="1045.8856353759766" cy="584" r="3.5" fill="#050505"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="1058.8856353759766" y="579.5">Keep modified image separate</tspan><tspan x="1058.8856353759766" y="598.5">from slideshow in pictures</tspan></text>
+<rect x="565.49560546875" y="619" width="316.7096862792969" height="32" rx="16" fill="#ededed"/>
+<circle cx="580.49560546875" cy="635" r="3.5" fill="#050505"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="593.49560546875" y="640">Choose a OneDrive folder with images</tspan></text>
+<path d="M497.1402282714844 725.75C517.1402282714844 725.75 517.1402282714844 725.75 537.1402282714844 725.75" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<rect x="430.4990234375" y="709.75" width="66.64120483398438" height="32" rx="16" fill="#ffffff" stroke="#d7d7d7"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="444.4990234375" y="730.75">Local</tspan></text>
+<path d="M716.6463165283203 725.75C736.6463165283203 725.75 736.6463165283203 677 756.6463165283203 677" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<path d="M716.6463165283203 725.75C736.6463165283203 725.75 736.6463165283203 774.5 756.6463165283203 774.5" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<rect x="537.1402282714844" y="709.75" width="179.50608825683594" height="32" rx="16" fill="#ffffff" stroke="#d7d7d7"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="551.1402282714844" y="730.75">Choose a local folder</tspan></text>
+<rect x="756.6463165283203" y="661" width="156.09169006347656" height="32" rx="16" fill="#ededed"/>
+<circle cx="771.6463165283203" cy="677" r="3.5" fill="#050505"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="784.6463165283203" y="682">Select an image</tspan></text>
+<path d="M970.508056640625 774.5C990.508056640625 774.5 990.508056640625 719 1010.508056640625 719" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<path d="M970.508056640625 774.5C990.508056640625 774.5 990.508056640625 770 1010.508056640625 770" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<path d="M970.508056640625 774.5C990.508056640625 774.5 990.508056640625 830 1010.508056640625 830" fill="none" stroke="#b6b5ad" stroke-width="1.25"/>
+<rect x="756.6463165283203" y="758.5" width="213.8617401123047" height="32" rx="16" fill="#ffffff" stroke="#d7d7d7"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="770.6463165283203" y="779.5">Select an image to modify</tspan></text>
+<rect x="1010.508056640625" y="703" width="297.23414611816406" height="32" rx="16" fill="#ededed"/>
+<circle cx="1025.508056640625" cy="719" r="3.5" fill="#050505"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="1038.508056640625" y="724">Replace the image within slideshow</tspan></text>
+<rect x="1010.508056640625" y="745" width="202.83041381835938" height="50" rx="16" fill="#ededed"/>
+<circle cx="1025.508056640625" cy="770" r="3.5" fill="#050505"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="1038.508056640625" y="765.5">Hide the source image</tspan><tspan x="1038.508056640625" y="784.5">and keep new one</tspan></text>
+<rect x="1010.508056640625" y="805" width="260.192138671875" height="50" rx="16" fill="#ededed"/>
+<circle cx="1025.508056640625" cy="830" r="3.5" fill="#050505"/>
+<text font-size="15" font-weight="500" fill="#242421"><tspan x="1038.508056640625" y="825.5">Keep modified image separate</tspan><tspan x="1038.508056640625" y="844.5">from slideshow in pictures</tspan></text>
+<rect x="80" y="921" width="132" height="38" rx="19" fill="#050505"/>
+<text x="146" y="946" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Color</text>
+<rect x="112.20811157226562" y="967" width="67.58377685546876" height="20" rx="10" fill="#ededed"/>
+<text x="146" y="981" text-anchor="middle" font-size="11" font-weight="600" letter-spacing="1.2" fill="#050505">1 LEVEL</text>
+<rect x="56" y="1008" width="34" height="18" rx="9" fill="#ffffff" stroke="#d7d7d7"/><text x="100" y="1022" font-size="12" font-weight="500" fill="#656660">Step</text>
+<rect x="146" y="1008" width="34" height="18" rx="9" fill="#ededed"/><circle cx="157" cy="1017" r="3" fill="#050505"/><text x="190" y="1022" font-size="12" font-weight="500" fill="#656660">End point</text>
+</svg>

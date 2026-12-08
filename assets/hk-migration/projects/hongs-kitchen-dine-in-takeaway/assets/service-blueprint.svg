@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1404 1033" width="1404" height="1033" font-family="Inter, sans-serif" role="img" aria-labelledby="bp-title bp-desc">
+<title id="bp-title">Service blueprint: Hong’s Kitchen dine-in and takeaway</title>
+<desc id="bp-desc">Seven stages from arriving to getting help, across what customers see, what they do, frontstage staff, backstage staff and kitchen, and supporting systems. Four design responses sit above the stages: ordering from the table across arriving and browsing, group ordering across ordering and paying, item-level visibility across preparing and serving, and diner control for changes and help. Pain points from research mark browsing (menu boards), ordering (groups losing track), serving (picking up the wrong order) and changes (queuing again). Handoffs connect the customer to the restaurant at ordering, tracking, pickup and help. Dine-in is served at the table; takeaway is collected at the counter.</desc>
+<text x="32" y="46" font-size="11" font-weight="600" letter-spacing="1.4" fill="#656660">SERVICE BLUEPRINT · DINE-IN AND TAKEAWAY</text>
+<text x="32" y="80" font-size="28" font-weight="800" letter-spacing="-0.5" fill="#050505">From the table to the handoff</text>
+<text x="32" y="154" font-size="11" font-weight="600" letter-spacing="1.4" fill="#656660">STAGES</text>
+<rect x="186" y="112" width="152" height="76" rx="14" fill="#00B5AD"/>
+<text x="200" y="134" font-size="11" font-weight="600" letter-spacing="1.2" fill="#063a37">01</text>
+<text font-size="15" font-weight="700" fill="#050505"><tspan x="200" y="155">Arrive</tspan></text>
+<path d="M342 145L348 150L342 155" fill="none" stroke="#050505" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="356" y="112" width="152" height="76" rx="14" fill="#00B5AD"/>
+<text x="370" y="134" font-size="11" font-weight="600" letter-spacing="1.2" fill="#063a37">02</text>
+<text font-size="15" font-weight="700" fill="#050505"><tspan x="370" y="155">Browse and</tspan><tspan x="370" y="174">choose</tspan></text>
+<path d="M512 145L518 150L512 155" fill="none" stroke="#050505" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="526" y="112" width="152" height="76" rx="14" fill="#00B5AD"/>
+<text x="540" y="134" font-size="11" font-weight="600" letter-spacing="1.2" fill="#063a37">03</text>
+<text font-size="15" font-weight="700" fill="#050505"><tspan x="540" y="155">Order</tspan></text>
+<path d="M682 145L688 150L682 155" fill="none" stroke="#050505" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="696" y="112" width="152" height="76" rx="14" fill="#00B5AD"/>
+<text x="710" y="134" font-size="11" font-weight="600" letter-spacing="1.2" fill="#063a37">04</text>
+<text font-size="15" font-weight="700" fill="#050505"><tspan x="710" y="155">Review and pay</tspan></text>
+<path d="M852 145L858 150L852 155" fill="none" stroke="#050505" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="866" y="112" width="152" height="76" rx="14" fill="#00B5AD"/>
+<text x="880" y="134" font-size="11" font-weight="600" letter-spacing="1.2" fill="#063a37">05</text>
+<text font-size="15" font-weight="700" fill="#050505"><tspan x="880" y="155">Prepare and</tspan><tspan x="880" y="174">track</tspan></text>
+<path d="M1022 145L1028 150L1022 155" fill="none" stroke="#050505" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1036" y="112" width="152" height="76" rx="14" fill="#00B5AD"/>
+<text x="1050" y="134" font-size="11" font-weight="600" letter-spacing="1.2" fill="#063a37">06</text>
+<text font-size="15" font-weight="700" fill="#050505"><tspan x="1050" y="155">Serve or pick up</tspan></text>
+<path d="M1192 145L1198 150L1192 155" fill="none" stroke="#050505" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1206" y="112" width="152" height="76" rx="14" fill="#00B5AD"/>
+<text x="1220" y="134" font-size="11" font-weight="600" letter-spacing="1.2" fill="#063a37">07</text>
+<text font-size="15" font-weight="700" fill="#050505"><tspan x="1220" y="155">Change or get</tspan><tspan x="1220" y="174">help</tspan></text>
+<text x="32" y="230" font-size="15" font-weight="700" fill="#050505">Design response</text>
+<rect x="186" y="206" width="322" height="38" rx="19" fill="#EF414B"/>
+<text x="200" y="230" font-size="14" font-weight="700" fill="#050505"><tspan font-size="11" letter-spacing="1.2" fill="#2e0306">01</tspan><tspan dx="8">Order from the table</tspan></text>
+<rect x="526" y="206" width="322" height="38" rx="19" fill="#EF414B"/>
+<text x="540" y="230" font-size="14" font-weight="700" fill="#050505"><tspan font-size="11" letter-spacing="1.2" fill="#2e0306">02</tspan><tspan dx="8">Group ordering</tspan></text>
+<rect x="866" y="206" width="322" height="38" rx="19" fill="#EF414B"/>
+<text x="880" y="230" font-size="14" font-weight="700" fill="#050505"><tspan font-size="11" letter-spacing="1.2" fill="#2e0306">03</tspan><tspan dx="8">Item-level visibility</tspan></text>
+<rect x="1206" y="206" width="152" height="38" rx="19" fill="#EF414B"/>
+<text x="1220" y="230" font-size="14" font-weight="700" fill="#050505"><tspan font-size="11" letter-spacing="1.2" fill="#2e0306">04</tspan><tspan dx="8">Diner control</tspan></text>
+<text x="32" y="296" font-size="15" font-weight="700" fill="#050505">Pain points</text>
+<text font-size="12" font-weight="500" fill="#656660"><tspan x="32" y="314">Heard in interviews</tspan><tspan x="32" y="329">and store visits</tspan></text>
+<rect x="356" y="258" width="142" height="84" rx="12" fill="#ffffff" stroke="#050505" stroke-width="1.25"/>
+<circle cx="373" cy="276" r="8" fill="#050505"/><text x="373" y="280" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">!</text>
+<text font-size="13" font-weight="500" fill="#242421"><tspan x="388" y="281">Menu boards</tspan><tspan x="388" y="297">are hard to</tspan><tspan x="388" y="313">browse in a</tspan><tspan x="388" y="329">queue</tspan></text>
+<rect x="526" y="258" width="142" height="68" rx="12" fill="#ffffff" stroke="#050505" stroke-width="1.25"/>
+<circle cx="543" cy="276" r="8" fill="#050505"/><text x="543" y="280" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">!</text>
+<text font-size="13" font-weight="500" fill="#242421"><tspan x="558" y="281">Groups lose</tspan><tspan x="558" y="297">track of who</tspan><tspan x="558" y="313">ordered what</tspan></text>
+<rect x="1036" y="258" width="142" height="84" rx="12" fill="#ffffff" stroke="#050505" stroke-width="1.25"/>
+<circle cx="1053" cy="276" r="8" fill="#050505"/><text x="1053" y="280" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">!</text>
+<text font-size="13" font-weight="500" fill="#242421"><tspan x="1068" y="281">“I ended up</tspan><tspan x="1068" y="297">picking up</tspan><tspan x="1068" y="313">someone else’s</tspan><tspan x="1068" y="329">order”</tspan></text>
+<rect x="1206" y="258" width="142" height="68" rx="12" fill="#ffffff" stroke="#050505" stroke-width="1.25"/>
+<circle cx="1223" cy="276" r="8" fill="#050505"/><text x="1223" y="280" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">!</text>
+<text font-size="13" font-weight="500" fill="#242421"><tspan x="1238" y="281">Queuing again</tspan><tspan x="1238" y="297">to add more</tspan><tspan x="1238" y="313">dishes</tspan></text>
+<text x="32" y="405" font-size="15" font-weight="700" fill="#050505">Evidence</text>
+<text font-size="12" font-weight="500" fill="#656660"><tspan x="32" y="423">What customers see</tspan><tspan x="32" y="438">and use</tspan></text>
+<rect x="186" y="380" width="142" height="40" rx="12" fill="#ededed"/>
+<text font-size="14" font-weight="500" fill="#242421"><tspan x="198" y="403">Table QR code</tspan></text>
+<rect x="356" y="380" width="142" height="58" rx="12" fill="#ededed"/>
+<text font-size="14" font-weight="500" fill="#242421"><tspan x="368" y="403">Menu on their</tspan><tspan x="368" y="421">own phone</tspan></text>
+<rect x="526" y="380" width="142" height="40" rx="12" fill="#ededed"/>
+<text font-size="14" font-weight="500" fill="#242421"><tspan x="538" y="403">Shared cart</tspan></text>
+<rect x="696" y="380" width="142" height="58" rx="12" fill="#ededed"/>
+<text font-size="14" font-weight="500" fill="#242421"><tspan x="708" y="403">Order summary</tspan><tspan x="708" y="421">and bill</tspan></text>
+<rect x="866" y="380" width="142" height="58" rx="12" fill="#ededed"/>
+<text font-size="14" font-weight="500" fill="#242421"><tspan x="878" y="403">Status for each</tspan><tspan x="878" y="421">dish</tspan></text>
+<rect x="1036" y="380" width="142" height="58" rx="12" fill="#ededed"/>
+<text font-size="14" font-weight="500" fill="#242421"><tspan x="1048" y="403">Table or pickup</tspan><tspan x="1048" y="421">counter</tspan></text>
+<rect x="1206" y="380" width="142" height="58" rx="12" fill="#ededed"/>
+<text font-size="14" font-weight="500" fill="#242421"><tspan x="1218" y="403">Edit and help</tspan><tspan x="1218" y="421">options</tspan></text>
+<rect x="20" y="456" width="1364" height="180" rx="14" fill="#fafafa"/>
+<text x="32" y="542" font-size="15" font-weight="700" fill="#050505">Customer</text>
+<text font-size="12" font-weight="500" fill="#656660"><tspan x="32" y="560">What customers do</tspan></text>
+<rect x="186" y="470" width="142" height="58" rx="12" fill="#ffffff" stroke="#050505" stroke-width="1.25"/>
+<text font-size="14" font-weight="500" fill="#050505"><tspan x="198" y="493">Scans to start or</tspan><tspan x="198" y="511">join a group</tspan></text>
+<rect x="356" y="470" width="142" height="76" rx="12" fill="#ffffff" stroke="#050505" stroke-width="1.25"/>
+<text font-size="14" font-weight="500" fill="#050505"><tspan x="368" y="493">Browses and</tspan><tspan x="368" y="511">shortlists without</tspan><tspan x="368" y="529">pressure</tspan></text>
+<rect x="526" y="470" width="142" height="94" rx="12" fill="#ffffff" stroke="#050505" stroke-width="1.25"/>
+<text font-size="14" font-weight="500" fill="#050505"><tspan x="538" y="493">Adds own and</tspan><tspan x="538" y="511">shared dishes,</tspan><tspan x="538" y="529">picks when each</tspan><tspan x="538" y="547">is served</tspan></text>
+<rect x="696" y="470" width="142" height="76" rx="12" fill="#ffffff" stroke="#050505" stroke-width="1.25"/>
+<text font-size="14" font-weight="500" fill="#050505"><tspan x="708" y="493">Reviews the</tspan><tspan x="708" y="511">combined order,</tspan><tspan x="708" y="529">pays now or later</tspan></text>
+<rect x="866" y="470" width="142" height="76" rx="12" fill="#ffffff" stroke="#050505" stroke-width="1.25"/>
+<text font-size="14" font-weight="500" fill="#050505"><tspan x="878" y="493">Follows each</tspan><tspan x="878" y="511">dish as it</tspan><tspan x="878" y="529">progresses</tspan></text>
+<rect x="1036" y="470" width="142" height="72" rx="12" fill="#ffffff" stroke="#050505" stroke-width="1.25"/>
+<text x="1048" y="492" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#656660">DINE-IN</text>
+<text font-size="14" font-weight="500" fill="#050505"><tspan x="1048" y="507">Served at the</tspan><tspan x="1048" y="525">table</tspan></text>
+<rect x="1036" y="550" width="142" height="72" rx="12" fill="#ffffff" stroke="#050505" stroke-width="1.25"/>
+<text x="1048" y="572" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#656660">TAKEAWAY</text>
+<text font-size="14" font-weight="500" fill="#050505"><tspan x="1048" y="587">Collects at the</tspan><tspan x="1048" y="605">counter</tspan></text>
+<rect x="1206" y="470" width="142" height="76" rx="12" fill="#ffffff" stroke="#050505" stroke-width="1.25"/>
+<text font-size="14" font-weight="500" fill="#050505"><tspan x="1218" y="493">Adds or cancels</tspan><tspan x="1218" y="511">dishes, or asks</tspan><tspan x="1218" y="529">for help</tspan></text>
+<line x1="32" y1="638" x2="1372" y2="638" stroke="#9a9a92" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="32" y="631" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#8a8a82">LINE OF INTERACTION</text>
+<text x="32" y="698" font-size="15" font-weight="700" fill="#050505">Frontstage</text>
+<text font-size="12" font-weight="500" fill="#656660"><tspan x="32" y="716">Staff the customer</tspan><tspan x="32" y="731">sees</tspan></text>
+<line x1="249" y1="702" x2="265" y2="702" stroke="#d2d2cb" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="419" y1="702" x2="435" y2="702" stroke="#d2d2cb" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="589" y1="702" x2="605" y2="702" stroke="#d2d2cb" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="759" y1="702" x2="775" y2="702" stroke="#d2d2cb" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="929" y1="702" x2="945" y2="702" stroke="#d2d2cb" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1036" y="655" width="142" height="94" rx="12" fill="#ffffff" stroke="#d7d7d7"/>
+<text font-size="14" font-weight="500" fill="#242421"><tspan x="1048" y="678">Serves at the</tspan><tspan x="1048" y="696">table or hands</tspan><tspan x="1048" y="714">over at the</tspan><tspan x="1048" y="732">counter</tspan></text>
+<rect x="1206" y="655" width="142" height="58" rx="12" fill="#ffffff" stroke="#d7d7d7"/>
+<text font-size="14" font-weight="500" fill="#242421"><tspan x="1218" y="678">Comes to the</tspan><tspan x="1218" y="696">table to help</tspan></text>
+<line x1="32" y1="765" x2="1372" y2="765" stroke="#9a9a92" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="32" y="758" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#8a8a82">LINE OF VISIBILITY</text>
+<text x="32" y="816" font-size="15" font-weight="700" fill="#050505">Backstage</text>
+<text font-size="12" font-weight="500" fill="#656660"><tspan x="32" y="834">Staff and kitchen, out</tspan><tspan x="32" y="849">of sight</tspan></text>
+<line x1="249" y1="820" x2="265" y2="820" stroke="#d2d2cb" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="419" y1="820" x2="435" y2="820" stroke="#d2d2cb" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="526" y="782" width="142" height="58" rx="12" fill="#ffffff" stroke="#d7d7d7"/>
+<text font-size="14" font-weight="500" fill="#242421"><tspan x="538" y="805">Receives the</tspan><tspan x="538" y="823">combined order</tspan></text>
+<line x1="759" y1="820" x2="775" y2="820" stroke="#d2d2cb" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="866" y="782" width="142" height="76" rx="12" fill="#ffffff" stroke="#d7d7d7"/>
+<text font-size="14" font-weight="500" fill="#242421"><tspan x="878" y="805">Kitchen prepares</tspan><tspan x="878" y="823">dishes on their</tspan><tspan x="878" y="841">own timing</tspan></text>
+<rect x="1036" y="782" width="142" height="58" rx="12" fill="#ffffff" stroke="#d7d7d7"/>
+<text font-size="14" font-weight="500" fill="#242421"><tspan x="1048" y="805">Sends a pickup</tspan><tspan x="1048" y="823">alert</tspan></text>
+<rect x="1206" y="782" width="142" height="58" rx="12" fill="#ffffff" stroke="#d7d7d7"/>
+<text font-size="14" font-weight="500" fill="#242421"><tspan x="1218" y="805">Updates the</tspan><tspan x="1218" y="823">order</tspan></text>
+<line x1="32" y1="874" x2="1372" y2="874" stroke="#9a9a92" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="32" y="867" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#8a8a82">LINE OF INTERNAL INTERACTION</text>
+<text x="32" y="916" font-size="15" font-weight="700" fill="#050505">Support</text>
+<text font-size="12" font-weight="500" fill="#656660"><tspan x="32" y="934">Systems, shown as</tspan><tspan x="32" y="949">concepts</tspan></text>
+<line x1="249" y1="920" x2="265" y2="920" stroke="#d2d2cb" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="356" y="891" width="142" height="58" rx="12" fill="#ffffff" stroke="#b6b5ad" stroke-dasharray="4 3"/>
+<text font-size="14" font-weight="500" fill="#656660"><tspan x="368" y="914">Menu and</tspan><tspan x="368" y="932">availability</tspan></text>
+<rect x="526" y="891" width="142" height="40" rx="12" fill="#ffffff" stroke="#b6b5ad" stroke-dasharray="4 3"/>
+<text font-size="14" font-weight="500" fill="#656660"><tspan x="538" y="914">Order intake</tspan></text>
+<rect x="696" y="891" width="142" height="40" rx="12" fill="#ffffff" stroke="#b6b5ad" stroke-dasharray="4 3"/>
+<text font-size="14" font-weight="500" fill="#656660"><tspan x="708" y="914">Payment</tspan></text>
+<rect x="866" y="891" width="142" height="58" rx="12" fill="#ffffff" stroke="#b6b5ad" stroke-dasharray="4 3"/>
+<text font-size="14" font-weight="500" fill="#656660"><tspan x="878" y="914">Status for each</tspan><tspan x="878" y="932">dish</tspan></text>
+<rect x="1036" y="891" width="142" height="40" rx="12" fill="#ffffff" stroke="#b6b5ad" stroke-dasharray="4 3"/>
+<text font-size="14" font-weight="500" fill="#656660"><tspan x="1048" y="914">Notifications</tspan></text>
+<rect x="1206" y="891" width="142" height="40" rx="12" fill="#ffffff" stroke="#b6b5ad" stroke-dasharray="4 3"/>
+<text font-size="14" font-weight="500" fill="#656660"><tspan x="1218" y="914">Order changes</tspan></text>
+<defs><marker id="bp-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#050505"/></marker></defs>
+<path d="M498 920H510V409H500" fill="none" stroke="#050505" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#bp-arrow)"/>
+<circle cx="498" cy="920" r="2.5" fill="#050505"/>
+<path d="M668 517H680V811H670" fill="none" stroke="#050505" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#bp-arrow)"/>
+<circle cx="668" cy="517" r="2.5" fill="#050505"/>
+<path d="M1008 920H1020V508H1010" fill="none" stroke="#050505" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#bp-arrow)"/>
+<circle cx="1008" cy="920" r="2.5" fill="#050505"/>
+<path d="M1178 811H1190V586H1180" fill="none" stroke="#050505" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#bp-arrow)"/>
+<circle cx="1178" cy="811" r="2.5" fill="#050505"/>
+<path d="M1348 508H1360V684H1350" fill="none" stroke="#050505" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#bp-arrow)"/>
+<circle cx="1348" cy="508" r="2.5" fill="#050505"/>
+<rect x="32" y="990" width="32" height="18" rx="9" fill="#EF414B"/>
+<text x="74" y="1003" font-size="12" font-weight="500" fill="#656660">Design response</text>
+<rect x="200.35914611816406" y="990" width="32" height="18" rx="9" fill="#ffffff" stroke="#050505" stroke-width="1.25"/>
+<circle cx="210.35914611816406" cy="999" r="5" fill="#050505"/>
+<text x="242.35914611816406" y="1003" font-size="12" font-weight="500" fill="#656660">Pain point from research</text>
+<rect x="412.9704132080078" y="990" width="32" height="18" rx="9" fill="#ffffff" stroke="#b6b5ad" stroke-dasharray="4 3"/>
+<text x="454.9704132080078" y="1003" font-size="12" font-weight="500" fill="#656660">Conceptual system, not a confirmed integration</text>
+<path d="M757.8327484130859 999H785.8327484130859" stroke="#050505" stroke-width="1.25" marker-end="url(#bp-arrow)"/>
+<text x="799.8327484130859" y="1003" font-size="12" font-weight="500" fill="#656660">Handoff</text>
+<line x1="876.0926818847656" y1="999" x2="908.0926818847656" y2="999" stroke="#9a9a92" stroke-dasharray="6 5"/>
+<text x="918.0926818847656" y="1003" font-size="12" font-weight="500" fill="#656660">Blueprint line</text>
+</svg>
