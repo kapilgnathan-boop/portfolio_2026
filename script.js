@@ -574,12 +574,14 @@ if (hero && heroCharacter) {
   let glideFrame = 0;
   let suppressTapUntil = 0;
 
-  // Phones: a fixed hint above the character, styled like the desktop cursor tag.
-  // Neutral mode only, since that is when a drag can change the mode.
+  // Phones: a fixed pill above the character, styled like the desktop cursor tag.
+  // In neutral mode it is a hint ("Drag to change mode"); in Factual (blue) and
+  // Creative (orange) it becomes a button that brings the page back to neutral.
   let modeHint = null;
   let modeHintLabel = null;
+  const currentMode = () => modeControl?.dataset.mode ?? "neutral";
   const setModeHint = (direction = "", armed = false) => {
-    if (!modeHint) return;
+    if (!modeHint || currentMode() !== "neutral") return;
     if (direction) modeHint.dataset.direction = direction;
     else delete modeHint.dataset.direction;
     modeHint.classList.toggle("is-armed", armed);
@@ -588,15 +590,34 @@ if (hero && heroCharacter) {
       : "Drag to change mode";
   };
   if (!supportsMouse) {
-    modeHint = document.createElement("p");
+    modeHint = document.createElement("button");
+    modeHint.type = "button";
     modeHint.className = "hero-mode-hint";
-    modeHint.setAttribute("aria-hidden", "true");
+    modeHint.addEventListener("click", () => {
+      if (currentMode() !== "neutral") selectMode("neutral");
+    });
     modeHint.innerHTML = '<span class="hero-mode-hint__arrow">←</span><span class="hero-mode-hint__label"></span><span class="hero-mode-hint__arrow">→</span>';
     modeHintLabel = modeHint.querySelector(".hero-mode-hint__label");
     setModeHint();
     hero.append(modeHint);
     const syncModeHint = () => {
-      modeHint.hidden = (modeControl?.dataset.mode ?? "neutral") !== "neutral";
+      const mode = currentMode();
+      const isNeutral = mode === "neutral";
+      modeHint.dataset.mode = mode;
+      // Neutral: a decorative hint the finger drags straight through.
+      // Factual / Creative: a real, tappable "back to neutral" button.
+      modeHint.tabIndex = isNeutral ? -1 : 0;
+      if (isNeutral) {
+        modeHint.setAttribute("aria-hidden", "true");
+        modeHint.removeAttribute("aria-label");
+        setModeHint();
+      } else {
+        modeHint.removeAttribute("aria-hidden");
+        modeHint.setAttribute("aria-label", "Get back to normal mode");
+        delete modeHint.dataset.direction;
+        modeHint.classList.remove("is-armed");
+        modeHintLabel.textContent = "Get back to normal";
+      }
     };
     // Centre the hint in the gap above the character's cap or "I LIKE TO",
     // whichever is higher (on short phones the words sit below the character).

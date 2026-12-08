@@ -6007,3 +6007,44 @@ html.has-dialog {
     scroll-margin-top: 0;
   }
 }
+
+/* Phones: in Factual and Creative the mode pill stays, as a "Get back to
+   normal" button in the mode's colour (blue / orange), with one arrow
+   pointing back towards the centre. In neutral it stays a hint that a
+   drag passes straight through. */
+.hero-mode-hint {
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  transition: background-color 540ms ease, transform 200ms ease;
+}
+
+.hero-mode-hint[data-mode="factual"],
+.hero-mode-hint[data-mode="creative"] {
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-mode-hint[data-mode="factual"] {
+  background: #00aee8;
+}
+
+.hero-mode-hint[data-mode="creative"] {
+  background: #ff7b21;
+}
+
+.hero-mode-hint[data-mode="factual"] .hero-mode-hint__arrow:first-child,
+.hero-mode-hint[data-mode="creative"] .hero-mode-hint__arrow:last-child {
+  display: none;
+}
+
+.hero-mode-hint[data-mode="factual"]:active,
+.hero-mode-hint[data-mode="creative"]:active {
+  transform: translateX(-50%) scale(0.96);
+}
+
+.hero-mode-hint:focus-visible {
+  outline: 2px solid #050505;
+  outline-offset: 3px;
+}
