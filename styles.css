@@ -5745,3 +5745,65 @@ html.has-dialog {
     animation: none;
   }
 }
+
+/* Quick preview actions: Next project always on the left; the full case study,
+   when there is one, on the right as the primary (black) button. Phones stack them
+   full width with the case study first. */
+.sc-actions {
+  justify-content: flex-start;
+}
+
+.sc-actions .sc-next {
+  order: -1;
+}
+
+.sc-actions .sc-cta--primary {
+  margin-left: auto;
+}
+
+.sc-cta--primary {
+  border-color: #050505;
+  background: #050505;
+  color: #ffffff;
+}
+
+.sc-cta--primary:hover {
+  border-color: #2b2b2b;
+  background: #2b2b2b;
+  color: #ffffff;
+}
+
+.sc-cta:focus-visible {
+  outline: 2px solid #050505;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .sc-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sc-actions .sc-next {
+    order: 0;
+  }
+
+  .sc-actions .sc-cta--primary {
+    order: -1;
+    margin-left: 0;
+  }
+
+  .sc-actions .sc-cta {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .sc-actions .sc-cta__arrow {
+    margin-left: auto;
+    padding-left: 12px;
+  }
+
+  .sc-next__label {
+    white-space: nowrap;
+  }
+}
