@@ -6008,9 +6008,8 @@ html.has-dialog {
   }
 }
 
-/* Phones: in Factual and Creative the mode pill stays, as a "Get back to
-   normal" button in the mode's colour (blue / orange), with one arrow
-   pointing back towards the centre. In neutral it stays a hint that a
+/* Phones: in Factual and Creative the mode pill stays, as a "Click to
+   switch normal" button in the mode's colour (blue / orange), no arrows. In neutral it stays a hint that a
    drag passes straight through. */
 .hero-mode-hint {
   border: 0;
@@ -6034,9 +6033,17 @@ html.has-dialog {
   background: #ff7b21;
 }
 
-.hero-mode-hint[data-mode="factual"] .hero-mode-hint__arrow:first-child,
-.hero-mode-hint[data-mode="creative"] .hero-mode-hint__arrow:last-child {
+.hero-mode-hint[data-mode="factual"] .hero-mode-hint__arrow,
+.hero-mode-hint[data-mode="creative"] .hero-mode-hint__arrow {
   display: none;
+}
+
+/* One width for every state (wide enough for "Release for creative mode"
+   with its arrows), text centred. */
+.hero-mode-hint {
+  justify-content: center;
+  width: 248px;
+  text-align: center;
 }
 
 .hero-mode-hint[data-mode="factual"]:active,

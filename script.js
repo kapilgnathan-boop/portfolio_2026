@@ -576,7 +576,7 @@ if (hero && heroCharacter) {
 
   // Phones: a fixed pill above the character, styled like the desktop cursor tag.
   // In neutral mode it is a hint ("Drag to change mode"); in Factual (blue) and
-  // Creative (orange) it becomes a button that brings the page back to neutral.
+  // Creative (orange) it becomes a "Click to switch normal" button back to neutral.
   let modeHint = null;
   let modeHintLabel = null;
   const currentMode = () => modeControl?.dataset.mode ?? "neutral";
@@ -613,10 +613,10 @@ if (hero && heroCharacter) {
         setModeHint();
       } else {
         modeHint.removeAttribute("aria-hidden");
-        modeHint.setAttribute("aria-label", "Get back to normal mode");
+        modeHint.setAttribute("aria-label", "Switch to normal mode");
         delete modeHint.dataset.direction;
         modeHint.classList.remove("is-armed");
-        modeHintLabel.textContent = "Get back to normal";
+        modeHintLabel.textContent = "Click to switch normal";
       }
     };
     // Centre the hint in the gap above the character's cap or "I LIKE TO",
