@@ -5652,9 +5652,21 @@ html.has-dialog {
   }
 }
 
-/* Narrow phones: scale the toggle down so it keeps clear of KG. */
+/* Nav links never squeeze below their text (overflow: hidden would clip it). */
+@media (max-width: 760px) {
+  .main-nav a {
+    flex-shrink: 0;
+  }
+}
+
+/* Narrow phones: scale the toggle down so it keeps clear of KG, and tighten
+   the nav gaps so all five links fit (text is ~210px; 320px phones have 280px). */
 @media (max-width: 360px) {
   .mode-control {
     transform: scale(0.86);
+  }
+
+  .main-nav {
+    gap: 14px;
   }
 }
