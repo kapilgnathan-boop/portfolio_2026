@@ -376,19 +376,21 @@ const factualRightFrames = Array.from({ length: frameCount }, (_, index) => {
   return nearestFrame.source;
 });
 
+// The frames are served as WebP copies of the PNG sources (about a tenth of the size).
+const asWebp = (source) => source.replace(/\.png$/, ".webp");
 const characterSets = {
   factual: {
-    neutral: "assets/Factual Character/neutral_eid.png",
+    neutral: "assets/Factual Character/neutral_eid.webp",
     frames: {
-      left: factualLeftFrames,
-      right: factualRightFrames,
+      left: factualLeftFrames.map(asWebp),
+      right: factualRightFrames.map(asWebp),
     },
   },
   creative: {
-    neutral: "assets/character/neutral.png?v=20261125",
+    neutral: "assets/character/neutral.webp",
     frames: {
-      left: Array.from({ length: frameCount }, (_, index) => framePath("left-turn", index)),
-      right: Array.from({ length: frameCount }, (_, index) => framePath("right-turn", index)),
+      left: Array.from({ length: frameCount }, (_, index) => asWebp(framePath("left-turn", index))),
+      right: Array.from({ length: frameCount }, (_, index) => asWebp(framePath("right-turn", index))),
     },
   },
 };
@@ -475,12 +477,31 @@ modeButtons.forEach((button) => {
   });
 });
 
-Object.values(characterSets)
-  .flatMap(({ neutral, frames }) => [neutral, ...Object.values(frames).flat()])
-  .forEach((source) => {
-    const image = new Image();
-    image.src = source;
+// Preload every frame, neutrals first, then outwards from the centre on both sides,
+// so the frames needed for small turns arrive first. Only frames that have finished
+// loading are shown; until then the turn holds the nearest loaded frame.
+const readyFrames = new Set();
+const keptFrames = [];
+const preloadFrame = (source) => {
+  if (keptFrames.some((image) => image.dataset.source === source)) return;
+  const image = new Image();
+  image.dataset.source = source;
+  image.decoding = "async";
+  image.addEventListener("load", () => {
+    const markReady = () => readyFrames.add(source);
+    if (image.decode) image.decode().then(markReady, markReady);
+    else markReady();
+  }, { once: true });
+  image.src = source;
+  keptFrames.push(image);
+};
+Object.values(characterSets).forEach(({ neutral }) => preloadFrame(neutral));
+for (let index = 1; index < frameCount; index += 1) {
+  Object.values(characterSets).forEach(({ frames }) => {
+    preloadFrame(frames.left[index]);
+    preloadFrame(frames.right[index]);
   });
+}
 
 // The character turns towards a pointer's horizontal position over the hero.
 // Mouse: follows the cursor. Touch: follows a sideways drag, then glides back.
@@ -495,7 +516,11 @@ const heroCharacterFor = (direction) => {
 const showTurn = (direction, index) => {
   heroTurn = { direction, index };
   const character = heroCharacterFor(direction);
-  showFrame(index === 0 ? character.neutral : character.frames[direction][index]);
+  const frames = character.frames[direction];
+  // Step back towards the centre until a loaded frame is found.
+  let shown = index;
+  while (shown > 0 && !readyFrames.has(frames[shown])) shown -= 1;
+  showFrame(shown === 0 ? character.neutral : frames[shown]);
 };
 
 const turnHeroTo = (clientX) => {
