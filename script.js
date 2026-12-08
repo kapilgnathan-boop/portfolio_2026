@@ -1637,6 +1637,20 @@ if (projectDeck && projectCounter) {
   deckDots?.querySelectorAll("[data-deck-dot]").forEach((dot) => {
     dot.addEventListener("click", () => setCurrentProject(Number(dot.dataset.deckDot)));
   });
+  // A dial-like haptic tick each time a new card reaches the front, on phones
+  // that allow it (Android; iPhone browsers ignore it). Only after the visitor
+  // has touched the page, never under Reduce Motion, and at most one tick
+  // every 45 ms so a fast flick reads as quick clicks, not a buzz.
+  let lastTick = 0;
+  const dialTick = () => {
+    if (!("vibrate" in navigator) || reduceMotion.matches) return;
+    if (!window.matchMedia("(max-width: 760px)").matches) return;
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+    const now = performance.now();
+    if (now - lastTick < 45) return;
+    lastTick = now;
+    navigator.vibrate(10);
+  };
   // Ripple each time a new card reaches the front, whatever moved it.
   const watchFront = new MutationObserver(() => {
     if (shownProject === lastFront) return;
@@ -1645,6 +1659,7 @@ if (projectDeck && projectCounter) {
     if (step < -projectCount / 2) step += projectCount;
     lastFront = shownProject;
     pulseDots(Math.sign(step));
+    dialTick();
   });
   watchFront.observe(projectCounter, { childList: true });
 
