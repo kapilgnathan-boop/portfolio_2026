@@ -481,50 +481,164 @@ Object.values(characterSets)
     image.src = source;
   });
 
+// The character turns towards a pointer's horizontal position over the hero.
+// Mouse: follows the cursor. Touch: follows a sideways drag, then glides back.
+let heroTurn = { direction: "left", index: 0 };
+
+const heroCharacterFor = (direction) => {
+  const selectedMode = modeControl?.dataset.mode ?? "neutral";
+  if (selectedMode !== "neutral") return characterSets[selectedMode];
+  return characterSets[direction === "left" ? "factual" : "creative"];
+};
+
+const showTurn = (direction, index) => {
+  heroTurn = { direction, index };
+  const character = heroCharacterFor(direction);
+  showFrame(index === 0 ? character.neutral : character.frames[direction][index]);
+};
+
+const turnHeroTo = (clientX) => {
+  const bounds = hero.getBoundingClientRect();
+  const horizontalPosition = (clientX - bounds.left) / bounds.width;
+  const direction = horizontalPosition < 0.5 ? "left" : "right";
+  const distanceFromCenter = Math.min(1, Math.abs(horizontalPosition - 0.5) * 2);
+  showTurn(direction, Math.round(distanceFromCenter * (frameCount - 1)));
+};
+
+const driftHero = (clientX, clientY) => {
+  const bounds = hero.getBoundingClientRect();
+  const horizontalOffset = (clientX - bounds.left) / bounds.width - 0.5;
+  const verticalOffset = (clientY - bounds.top) / bounds.height - 0.5;
+  heroCharacter.style.translate = `${horizontalOffset * 28}px ${verticalOffset * 20}px`;
+  if (heroCopy) heroCopy.style.translate = `${horizontalOffset * -12}px ${verticalOffset * -8}px`;
+  aiseeHeroBackground?.setParallax(horizontalOffset * -12);
+};
+
+const resetHeroDrift = () => {
+  heroCharacter.style.translate = "0px 0px";
+  if (heroCopy) heroCopy.style.translate = "0px 0px";
+  aiseeHeroBackground?.setParallax(0);
+};
+
+const showHeroNeutral = () => {
+  const selectedMode = modeControl?.dataset.mode ?? "neutral";
+  heroTurn = { direction: heroTurn.direction, index: 0 };
+  showFrame(selectedMode === "neutral" ? characterSets.factual.neutral : characterSets[selectedMode].neutral);
+};
+
 if (hero && heroCharacter && supportsMouse) {
   hero.addEventListener("pointermove", (event) => {
     if (event.pointerType !== "mouse") return;
-
-    const bounds = hero.getBoundingClientRect();
-    const horizontalPosition = (event.clientX - bounds.left) / bounds.width;
-    const selectedMode = modeControl?.dataset.mode ?? "neutral";
-    const selectedCharacter = selectedMode === "neutral" ? characterSets.factual : characterSets[selectedMode];
-
-    if (horizontalPosition === 0.5) {
-      showFrame(selectedCharacter.neutral);
-      return;
-    }
-
-    const direction = horizontalPosition < 0.5 ? "left" : "right";
-    const activeCharacter = selectedMode === "neutral"
-      ? characterSets[direction === "left" ? "factual" : "creative"]
-      : selectedCharacter;
-    const distanceFromCenter = Math.min(1, Math.abs(horizontalPosition - 0.5) * 2);
-    const frameIndex = Math.round(distanceFromCenter * (frameCount - 1));
-    showFrame(frameIndex === 0 ? activeCharacter.neutral : activeCharacter.frames[direction][frameIndex]);
+    turnHeroTo(event.clientX);
+    driftHero(event.clientX, event.clientY);
   });
 
-  hero.addEventListener("pointerleave", () => {
-    const selectedMode = modeControl?.dataset.mode ?? "neutral";
-    showFrame(selectedMode === "neutral" ? characterSets.factual.neutral : characterSets[selectedMode].neutral);
+  hero.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "mouse") return;
+    showHeroNeutral();
+    resetHeroDrift();
+  });
+}
+
+if (hero && heroCharacter) {
+  const interactiveTarget = "a, button, input, select, textarea, [role='button'], .brand-session, .social-links";
+  let touch = null;
+  let glideFrame = 0;
+  let suppressTapUntil = 0;
+  let dragHint = null;
+
+  const hideDragHint = (remember) => {
+    if (remember) {
+      try { sessionStorage.setItem("kg-hero-drag-hint-seen", "1"); } catch {}
+    }
+    if (!dragHint) return;
+    const hint = dragHint;
+    dragHint = null;
+    hint.classList.remove("is-visible");
+    window.setTimeout(() => hint.remove(), 400);
+  };
+
+  // Glide back to facing forward, one frame at a time.
+  const glideToNeutral = () => {
+    window.cancelAnimationFrame(glideFrame);
+    const startIndex = heroTurn.index;
+    const direction = heroTurn.direction;
+    if (!startIndex || reducedMotionPreference.matches) {
+      showHeroNeutral();
+      return;
+    }
+    const duration = 340;
+    const startTime = performance.now();
+    const step = (now) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - (1 - progress) ** 3;
+      const index = Math.round(startIndex * (1 - eased));
+      if (index === 0) {
+        showHeroNeutral();
+        return;
+      }
+      showTurn(direction, index);
+      glideFrame = window.requestAnimationFrame(step);
+    };
+    glideFrame = window.requestAnimationFrame(step);
+  };
+
+  hero.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse") return;
+    if (event.target instanceof Element && event.target.closest(interactiveTarget)) return;
+    touch = { id: event.pointerId, x: event.clientX, y: event.clientY, dragging: false };
   });
 
   hero.addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "mouse") return;
-
-    const bounds = hero.getBoundingClientRect();
-    const horizontalOffset = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const verticalOffset = (event.clientY - bounds.top) / bounds.height - 0.5;
-    heroCharacter.style.translate = `${horizontalOffset * 28}px ${verticalOffset * 20}px`;
-    if (heroCopy) heroCopy.style.translate = `${horizontalOffset * -12}px ${verticalOffset * -8}px`;
-    aiseeHeroBackground?.setParallax(horizontalOffset * -12);
+    if (!touch || event.pointerId !== touch.id) return;
+    if (!touch.dragging) {
+      const dx = Math.abs(event.clientX - touch.x);
+      const dy = Math.abs(event.clientY - touch.y);
+      if (dx < 8 || dx < dy) return;
+      touch.dragging = true;
+      window.cancelAnimationFrame(glideFrame);
+      try { hero.setPointerCapture(event.pointerId); } catch {}
+      hideDragHint(true);
+    }
+    turnHeroTo(event.clientX);
+    driftHero(event.clientX, event.clientY);
   });
 
-  hero.addEventListener("pointerleave", () => {
-    heroCharacter.style.translate = "0px 0px";
-    if (heroCopy) heroCopy.style.translate = "0px 0px";
-    aiseeHeroBackground?.setParallax(0);
-  });
+  const endTouch = (event) => {
+    if (!touch || event.pointerId !== touch.id) return;
+    if (touch.dragging) {
+      suppressTapUntil = performance.now() + 400;
+      glideToNeutral();
+      resetHeroDrift();
+    }
+    touch = null;
+  };
+  hero.addEventListener("pointerup", endTouch);
+  hero.addEventListener("pointercancel", endTouch);
+
+  // Phones: a tap on either half picks a mode, like a click does on desktop.
+  if (!supportsMouse) {
+    hero.addEventListener("click", (event) => {
+      if (performance.now() < suppressTapUntil) return;
+      if (modeControl?.dataset.mode !== "neutral" || event.detail === 0) return;
+      if (event.target instanceof Element && event.target.closest(interactiveTarget)) return;
+      if (modeHandoffTimer || modeTransitionTimer) return;
+      selectMode(event.clientX < window.innerWidth / 2 ? "factual" : "creative");
+    });
+  }
+
+  // Phones: a small hint that the character can be dragged, until the first drag.
+  let hintSeen = false;
+  try { hintSeen = sessionStorage.getItem("kg-hero-drag-hint-seen") === "1"; } catch {}
+  if (!supportsMouse && !hintSeen) {
+    dragHint = document.createElement("p");
+    dragHint.className = "hero-drag-hint";
+    dragHint.setAttribute("aria-hidden", "true");
+    dragHint.innerHTML = '<span class="hero-drag-hint__arrow">←</span> DRAG <span class="hero-drag-hint__arrow">→</span>';
+    hero.append(dragHint);
+    window.setTimeout(() => dragHint?.classList.add("is-visible"), 900);
+    window.setTimeout(() => hideDragHint(false), 7000);
+  }
 }
 
 if (hero && cursorModeBubble && supportsMouse && !reducedMotionPreference.matches) {

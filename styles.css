@@ -5670,3 +5670,56 @@ html.has-dialog {
     gap: 14px;
   }
 }
+
+/* Phones: "← DRAG →" hint over the hero character, shown until the first drag. */
+.hero-drag-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 22%;
+  z-index: 6;
+  margin: 0;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgb(27 27 27 / 78%);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition: opacity 360ms ease, transform 360ms ease;
+}
+
+.hero-drag-hint.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.hero-drag-hint__arrow {
+  display: inline-block;
+  animation: hero-drag-hint-left 1.6s ease-in-out infinite;
+}
+
+.hero-drag-hint__arrow:last-child {
+  animation-name: hero-drag-hint-right;
+}
+
+@keyframes hero-drag-hint-left {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-4px); }
+}
+
+@keyframes hero-drag-hint-right {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-drag-hint__arrow {
+    animation: none;
+  }
+}
