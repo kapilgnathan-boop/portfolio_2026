@@ -5,6 +5,9 @@ const cursorModeBubble = document.querySelector(".cursor-mode-bubble");
 const supportsMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 const isLocalDraftEnvironment = window.location.protocol === "file:" ||
+  ["localhost", "127.0.0.1", "::1", "kapilgnathan-boop.github.io"].includes(window.location.hostname);
+// True only on a developer machine: internal asset ids stay off the live site.
+const isLocalMachine = window.location.protocol === "file:" ||
   ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
 
 class AiseeHeroBackground {
@@ -642,7 +645,7 @@ const artworkMarkup = {
   letterforms: '<div class="letterforms-mark">Ag</div>',
 };
 
-const createDraftCard = (project, href = `project.html?preview=${encodeURIComponent(project.slug)}`, actionLabel = "VIEW DRAFT ", ariaKind = "local draft case study", actionIcon = "arrow") => {
+const createDraftCard = (project, href = `project.html?preview=${encodeURIComponent(project.slug)}`, actionLabel = "VIEW CASE STUDY ", ariaKind = "case study", actionIcon = "arrow") => {
   const card = document.createElement("a");
   card.className = "work-project-card work-project-card--draft";
   card.href = href;
@@ -702,7 +705,7 @@ const createDraftCard = (project, href = `project.html?preview=${encodeURICompon
     placeholder.className = `work-project-card__placeholder${project.backdrop ? " work-project-card__placeholder--over" : ""}${project.overlay ? " work-project-card__placeholder--clear" : ""}`;
     placeholder.setAttribute("aria-hidden", "true");
     const placeholderLabel = document.createElement("span");
-    placeholderLabel.textContent = "LOCAL DRAFT · ARTWORK PENDING";
+    placeholderLabel.textContent = "ARTWORK COMING SOON";
     const placeholderTitle = document.createElement("strong");
     // Optional displayLines sets where the title breaks, e.g. ["PERSONAL,", "ON PURPOSE"].
     if (project.displayLines) {
@@ -748,7 +751,7 @@ const createDraftCard = (project, href = `project.html?preview=${encodeURICompon
   return card;
 };
 
-// These case studies are open to everyone: no password screen, and their cards keep "VIEW DRAFT ↗".
+// These case studies are open to everyone: no password screen, and their cards keep "VIEW CASE STUDY ↗".
 const OPEN_CASE_STUDIES = new Set(["windows-ai-personalization", "hongs-kitchen-dine-in-takeaway", "dominos-address-fix"]);
 
 const localDraftProjects = [
@@ -996,7 +999,7 @@ if (caseStudyGrid) {
   const caseStudyCount = document.querySelector("[data-case-study-count]");
   const caseStudyEmpty = document.querySelector("[data-case-study-empty]");
   if (isLocalDraftEnvironment) {
-    // Locked case studies say LOCKED with a key icon; open ones keep VIEW DRAFT ↗.
+    // Locked case studies say LOCKED with a key icon; open ones keep VIEW CASE STUDY ↗.
     localDraftProjects.forEach((project) => caseStudyGrid.append(
       OPEN_CASE_STUDIES.has(project.slug)
         ? createDraftCard(project)
@@ -2657,9 +2660,9 @@ if (projectPage) {
       panel.className = "flagship-artwork-placeholder__panel";
       panel.setAttribute("aria-hidden", "true");
       panel.append(
-        createTextElement("span", "flagship-artwork-placeholder__status", "LOCAL DRAFT · ARTWORK PENDING"),
+        createTextElement("span", "flagship-artwork-placeholder__status", "ARTWORK COMING SOON"),
         createTextElement("strong", "flagship-artwork-placeholder__title", asset.title),
-        createTextElement("span", "flagship-artwork-placeholder__id", asset.id),
+        ...(isLocalMachine ? [createTextElement("span", "flagship-artwork-placeholder__id", asset.id)] : []),
       );
       figure.append(panel);
     }
@@ -2673,7 +2676,7 @@ if (projectPage) {
           createTextElement(
             "figcaption",
             ready ? "flagship-artwork__caption" : "flagship-artwork-placeholder__caption",
-            ready ? asset.description : `Draft placeholder — ${asset.description}`,
+            asset.description,
           ),
         );
       }
@@ -2683,7 +2686,7 @@ if (projectPage) {
     const caption = createTextElement(
       "figcaption",
       asset.src || asset.compare || asset.loop || asset.video ? "flagship-artwork__caption" : "flagship-artwork-placeholder__caption",
-      asset.src || asset.compare || asset.loop || asset.video ? asset.description : `Draft placeholder — ${asset.description}`,
+      asset.description,
     );
     figure.append(caption);
     return figure;
@@ -3135,11 +3138,11 @@ if (projectPage) {
       caseStudy.publishReady !== false ||
       caseStudy.hero?.referenceOnly !== true
     ) {
-      showPreviewMessage("DRAFT PREVIEW UNAVAILABLE", "This case study is not approved for publication.");
+      showPreviewMessage("PREVIEW UNAVAILABLE", "This case study is not approved for publication.");
       return;
     }
 
-    document.title = `${caseStudy.projectTitle} | Local Draft | Kapil Gopinathan`;
+    document.title = `${caseStudy.projectTitle} | Kapil Gopinathan`;
     document.querySelector('meta[name="description"]').content = caseStudy.summary;
     document.body.classList.add("is-local-draft-preview");
     const isFlagship = caseStudy.layout === "flagship";
@@ -3163,8 +3166,8 @@ if (projectPage) {
     artwork.setAttribute(
       "aria-label",
       caseStudy.hero.src
-        ? `${caseStudy.projectTitle} draft cover`
-        : `Local draft artwork placeholder for ${caseStudy.hero.assetId}`,
+        ? `${caseStudy.projectTitle} cover`
+        : `${caseStudy.projectTitle} artwork coming soon`,
     );
     if (caseStudy.hero.video) {
       artwork.setAttribute("aria-label", caseStudy.hero.videoLabel ?? `${caseStudy.projectTitle} film`);
@@ -3184,9 +3187,9 @@ if (projectPage) {
       placeholder.className = "flagship-hero-placeholder";
       placeholder.setAttribute("aria-hidden", "true");
       placeholder.append(
-        createTextElement("span", "flagship-artwork-placeholder__status", "LOCAL DRAFT · ARTWORK PENDING"),
+        createTextElement("span", "flagship-artwork-placeholder__status", "ARTWORK COMING SOON"),
         createTextElement("strong", "", caseStudy.projectTitle),
-        createTextElement("span", "", `Asset: ${caseStudy.hero.assetId}`),
+        ...(isLocalMachine ? [createTextElement("span", "", `Asset: ${caseStudy.hero.assetId}`)] : []),
       );
       artwork.replaceChildren(placeholder);
     }
@@ -3277,9 +3280,9 @@ if (projectPage) {
     addNoIndex();
     const dataSource = previewDataSources[previewSlug];
     if (!isLocalDraftEnvironment) {
-      showPreviewMessage("LOCAL DRAFT PREVIEW", "This project preview is only available locally.");
+      showPreviewMessage("PREVIEW UNAVAILABLE", "This project preview isn’t available yet.");
     } else if (!dataSource) {
-      showPreviewMessage("DRAFT PREVIEW UNAVAILABLE", "No local preview exists for this project.");
+      showPreviewMessage("PREVIEW UNAVAILABLE", "No preview exists for this project.");
     } else {
       projectPage.hidden = true;
       projectPage.setAttribute("aria-busy", "true");
@@ -3290,7 +3293,7 @@ if (projectPage) {
       dataScript.onload = () => {
         const caseStudy = window.portfolioCaseStudies?.[previewSlug];
         if (!caseStudy) {
-          showPreviewMessage("DRAFT PREVIEW ERROR", "The local case study data could not be found.");
+          showPreviewMessage("PREVIEW ERROR", "The case study could not be found.");
           console.error(`Missing case study data for local preview: ${previewSlug}`);
           return;
         }
@@ -3299,7 +3302,7 @@ if (projectPage) {
         renderCaseStudy(caseStudy);
       };
       dataScript.onerror = () => {
-        showPreviewMessage("DRAFT PREVIEW ERROR", "The local case study data failed to load.");
+        showPreviewMessage("PREVIEW ERROR", "The case study failed to load.");
         console.error(`Unable to load local case study data: ${dataSource}`);
       };
       document.head.append(dataScript);
