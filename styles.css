@@ -408,8 +408,11 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
+/* The brain's visible shape runs 86px–111px (its image has 5px of empty
+   space each side). Both words sit 20px from it: Factual is measured from
+   its right edge, so the gap holds whatever the font width. */
 .factual-option {
-  left: 0;
+  right: calc(100% - 66px);
 }
 
 .brain-option {
@@ -426,7 +429,7 @@ a:focus-visible {
 }
 
 .creative-option {
-  left: 134px;
+  left: 131px;
 }
 
 .mode-indicator {
@@ -437,8 +440,8 @@ a:focus-visible {
 }
 
 .mode-control[data-indicator-mode="factual"] .mode-indicator {
-  left: 0;
-  width: 35px;
+  left: 22px;
+  width: 44px;
 }
 
 .mode-control[data-indicator-mode="neutral"] .mode-indicator {
@@ -447,7 +450,7 @@ a:focus-visible {
 }
 
 .mode-control[data-indicator-mode="creative"] .mode-indicator {
-  left: 134px;
+  left: 131px;
   width: 50px;
 }
 
@@ -6071,5 +6074,34 @@ html.has-dialog {
     bottom: 30px; /* level with the visible bottom of the logo labels */
     flex-direction: column;
     gap: 14px;
+  }
+}
+
+/* Phones: "I LIKE TO" / "MOVE IT" centred on the page and sized to the
+   screen like the desktop composition. MOVE IT spans the width with a 24px
+   margin each side; I LIKE TO is about two-thirds of that, as on desktop.
+   Each font's factor is its rendered width per px of font-size (after the
+   hero's own scale transforms), so the widths hold on every phone. */
+@media (max-width: 760px) {
+  .hero-copy {
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
+
+  :root[data-mode] .hero-copy__thin {
+    font-size: calc((100vw - 48px) * 0.197);
+  }
+
+  :root[data-mode="creative"] .hero-copy__thin {
+    font-size: calc((100vw - 48px) * 0.194);
+  }
+
+  :root[data-mode] .hero-copy__bold {
+    font-size: calc((100vw - 48px) * 0.334);
+  }
+
+  :root[data-mode="creative"] .hero-copy__bold {
+    font-size: calc((100vw - 48px) * 0.322);
   }
 }
