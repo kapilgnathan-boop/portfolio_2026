@@ -5632,3 +5632,29 @@ html.has-dialog {
   font-weight: 700;
   letter-spacing: 0.12em;
 }
+
+/* Phones: the Factual / Creative toggle sits on the logo row, with the brain
+   icon (and its indicator) on the page's centre line. The box is 197px wide,
+   twice the brain's centre (98.5px), so centring the box centres the brain. */
+@media (max-width: 760px) {
+  .mode-control {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+    width: 197px;
+  }
+
+  .wordmark {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    z-index: 12;
+  }
+}
+
+/* Narrow phones: scale the toggle down so it keeps clear of KG. */
+@media (max-width: 360px) {
+  .mode-control {
+    transform: scale(0.86);
+  }
+}
