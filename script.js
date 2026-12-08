@@ -1461,6 +1461,7 @@ if (projectDeck && projectCounter) {
   };
 
   const setCurrentProject = (delta) => {
+    cancelNudge();
     hoveredCard = null;
     applyHover();
     animateDeckTo(deckTarget + delta);
@@ -1619,6 +1620,88 @@ if (projectDeck && projectCounter) {
       if (projectDeck.contains(document.activeElement)) projectCards[currentProject].focus({ preventScroll: true });
     }
   });
+
+  // Phone swipe cues. The three dots under the deck ripple towards the side
+  // the deck moves; tapping an outer dot steps that way.
+  const deckDots = document.querySelector(".deck-dots");
+  let dotsTimer = 0;
+  let lastFront = 0;
+  const pulseDots = (direction) => {
+    if (!deckDots || !direction) return;
+    deckDots.classList.remove("is-stepping-next", "is-stepping-prev");
+    void deckDots.offsetWidth; // restart the transition
+    deckDots.classList.add(direction > 0 ? "is-stepping-next" : "is-stepping-prev");
+    window.clearTimeout(dotsTimer);
+    dotsTimer = window.setTimeout(() => deckDots.classList.remove("is-stepping-next", "is-stepping-prev"), 340);
+  };
+  deckDots?.querySelectorAll("[data-deck-dot]").forEach((dot) => {
+    dot.addEventListener("click", () => setCurrentProject(Number(dot.dataset.deckDot)));
+  });
+  // Ripple each time a new card reaches the front, whatever moved it.
+  const watchFront = new MutationObserver(() => {
+    if (shownProject === lastFront) return;
+    let step = shownProject - lastFront;
+    if (step > projectCount / 2) step -= projectCount;
+    if (step < -projectCount / 2) step += projectCount;
+    lastFront = shownProject;
+    pulseDots(Math.sign(step));
+  });
+  watchFront.observe(projectCounter, { childList: true });
+
+  // One-time nudge on phones: the first time the deck is half in view, it
+  // slides a little left, then right, then settles, so it reads as swipeable.
+  // It stops at once if the visitor touches or steps the deck, and it is
+  // skipped under Reduce Motion.
+  const NUDGE_MS = 1300;
+  const NUDGE_PX = 40;
+  let nudgeFrame = 0;
+  let nudgeBase = 0;
+  const cancelNudge = () => {
+    if (!nudgeFrame) return;
+    window.cancelAnimationFrame(nudgeFrame);
+    nudgeFrame = 0;
+    deckPosition = nudgeBase;
+    deckTarget = nudgeBase;
+    renderDeck();
+  };
+  const runNudge = () => {
+    if (reduceMotion.matches || dragState || deckFrame) return;
+    nudgeBase = deckPosition;
+    const amount = NUDGE_PX / pixelsPerCard();
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / NUDGE_MS);
+      // Ease in and out over the whole run; one full sine wave inside it goes
+      // towards the next card, back past centre to the previous, and home.
+      const eased = p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+      deckPosition = nudgeBase + amount * Math.sin(eased * Math.PI * 2) * (1 - 0.35 * eased);
+      deckTarget = deckPosition;
+      renderDeck();
+      if (p < 1) {
+        nudgeFrame = window.requestAnimationFrame(tick);
+      } else {
+        nudgeFrame = 0;
+        deckPosition = nudgeBase;
+        deckTarget = nudgeBase;
+        renderDeck();
+      }
+    };
+    nudgeFrame = window.requestAnimationFrame(tick);
+  };
+  projectDeck.addEventListener("pointerdown", cancelNudge, { capture: true });
+  document.querySelectorAll("[data-project-step], [data-deck-dot]").forEach((control) => {
+    control.addEventListener("click", cancelNudge, { capture: true });
+  });
+  const isPhone = window.matchMedia("(max-width: 760px)");
+  if ("IntersectionObserver" in window) {
+    const nudgeWatch = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      if (!isPhone.matches) return;
+      nudgeWatch.disconnect();
+      window.setTimeout(runNudge, 250);
+    }, { threshold: 0.5 });
+    nudgeWatch.observe(projectDeck);
+  }
 
   window.addEventListener("resize", updateProjectDeck);
   updateProjectDeck();

@@ -5916,3 +5916,57 @@ html.has-dialog {
     width: 100%;
   }
 }
+
+/* ==========================================================
+   Phone swipe cues for the project deck: three dots under the
+   cards (the middle one is the card in front; the outer ones say
+   "more this way") and a one-time nudge when the deck comes into view.
+   ========================================================== */
+.deck-dots {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .deck-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 4px 0 18px;
+  }
+
+  .deck-dots__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #c4c5bf;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 320ms ease;
+    cursor: pointer;
+    /* A bigger tap area than the dot itself. */
+    position: relative;
+  }
+
+  .deck-dots__dot::after {
+    content: "";
+    position: absolute;
+    inset: -12px;
+  }
+
+  .deck-dots__dot--current {
+    width: 10px;
+    height: 10px;
+    background: #050505;
+    cursor: default;
+  }
+
+  .deck-dots.is-stepping-next [data-deck-dot="1"],
+  .deck-dots.is-stepping-prev [data-deck-dot="-1"] {
+    transform: scale(1.45);
+    background: #7d7f78;
+  }
+
+  .deck-dots.is-stepping-next .deck-dots__dot--current,
+  .deck-dots.is-stepping-prev .deck-dots__dot--current {
+    transform: scale(0.8);
+  }
+}
