@@ -542,21 +542,56 @@ if (hero && heroCharacter && supportsMouse) {
 
 if (hero && heroCharacter) {
   const interactiveTarget = "a, button, input, select, textarea, [role='button'], .brand-session, .social-links";
+  // Outer share of the hero, on each side, where releasing a drag switches mode.
+  const switchZone = 0.12;
   let touch = null;
   let glideFrame = 0;
   let suppressTapUntil = 0;
-  let dragHint = null;
 
-  const hideDragHint = (remember) => {
-    if (remember) {
-      try { sessionStorage.setItem("kg-hero-drag-hint-seen", "1"); } catch {}
-    }
-    if (!dragHint) return;
-    const hint = dragHint;
-    dragHint = null;
-    hint.classList.remove("is-visible");
-    window.setTimeout(() => hint.remove(), 400);
+  // Phones: a fixed hint above the character, styled like the desktop cursor tag.
+  // Neutral mode only, since that is when a drag can change the mode.
+  let modeHint = null;
+  let modeHintLabel = null;
+  const setModeHint = (direction = "", armed = false) => {
+    if (!modeHint) return;
+    if (direction) modeHint.dataset.direction = direction;
+    else delete modeHint.dataset.direction;
+    modeHint.classList.toggle("is-armed", armed);
+    modeHintLabel.textContent = armed
+      ? `Release for ${direction === "left" ? "factual" : "creative"} mode`
+      : "Drag to change mode";
   };
+  if (!supportsMouse) {
+    modeHint = document.createElement("p");
+    modeHint.className = "hero-mode-hint";
+    modeHint.setAttribute("aria-hidden", "true");
+    modeHint.innerHTML = '<span class="hero-mode-hint__arrow">←</span><span class="hero-mode-hint__label"></span><span class="hero-mode-hint__arrow">→</span>';
+    modeHintLabel = modeHint.querySelector(".hero-mode-hint__label");
+    setModeHint();
+    hero.append(modeHint);
+    const syncModeHint = () => {
+      modeHint.hidden = (modeControl?.dataset.mode ?? "neutral") !== "neutral";
+    };
+    // Centre the hint in the gap above the character's cap or "I LIKE TO",
+    // whichever is higher (on short phones the words sit below the character).
+    // The character image has ~5% empty space above the cap.
+    const thinLine = hero.querySelector(".hero-copy__thin");
+    const placeModeHint = () => {
+      if (!thinLine || modeHint.hidden) return;
+      const characterBounds = heroCharacter.getBoundingClientRect();
+      const capTop = characterBounds.top + characterBounds.height * 0.05;
+      const anchor = Math.min(thinLine.getBoundingClientRect().top, capTop);
+      const gap = anchor - hero.getBoundingClientRect().top;
+      const top = Math.max(12, (gap - modeHint.offsetHeight) / 2);
+      modeHint.style.setProperty("--hero-mode-hint-top", `${Math.round(top)}px`);
+    };
+    window.addEventListener("resize", placeModeHint, { passive: true });
+    document.fonts?.ready.then(placeModeHint);
+    if (!heroCharacter.complete) heroCharacter.addEventListener("load", placeModeHint, { once: true });
+    syncModeHint();
+    placeModeHint();
+    if (modeControl) new MutationObserver(() => { syncModeHint(); placeModeHint(); }).observe(modeControl, { attributes: true, attributeFilter: ["data-mode"] });
+  }
 
   // Glide back to facing forward, one frame at a time.
   const glideToNeutral = () => {
@@ -583,10 +618,20 @@ if (hero && heroCharacter) {
     glideFrame = window.requestAnimationFrame(step);
   };
 
+  // Which switch zone (if any) a point is in; only neutral mode can switch.
+  const zoneAt = (clientX) => {
+    if ((modeControl?.dataset.mode ?? "neutral") !== "neutral") return "";
+    const bounds = hero.getBoundingClientRect();
+    const position = (clientX - bounds.left) / bounds.width;
+    if (position <= switchZone) return "left";
+    if (position >= 1 - switchZone) return "right";
+    return "";
+  };
+
   hero.addEventListener("pointerdown", (event) => {
     if (event.pointerType === "mouse") return;
     if (event.target instanceof Element && event.target.closest(interactiveTarget)) return;
-    touch = { id: event.pointerId, x: event.clientX, y: event.clientY, dragging: false };
+    touch = { id: event.pointerId, x: event.clientX, y: event.clientY, dragging: false, zone: "" };
   });
 
   hero.addEventListener("pointermove", (event) => {
@@ -598,20 +643,33 @@ if (hero && heroCharacter) {
       touch.dragging = true;
       window.cancelAnimationFrame(glideFrame);
       try { hero.setPointerCapture(event.pointerId); } catch {}
-      hideDragHint(true);
     }
     turnHeroTo(event.clientX);
     driftHero(event.clientX, event.clientY);
+
+    const zone = zoneAt(event.clientX);
+    // Browsers allow vibration only after the page has had a tap or release.
+    if (zone && zone !== touch.zone && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(12);
+    touch.zone = zone;
+    const bounds = hero.getBoundingClientRect();
+    setModeHint(event.clientX < bounds.left + bounds.width / 2 ? "left" : "right", Boolean(zone));
   });
 
   const endTouch = (event) => {
     if (!touch || event.pointerId !== touch.id) return;
-    if (touch.dragging) {
-      suppressTapUntil = performance.now() + 400;
-      glideToNeutral();
-      resetHeroDrift();
-    }
+    const { dragging, zone } = touch;
     touch = null;
+    if (!dragging) return;
+    suppressTapUntil = performance.now() + 400;
+    resetHeroDrift();
+    setModeHint();
+    // Released inside a switch zone: change mode (a cancelled gesture never does).
+    if (zone && event.type === "pointerup" && !modeHandoffTimer && !modeTransitionTimer) {
+      window.cancelAnimationFrame(glideFrame);
+      selectMode(zone === "left" ? "factual" : "creative");
+      return;
+    }
+    glideToNeutral();
   };
   hero.addEventListener("pointerup", endTouch);
   hero.addEventListener("pointercancel", endTouch);
@@ -625,19 +683,6 @@ if (hero && heroCharacter) {
       if (modeHandoffTimer || modeTransitionTimer) return;
       selectMode(event.clientX < window.innerWidth / 2 ? "factual" : "creative");
     });
-  }
-
-  // Phones: a small hint that the character can be dragged, until the first drag.
-  let hintSeen = false;
-  try { hintSeen = sessionStorage.getItem("kg-hero-drag-hint-seen") === "1"; } catch {}
-  if (!supportsMouse && !hintSeen) {
-    dragHint = document.createElement("p");
-    dragHint.className = "hero-drag-hint";
-    dragHint.setAttribute("aria-hidden", "true");
-    dragHint.innerHTML = '<span class="hero-drag-hint__arrow">←</span> DRAG <span class="hero-drag-hint__arrow">→</span>';
-    hero.append(dragHint);
-    window.setTimeout(() => dragHint?.classList.add("is-visible"), 900);
-    window.setTimeout(() => hideDragHint(false), 7000);
   }
 }
 

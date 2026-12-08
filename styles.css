@@ -5671,55 +5671,77 @@ html.has-dialog {
   }
 }
 
-/* Phones: "← DRAG →" hint over the hero character, shown until the first drag. */
-.hero-drag-hint {
+/* Phones: fixed "← Drag to change mode →" hint above the hero character,
+   styled like the desktop cursor tag. Blue towards Factual, orange towards
+   Creative; "armed" while the finger is in a switch zone. */
+.hero-mode-hint {
   position: absolute;
   left: 50%;
-  bottom: 22%;
+  top: var(--hero-mode-hint-top, 9%);
   z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   margin: 0;
-  padding: 9px 16px;
+  padding: 12px 20px;
   border-radius: 999px;
-  background: rgb(27 27 27 / 78%);
+  background: #1b1b1b;
   color: #fff;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  line-height: 1;
+  font-size: 13px;
+  line-height: 1.2;
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
-  opacity: 0;
-  transform: translate(-50%, 6px);
-  transition: opacity 360ms ease, transform 360ms ease;
+  transform: translateX(-50%);
+  transition: background-color 200ms ease, transform 200ms ease;
 }
 
-.hero-drag-hint.is-visible {
-  opacity: 1;
-  transform: translate(-50%, 0);
+.hero-mode-hint[hidden] {
+  display: none;
 }
 
-.hero-drag-hint__arrow {
+.hero-mode-hint[data-direction="left"] {
+  background: #00aee8;
+}
+
+.hero-mode-hint[data-direction="right"] {
+  background: #ff7b21;
+}
+
+.hero-mode-hint.is-armed {
+  transform: translateX(-50%) scale(1.06);
+}
+
+.hero-mode-hint__arrow {
   display: inline-block;
-  animation: hero-drag-hint-left 1.6s ease-in-out infinite;
+  animation: hero-mode-hint-left 1.6s ease-in-out infinite;
 }
 
-.hero-drag-hint__arrow:last-child {
-  animation-name: hero-drag-hint-right;
+.hero-mode-hint__arrow:last-child {
+  animation-name: hero-mode-hint-right;
 }
 
-@keyframes hero-drag-hint-left {
+.hero-mode-hint[data-direction] .hero-mode-hint__arrow {
+  animation: none;
+}
+
+.hero-mode-hint[data-direction="left"] .hero-mode-hint__arrow:last-child,
+.hero-mode-hint[data-direction="right"] .hero-mode-hint__arrow:first-child {
+  opacity: 0.35;
+}
+
+@keyframes hero-mode-hint-left {
   0%, 100% { transform: translateX(0); }
   50% { transform: translateX(-4px); }
 }
 
-@keyframes hero-drag-hint-right {
+@keyframes hero-mode-hint-right {
   0%, 100% { transform: translateX(0); }
   50% { transform: translateX(4px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-drag-hint__arrow {
+  .hero-mode-hint__arrow {
     animation: none;
   }
 }
