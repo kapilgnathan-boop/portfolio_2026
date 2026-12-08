@@ -62,12 +62,6 @@
 
   const render = (data) => {
     document.title = `${data.pageTitle || data.title} | Kapil Gopinathan`;
-    if (data.status === "draft") {
-      const robots = document.createElement("meta");
-      robots.name = "robots";
-      robots.content = "noindex,nofollow";
-      document.head.append(robots);
-    }
 
     // Hero
     const meta = root.querySelector("[data-sc-meta]");

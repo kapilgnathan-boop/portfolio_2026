@@ -1580,13 +1580,6 @@ if (projectPage) {
   const caseStudyStory = projectPage.querySelector("[data-case-study-story]");
   const previewStatus = document.querySelector("[data-preview-unavailable]");
 
-  const addNoIndex = () => {
-    const robots = document.createElement("meta");
-    robots.name = "robots";
-    robots.content = "noindex,nofollow";
-    document.head.append(robots);
-  };
-
   const showPreviewMessage = (label, message) => {
     projectPage.hidden = true;
     previewStatus.hidden = false;
@@ -3277,7 +3270,6 @@ if (projectPage) {
   };
 
   if (previewSlug) {
-    addNoIndex();
     const dataSource = previewDataSources[previewSlug];
     if (!isLocalDraftEnvironment) {
       showPreviewMessage("PREVIEW UNAVAILABLE", "This project preview isn’t available yet.");
