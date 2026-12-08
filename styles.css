@@ -5972,13 +5972,32 @@ html.has-dialog {
 }
 
 /* ==========================================================
-   Phone homepage: anchors and the gentle settle script (in
-   script.js) line sections up just under the sticky header,
-   which is 105px tall on phones.
+   Phone homepage stages. Every swipe glides into the next stage
+   and slows into place with the phone's own easing ("mandatory"),
+   one stage per swipe ("always"), so a flick can't skip a section.
+   Each stage lines up just under the sticky header (105px tall on
+   phones); the page bottom is the last stage.
    ========================================================== */
 @media (max-width: 760px) {
   html:has(.hero) {
+    scroll-snap-type: y mandatory;
     scroll-padding-top: 105px;
+  }
+
+  .hero,
+  .work-section,
+  .about-portrait-frame,
+  .about-content,
+  .brands-section,
+  .brand-grid > li:nth-child(9),
+  .blog-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .contact-section {
+    scroll-snap-align: end;
+    scroll-snap-stop: always;
   }
 
   /* The header offset comes from scroll-padding above, so drop the
