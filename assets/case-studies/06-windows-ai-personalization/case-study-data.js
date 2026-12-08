@@ -221,15 +221,6 @@ window.portfolioCaseStudies["windows-ai-personalization"] = {
   outcomesTitle: "Impact so far",
   deepDives: [
     {
-      id: "explorations",
-      title: "Explorations and directions considered",
-      description:
-        "Alternative entry points, source pickers and an assistant-led concept were explored before settling on restyling inside the existing wallpaper flow.",
-      assets: [
-        { id: "explorations", title: "Explorations", description: "Alternative concepts and directions." },
-      ],
-    },
-    {
       id: "research-signals",
       title: "Research signals used",
       description:
@@ -291,7 +282,6 @@ window.portfolioCaseStudies["windows-ai-personalization"] = {
       ],
       evidenceMatrix: true,
       principles: true,
-      deepDiveIds: ["explorations"],
     },
     {
       id: "solution",

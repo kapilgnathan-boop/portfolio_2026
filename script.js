@@ -1756,7 +1756,7 @@ if (projectPage) {
   const previewDataSources = {
     "dominos-address-fix": "assets/portfolio-migration/projects/dominos-address-fix/case-study-data.js",
     "hongs-kitchen-dine-in-takeaway": "assets/hk-migration/projects/hongs-kitchen-dine-in-takeaway/case-study-data.js?v=19",
-    "windows-ai-personalization": "assets/case-studies/06-windows-ai-personalization/case-study-data.js?v=20",
+    "windows-ai-personalization": "assets/case-studies/06-windows-ai-personalization/case-study-data.js?v=21",
     "microsoft-family": "assets/case-studies/01-family-mobile-rearchitecture/case-study-data.js",
     "family-reporting": "assets/case-studies/03-family-reporting-mailers/case-study-data.js",
     "windows-motion": "assets/case-studies/08-windows-oobe-hello-motion/case-study-data.js",
