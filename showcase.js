@@ -115,7 +115,14 @@
     // Full case study, or the on-request panel
     const cta = root.querySelector("[data-sc-cta]");
     const access = root.querySelector("[data-sc-access]");
-    if (data.fullCaseStudy) {
+    // Case studies still being written show neither the button nor the on-request panel.
+    const caseStudySlug = data.fullCaseStudy
+      ? new URL(data.fullCaseStudy.href, window.location.href).searchParams.get("preview")
+      : null;
+    const isPublished = window.portfolioCaseStudyPublished ?? (() => true);
+    if (caseStudySlug && !isPublished(caseStudySlug)) {
+      // Nothing to show yet.
+    } else if (data.fullCaseStudy) {
       cta.href = data.fullCaseStudy.href;
       cta.textContent = `${data.fullCaseStudy.label || "READ THE FULL CASE STUDY"} `;
       cta.append(el("span", "sc-cta__arrow", "↗"));

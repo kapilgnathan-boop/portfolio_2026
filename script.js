@@ -938,6 +938,12 @@ const createDraftCard = (project, href = `project.html?preview=${encodeURICompon
 
 // These case studies are open to everyone: no password screen, and their cards keep "VIEW CASE STUDY ↗".
 const OPEN_CASE_STUDIES = new Set(["windows-ai-personalization", "hongs-kitchen-dine-in-takeaway", "dominos-address-fix"]);
+// Case studies still being written: listed and reachable only on localhost, so they
+// can be edited there. Remove a slug once its case study is finished to publish it.
+const IN_PROGRESS_CASE_STUDIES = new Set(["microsoft-family", "windows-motion", "family-reporting", "ai-design-tooling"]);
+const isCaseStudyPublished = (slug) => isLocalMachine || !IN_PROGRESS_CASE_STUDIES.has(slug);
+// showcase.js uses this to hide the "full case study" button for unpublished ones.
+window.portfolioCaseStudyPublished = isCaseStudyPublished;
 
 const localDraftProjects = [
   {
@@ -1185,12 +1191,13 @@ if (caseStudyGrid) {
   const caseStudyEmpty = document.querySelector("[data-case-study-empty]");
   if (isLocalDraftEnvironment) {
     // Locked case studies say LOCKED with a key icon; open ones keep VIEW CASE STUDY ↗.
-    localDraftProjects.forEach((project) => caseStudyGrid.append(
+    const listedCaseStudies = localDraftProjects.filter((project) => isCaseStudyPublished(project.slug));
+    listedCaseStudies.forEach((project) => caseStudyGrid.append(
       OPEN_CASE_STUDIES.has(project.slug)
         ? createDraftCard(project)
         : createDraftCard(project, undefined, "LOCKED ", "locked case study, password required", "key")
     ));
-    if (caseStudyCount) caseStudyCount.textContent = `${String(localDraftProjects.length).padStart(2, "0")} CASE STUDIES / 2023 — 2026`;
+    if (caseStudyCount) caseStudyCount.textContent = `${String(listedCaseStudies.length).padStart(2, "0")} CASE STUDIES / 2023 — 2026`;
   } else {
     caseStudyGrid.hidden = true;
     if (caseStudyEmpty) caseStudyEmpty.hidden = false;
@@ -3460,6 +3467,8 @@ if (projectPage) {
       showPreviewMessage("PREVIEW UNAVAILABLE", "This project preview isn’t available yet.");
     } else if (!dataSource) {
       showPreviewMessage("PREVIEW UNAVAILABLE", "No preview exists for this project.");
+    } else if (!isCaseStudyPublished(previewSlug)) {
+      showPreviewMessage("COMING SOON", "This case study isn’t available yet.");
     } else {
       projectPage.hidden = true;
       projectPage.setAttribute("aria-busy", "true");
