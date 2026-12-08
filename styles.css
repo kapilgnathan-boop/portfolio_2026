@@ -5807,3 +5807,112 @@ html.has-dialog {
     white-space: nowrap;
   }
 }
+
+/* Footer: LinkedIn, X and Download CV, beside "Let's make it move." */
+.contact-main {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+  margin: 38px 0 68px;
+}
+
+.contact-main .contact-link {
+  margin: 0;
+}
+
+.contact-connect {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: min(280px, 100%);
+}
+
+.contact-socials {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #4a4c46;
+}
+
+.contact-socials a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #4a4c46;
+  color: #f4f3ee;
+  font-size: 15px;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.contact-socials svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+
+.contact-socials__arrow {
+  margin-left: auto;
+  color: #b8bab1;
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+.contact-socials a:hover,
+.contact-socials a:hover .contact-socials__arrow {
+  color: #ffffff;
+}
+
+.contact-socials a:hover .contact-socials__arrow {
+  transform: translate(3px, -3px);
+}
+
+.contact-cv {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 20px;
+  border: 1px solid #f4f3ee;
+  color: #f4f3ee;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 18px;
+  text-decoration: none;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.contact-cv__arrow {
+  transition: transform 180ms ease;
+}
+
+.contact-cv:hover {
+  background: #f4f3ee;
+  color: #181818;
+}
+
+.contact-cv:hover .contact-cv__arrow {
+  transform: translateY(3px);
+}
+
+.contact-socials a:focus-visible,
+.contact-cv:focus-visible {
+  outline: 2px solid #f4f3ee;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .contact-main {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+    margin: 34px 0 52px;
+  }
+
+  .contact-connect {
+    width: 100%;
+  }
+}
