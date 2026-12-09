@@ -6251,6 +6251,13 @@ body[class] .site-header {
 .sc-window {
   position: relative;
   overflow: hidden;
+  border-radius: 16px;
+}
+
+@media (max-width: 560px) {
+  .sc-window {
+    border-radius: 12px;
+  }
 }
 
 .sc-window__nav,
@@ -6383,6 +6390,31 @@ body[class] .site-header {
   }
 
   body[class] .work-index-hero {
+    padding-top: 32px;
+  }
+}
+
+/* Phones: the gallery controls fade during playback (see showcase.js);
+   while hidden they ignore taps, so a tap only brings them back. */
+@media (hover: none) {
+  .sc-window.is-ui-hidden .sc-window__nav,
+  .sc-window.is-ui-hidden .sc-window__bar {
+    opacity: 0;
+  }
+
+  .sc-window.is-ui-hidden .sc-window__nav,
+  .sc-window.is-ui-hidden .sc-window__bar > * {
+    pointer-events: none;
+  }
+}
+
+/* Less space between the gallery and the facts below it. */
+.sc-overview {
+  padding-top: 48px;
+}
+
+@media (max-width: 760px) {
+  .sc-overview {
     padding-top: 32px;
   }
 }

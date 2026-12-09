@@ -434,9 +434,32 @@
       event.preventDefault();
     });
 
+    // Touch screens have no hover, so the in-window controls behave like a
+    // video player: they fade 2s after playback starts, a tap on the window
+    // brings them back for 3s, and they stay while the slideshow is paused.
+    const win = gallery.querySelector(".sc-window");
+    const touch = window.matchMedia("(hover: none)");
+    let uiTimer = 0;
+    const showUi = (delay) => {
+      clearTimeout(uiTimer);
+      win.classList.remove("is-ui-hidden");
+      if (!touch.matches || !playing) return;
+      uiTimer = setTimeout(() => {
+        // A tapped button keeps focus, so only keyboard focus holds them up.
+        if (playing && !win.querySelector(":focus-visible")) win.classList.add("is-ui-hidden");
+      }, delay);
+    };
+    // While hidden the controls ignore taps (CSS), so the first tap only
+    // reveals them; taps while they show keep them up for another 3s.
+    win.addEventListener("click", () => showUi(3000));
+    win.addEventListener("focusin", () => showUi(3000));
+    toggle.addEventListener("click", () => showUi(3000));
+    touch.addEventListener("change", () => showUi(2000));
+
     stage.setAttribute("aria-live", playing ? "off" : "polite");
     syncToggle();
     go(0);
+    showUi(2000);
     frame = requestAnimationFrame(tick);
   };
 
