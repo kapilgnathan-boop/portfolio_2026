@@ -6234,3 +6234,9 @@ html.has-dialog {
     display: none;
   }
 }
+
+/* Inner pages: a thin grey line under the header to set it apart from the
+   page. The home page (body without a class) keeps a borderless header. */
+body[class] .site-header {
+  border-bottom: 1px solid #e6e6e6;
+}
