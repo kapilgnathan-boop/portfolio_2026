@@ -6495,3 +6495,77 @@ body[class] .site-header {
     border-radius: 6px;
   }
 }
+
+/* Work and Case studies cards: the text sits inside the cover, like the
+   home page carousel cards. Category, title and year in white, centred
+   over a dark fade; the action ("View preview ↗") in the top-right. */
+.work-project-card--draft .work-project-card__meta {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: none;
+  justify-items: center;
+  gap: 6px;
+  padding: clamp(60px, 16%, 96px) 22px clamp(24px, 6%, 36px);
+  background: linear-gradient(transparent, rgb(15 18 17 / 62%));
+  color: #fff;
+  text-align: center;
+}
+
+.work-project-card--draft .work-project-card__category {
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.work-project-card--draft .work-project-card__title {
+  font-size: clamp(20px, 1.9vw, 28px);
+  text-wrap: balance;
+}
+
+.work-project-card--draft .work-project-card__year {
+  margin-top: 2px;
+  color: #fff;
+  opacity: 0.82;
+  font-size: 11px;
+  letter-spacing: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.work-project-card--draft .work-project-card__action {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 14px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 88%);
+  color: #050505;
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 760px) {
+  .work-project-card--draft .work-project-card__meta {
+    padding: 52px 16px 22px;
+  }
+
+  .work-project-card--draft .work-project-card__title {
+    font-size: 18px;
+  }
+
+  .work-project-card--draft .work-project-card__action {
+    top: 10px;
+    right: 10px;
+    padding: 7px 10px;
+  }
+}
+
+/* The carousel cards are buttons, which don't take the page font on their
+   own; this keeps their text in Inter like the rest of the site. */
+.project-card {
+  font-family: inherit;
+}

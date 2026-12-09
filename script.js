@@ -936,10 +936,12 @@ const createDraftCard = (project, href = `project.html?preview=${encodeURICompon
     } else {
       placeholderTitle.textContent = project.displayTitle;
     }
-    // A card with a backdrop photo already has artwork, so it drops the "artwork pending" label.
-    if (project.backdrop) placeholder.append(placeholderTitle);
-    else placeholder.append(placeholderLabel, placeholderTitle);
-    artwork.append(placeholder);
+    // A card with a backdrop photo shows the photo alone, like the home page
+    // carousel; the project name sits in the label at the bottom instead.
+    if (!project.backdrop) {
+      placeholder.append(placeholderLabel, placeholderTitle);
+      artwork.append(placeholder);
+    }
   }
 
   const meta = document.createElement("span");
@@ -966,8 +968,12 @@ const createDraftCard = (project, href = `project.html?preview=${encodeURICompon
     arrow.textContent = "↗";
   }
   action.append(arrow);
-  meta.append(category, year, title, action);
-  card.append(artwork, meta);
+  // Like the home page carousel cards: category, title and year in white,
+  // centred over a dark fade at the bottom of the cover; the action sits in
+  // the top-right corner.
+  meta.append(category, title, year);
+  artwork.append(meta, action);
+  card.append(artwork);
   return card;
 };
 
