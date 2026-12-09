@@ -78,14 +78,13 @@
     const quick = data.quickLook || null;
     const titleNode = root.querySelector("[data-sc-title]");
     const introNode = root.querySelector("[data-sc-intro]");
-    // Quick look: the project's real name is the headline and the tagline a
-    // subtitle, with a "Quick look" tag so the page reads as a summary.
+    // Quick look: the project's real name is the headline (the tagline stays
+    // on the case study), with a "Quick look" tag so the page reads as a summary.
     titleNode.textContent = quick ? data.pageTitle : data.title;
     introNode.textContent = data.intro;
     if (quick) {
       root.classList.add("is-quick-look");
       titleNode.before(el("p", "sc-quick-tag", `QUICK LOOK · ${quick.readTime || "1 MIN READ"}`));
-      if (data.title && data.title !== data.pageTitle) titleNode.after(el("p", "sc-tagline", data.title));
     }
 
     // Facts
@@ -180,7 +179,6 @@
     const caseRead = quick.caseStudyReadTime ? ` (${quick.caseStudyReadTime})` : "";
 
     const note = el("p", "sc-summary-note");
-    note.append(document.createTextNode("This is a one-minute summary. "));
     const noteLink = el("a", "sc-summary-note__link", `Read the full case study${caseRead}`);
     noteLink.href = href;
     noteLink.append(el("span", "sc-cta__arrow", " →"));
