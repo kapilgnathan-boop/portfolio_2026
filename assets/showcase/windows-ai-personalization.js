@@ -62,9 +62,9 @@ window.portfolioShowcase["windows-ai-personalization"] = {
     },
   ],
   facts: [
-    { label: "ROLE", text: "Senior Designer, leading the Settings revamp and the AI wallpaper experience." },
-    { label: "TEAM", text: "Worked with Settings, design system, search, cloud storage and engineering partners." },
-    { label: "SCOPE", text: "Picture sources, generative restyling, waiting states and apply controls in Windows Settings." },
+    { label: "ROLE", text: "Senior Designer. Led the Settings revamp and AI wallpaper experience." },
+    { label: "PARTNERED WITH", text: "Settings, design system, search, cloud & engineering." },
+    { label: "SCOPE", text: "Picture sources, generative restyling, wait states and apply controls." },
   ],
   // Quick look: a one-minute summary that points to the full case study.
   // The problem, three key decisions (moves) and where it landed; the rest

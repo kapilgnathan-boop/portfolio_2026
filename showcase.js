@@ -6,7 +6,7 @@
 
   const sources = {
     "hongs-kitchen": "assets/showcase/hongs-kitchen.js?v=showcase-5",
-    "windows-ai-personalization": "assets/showcase/windows-ai-personalization.js?v=showcase-6",
+    "windows-ai-personalization": "assets/showcase/windows-ai-personalization.js?v=showcase-7",
     "microsoft-family": "assets/showcase/microsoft-family.js?v=showcase-4",
     "family-reporting": "assets/showcase/family-reporting.js?v=showcase-2",
     "dominos-address-fix": "assets/showcase/dominos-address-fix.js?v=showcase-1",
@@ -128,7 +128,7 @@
 
     if (quick && quick.landed && quick.landed.length) {
       const landed = el("div", "sc-col sc-landed");
-      landed.append(el("h2", "sc-section-title", "Where it landed"));
+      landed.append(el("h2", "sc-section-title", quick.landedTitle || "Outcome"));
       const list = el("ul", "sc-bullets");
       quick.landed.forEach((line) => list.append(el("li", "", line)));
       landed.append(list);
