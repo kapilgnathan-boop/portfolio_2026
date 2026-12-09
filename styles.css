@@ -6165,52 +6165,11 @@ html.has-dialog {
   border-top: 1px solid #ededed;
 }
 
-.sc-teaser {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  align-self: stretch;
-  padding: 32px;
-  background: #f4f4f2;
-}
-
-.sc-teaser__list {
-  display: grid;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: teaser;
-}
-
-.sc-teaser__list li {
-  position: relative;
-  padding-left: 34px;
-  font-size: 17px;
-  line-height: 1.5;
-  counter-increment: teaser;
-}
-
-.sc-teaser__list li::before {
-  content: counter(teaser, decimal-leading-zero);
-  position: absolute;
-  top: 4px;
-  left: 0;
-  color: #656660;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-}
-
 .sc-case-bar {
   display: none;
 }
 
 @media (max-width: 760px) {
-  .sc-teaser {
-    padding: 24px 20px;
-  }
-
   .sc-case-bar {
     position: fixed;
     z-index: 30;
@@ -6504,34 +6463,35 @@ body[class] .site-header {
   }
 }
 
-/* "In the full case study": rounded like the preview window, with the
-   case study button inside it. Next project then sits alone on the right. */
-.sc-teaser {
-  border-radius: 16px;
-}
-
-.sc-teaser .sc-cta--primary {
-  align-self: flex-start;
-  margin-top: 8px;
-}
-
+/* Coming-soon previews: Next project sits alone, on the right. */
 .sc-actions--next-only {
   justify-content: flex-end;
 }
 
-@media (max-width: 560px) {
-  .sc-teaser {
-    border-radius: 12px;
-  }
+/* Gallery thumbnails: rounded like the preview window, with a little
+   more space between them so the corners read. */
+.sc-gallery__frame,
+.sc-thumbs {
+  gap: 8px;
 }
 
-@media (max-width: 760px) {
-  .sc-teaser .sc-cta--primary {
-    align-self: stretch;
+.sc-thumb,
+.sc-thumb::after {
+  border-radius: 8px;
+}
+
+.sc-thumb {
+  overflow: hidden;
+}
+
+@media (max-width: 560px) {
+  .sc-gallery__frame,
+  .sc-thumbs {
+    gap: 6px;
   }
 
-  .sc-teaser .sc-cta__arrow {
-    margin-left: auto;
-    padding-left: 12px;
+  .sc-thumb,
+  .sc-thumb::after {
+    border-radius: 6px;
   }
 }

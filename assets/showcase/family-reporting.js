@@ -80,14 +80,6 @@ window.portfolioShowcase["family-reporting"] = {
       "Template fixes and new subject lines moved into development and testing; full rollout not yet confirmed.",
       "Engagement and satisfaction not yet measured.",
     ],
-    inCaseStudy: [
-      "The opportunity, and what stood in the way",
-      "Four principles, from status before detail to a system, not emails",
-      "A hierarchy parents can scan, and honest empty states",
-      "Clear web safety reporting, and a reusable template",
-      "How a report is built, and the questions worked through with engineering",
-      "Outcome and reflection",
-    ],
   },
   moves: [
     {

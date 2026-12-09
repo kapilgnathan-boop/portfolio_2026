@@ -80,14 +80,6 @@ window.portfolioShowcase["hongs-kitchen"] = {
       "Reported fewer group-ordering and service errors (qualitative).",
       "Reported as later adapted for other restaurant brands; scope per brand not yet confirmed.",
     ],
-    inCaseStudy: [
-      "The restaurant context, and the opportunity",
-      "Field research at five outlets, with 20+ staff and 30+ customers",
-      "Four principles, from choice without pressure to flexibility with guardrails",
-      "Table ordering, group ordering, item-level tracking and diner control",
-      "A shared service architecture, and the operational trade-offs",
-      "Journey maps, CSAT and competitive analysis, and design iterations",
-    ],
   },
   moves: [
     {

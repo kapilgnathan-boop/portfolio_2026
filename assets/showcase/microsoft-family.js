@@ -81,14 +81,6 @@ window.portfolioShowcase["microsoft-family"] = {
       "The phased plan and web prototype became shared references for product and engineering (qualitative).",
       "Release status and usage results not yet confirmed.",
     ],
-    inCaseStudy: [
-      "Research signals, the opportunity and what stood in the way",
-      "Four principles, from parent intent to phasing the vision",
-      "A dashboard built on three pillars, and getting families set up",
-      "An architecture that scales, and a web system made for the browser",
-      "Questions worked through with product and engineering",
-      "Explorations, outcome and reflection",
-    ],
   },
   moves: [
     {

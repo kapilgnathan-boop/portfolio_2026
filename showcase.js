@@ -5,12 +5,12 @@
   if (!root) return;
 
   const sources = {
-    "hongs-kitchen": "assets/showcase/hongs-kitchen.js?v=showcase-6",
-    "windows-ai-personalization": "assets/showcase/windows-ai-personalization.js?v=showcase-7",
-    "microsoft-family": "assets/showcase/microsoft-family.js?v=showcase-5",
-    "family-reporting": "assets/showcase/family-reporting.js?v=showcase-3",
-    "dominos-address-fix": "assets/showcase/dominos-address-fix.js?v=showcase-2",
-    "ai-cursor-creator": "assets/showcase/ai-cursor-creator.js?v=showcase-6",
+    "hongs-kitchen": "assets/showcase/hongs-kitchen.js?v=showcase-7",
+    "windows-ai-personalization": "assets/showcase/windows-ai-personalization.js?v=showcase-8",
+    "microsoft-family": "assets/showcase/microsoft-family.js?v=showcase-6",
+    "family-reporting": "assets/showcase/family-reporting.js?v=showcase-4",
+    "dominos-address-fix": "assets/showcase/dominos-address-fix.js?v=showcase-3",
+    "ai-cursor-creator": "assets/showcase/ai-cursor-creator.js?v=showcase-7",
   };
 
   // "Next project" follows the Work page order and wraps round to the first.
@@ -176,9 +176,8 @@
     root.hidden = false;
   };
 
-  // Quick look: a note under the intro that this is a summary, a list of
-  // what the full case study covers, and on phones a bar fixed to the bottom
-  // of the screen, all leading to the full case study.
+  // Quick look: a link to the full case study under the intro, and on phones
+  // a bar fixed to the bottom of the screen that leads to it too.
   const addQuickLookLinks = (quick, href, cta) => {
     const caseRead = quick.caseStudyReadTime ? ` (${quick.caseStudyReadTime})` : "";
 
@@ -190,21 +189,6 @@
     note.append(noteLink);
     root.querySelector("[data-sc-intro]").after(note);
 
-    if (quick.inCaseStudy && quick.inCaseStudy.length) {
-      const teaser = el("section", "sc-teaser");
-      teaser.setAttribute("aria-labelledby", "sc-teaser-title");
-      const heading = el("h2", "sc-section-title", "In the full case study");
-      heading.id = "sc-teaser-title";
-      const list = el("ul", "sc-teaser__list");
-      quick.inCaseStudy.forEach((line) => list.append(el("li", "", line)));
-      teaser.append(heading, list);
-      // The case study button belongs to this list, so it moves inside it;
-      // Next project is then left alone in the row below, on the right.
-      const actions = root.querySelector(".sc-actions");
-      teaser.append(cta);
-      actions.classList.add("sc-actions--next-only");
-      actions.before(teaser);
-    }
     if (quick.caseStudyReadTime) cta.firstChild.textContent = `READ THE FULL CASE STUDY · ${quick.caseStudyReadTime} `;
 
     const bar = el("a", "sc-case-bar");

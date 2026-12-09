@@ -80,14 +80,6 @@ window.portfolioShowcase["windows-ai-personalization"] = {
       "Gave partner teams one shared direction for AI personalization (self-reported).",
       "Release and usage results are not measured yet.",
     ],
-    inCaseStudy: [
-      "Where personalization lives in Windows, and the opportunity",
-      "Five gaps in today’s experience, from a heuristic review",
-      "Four design principles, from intent before automation to every state designed",
-      "One model for every picture source, the restyle flow, generation states and apply controls",
-      "How the system fits together, and the questions worked through with engineering",
-      "Outcome and reflection",
-    ],
   },
   moves: [
     {

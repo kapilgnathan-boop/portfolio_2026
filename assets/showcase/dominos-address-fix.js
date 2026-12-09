@@ -64,14 +64,6 @@ window.portfolioShowcase["dominos-address-fix"] = {
       "Clearer communication and easier reuse of saved addresses.",
       "Design validation was part of the project.",
     ],
-    inCaseStudy: [
-      "The business and user challenge",
-      "My role and the design strategy",
-      "Making location access intuitive",
-      "Designing for recognition, not recall",
-      "Designing for real-world location uncertainty",
-      "Validation, the result and the takeaway",
-    ],
   },
   moves: [
     {

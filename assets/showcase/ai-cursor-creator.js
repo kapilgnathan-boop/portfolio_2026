@@ -92,13 +92,6 @@ window.portfolioShowcase["ai-cursor-creator"] = {
       "A manual, file-by-file task became fast and repeatable (self-assessed).",
       "Adoption beyond my own work was limited; time saved wasn’t measured.",
     ],
-    inCaseStudy: [
-      "The wider AI design-tooling experiments this tool came from",
-      "Four lessons, from problem before tool to safe by default",
-      "An AI-assisted asset builder, prototyping with code and workflow experiments",
-      "What didn’t work, and how it reframed my practice",
-      "Outcome and reflection",
-    ],
   },
   moves: [
     {
