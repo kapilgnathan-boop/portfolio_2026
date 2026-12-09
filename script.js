@@ -983,8 +983,9 @@ const OPEN_CASE_STUDIES = new Set(["windows-ai-personalization", "hongs-kitchen-
 // can be edited there. Remove a slug once its case study is finished to publish it.
 const IN_PROGRESS_CASE_STUDIES = new Set(["microsoft-family", "windows-motion", "family-reporting", "ai-design-tooling"]);
 const isCaseStudyPublished = (slug) => isLocalMachine || !IN_PROGRESS_CASE_STUDIES.has(slug);
-// showcase.js uses this to hide the "full case study" button for unpublished ones.
-window.portfolioCaseStudyPublished = isCaseStudyPublished;
+// showcase.js uses this to hide the "full case study" button for unfinished ones.
+// It follows the live rule even on localhost, so previews never link to a draft.
+window.portfolioCaseStudyPublished = (slug) => !IN_PROGRESS_CASE_STUDIES.has(slug);
 
 const localDraftProjects = [
   {
