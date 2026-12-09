@@ -6354,3 +6354,35 @@ body[class] .site-header {
     padding: 28px 10px 10px;
   }
 }
+
+/* ==========================================================
+   Inner pages on phones: no mode toggle in the header, so the
+   links share one row with KG (60px instead of 105px), and the
+   page content starts 32px under the header line. Below 360px
+   the links fall back to their own row so nothing is cut off.
+   ========================================================== */
+@media (min-width: 360px) and (max-width: 760px) {
+  body[class] .site-header {
+    grid-template-columns: auto 1fr;
+    height: 60px;
+    padding: 0 20px;
+    row-gap: 0;
+  }
+
+  body[class] .main-nav {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    gap: clamp(12px, 4.6vw, 20px);
+  }
+}
+
+@media (max-width: 760px) {
+  body[class] .project-detail-hero {
+    padding-top: 32px;
+  }
+
+  body[class] .work-index-hero {
+    padding-top: 32px;
+  }
+}
