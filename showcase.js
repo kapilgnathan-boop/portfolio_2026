@@ -194,7 +194,12 @@
       const list = el("ul", "sc-teaser__list");
       quick.inCaseStudy.forEach((line) => list.append(el("li", "", line)));
       teaser.append(heading, list);
-      root.querySelector(".sc-actions").before(teaser);
+      // The case study button belongs to this list, so it moves inside it;
+      // Next project is then left alone in the row below, on the right.
+      const actions = root.querySelector(".sc-actions");
+      teaser.append(cta);
+      actions.classList.add("sc-actions--next-only");
+      actions.before(teaser);
     }
     if (quick.caseStudyReadTime) cta.firstChild.textContent = `READ THE FULL CASE STUDY · ${quick.caseStudyReadTime} `;
 

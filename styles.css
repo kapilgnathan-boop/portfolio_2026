@@ -6503,3 +6503,35 @@ body[class] .site-header {
     gap: 32px;
   }
 }
+
+/* "In the full case study": rounded like the preview window, with the
+   case study button inside it. Next project then sits alone on the right. */
+.sc-teaser {
+  border-radius: 16px;
+}
+
+.sc-teaser .sc-cta--primary {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+
+.sc-actions--next-only {
+  justify-content: flex-end;
+}
+
+@media (max-width: 560px) {
+  .sc-teaser {
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .sc-teaser .sc-cta--primary {
+    align-self: stretch;
+  }
+
+  .sc-teaser .sc-cta__arrow {
+    margin-left: auto;
+    padding-left: 12px;
+  }
+}
