@@ -6418,3 +6418,21 @@ body[class] .site-header {
     padding-top: 32px;
   }
 }
+
+/* Preview details on phones: two lines instead of three. Year and
+   category share the first line; the area line, the longest, sits
+   alone on the second. */
+@media (max-width: 520px) {
+  .showcase-meta.project-detail-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+  }
+
+  .showcase-meta > .showcase-meta__tight {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}
