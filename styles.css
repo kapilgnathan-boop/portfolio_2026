@@ -6479,3 +6479,27 @@ body[class] .site-header {
     line-height: 1.45;
   }
 }
+
+/* Key decisions: the number sits in its own 28px column, so the
+   context line, the title and the text all start at the same edge. */
+.sc-move {
+  position: relative;
+  padding-left: 28px;
+}
+
+.sc-move__number {
+  position: absolute;
+  left: 0;
+  margin-right: 0;
+}
+
+/* Phones: tighter space under section headings and between sections. */
+@media (max-width: 760px) {
+  .sc-col {
+    gap: 16px;
+  }
+
+  .sc-body {
+    gap: 32px;
+  }
+}
