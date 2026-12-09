@@ -6,7 +6,7 @@
 
   const sources = {
     "hongs-kitchen": "assets/showcase/hongs-kitchen.js?v=showcase-5",
-    "windows-ai-personalization": "assets/showcase/windows-ai-personalization.js?v=showcase-5",
+    "windows-ai-personalization": "assets/showcase/windows-ai-personalization.js?v=showcase-6",
     "microsoft-family": "assets/showcase/microsoft-family.js?v=showcase-4",
     "family-reporting": "assets/showcase/family-reporting.js?v=showcase-2",
     "dominos-address-fix": "assets/showcase/dominos-address-fix.js?v=showcase-1",
@@ -75,8 +75,18 @@
       group.append(el("span", "section-label", item.label), el("span", "", item.value));
       meta.append(group);
     });
-    root.querySelector("[data-sc-title]").textContent = data.title;
-    root.querySelector("[data-sc-intro]").textContent = data.intro;
+    const quick = data.quickLook || null;
+    const titleNode = root.querySelector("[data-sc-title]");
+    const introNode = root.querySelector("[data-sc-intro]");
+    // Quick look: the project's real name is the headline and the tagline a
+    // subtitle, with a "Quick look" tag so the page reads as a summary.
+    titleNode.textContent = quick ? data.pageTitle : data.title;
+    introNode.textContent = data.intro;
+    if (quick) {
+      root.classList.add("is-quick-look");
+      titleNode.before(el("p", "sc-quick-tag", `QUICK LOOK · ${quick.readTime || "1 MIN READ"}`));
+      if (data.title && data.title !== data.pageTitle) titleNode.after(el("p", "sc-tagline", data.title));
+    }
 
     // Facts
     const facts = root.querySelector("[data-sc-facts]");
@@ -86,12 +96,17 @@
       facts.append(item);
     });
 
-    // At a glance
-    root.querySelector("[data-sc-glance-title]").textContent = data.glanceTitle || "AT A GLANCE";
+    // At a glance (a quick look shows only the problem here; where it landed
+    // follows the key decisions)
+    root.querySelector("[data-sc-glance-title]").textContent = quick ? "The problem" : data.glanceTitle || "AT A GLANCE";
     const glance = root.querySelector("[data-sc-glance]");
-    (data.glance || []).forEach((block) => {
+    const glanceBlocks = quick
+      ? [{ text: quick.problem }]
+      : data.glance || [];
+    if (quick) glance.classList.add("sc-glance--quick");
+    glanceBlocks.forEach((block) => {
       const section = el("section", "sc-block");
-      section.append(el("h3", "sc-block__title", block.title));
+      if (block.title) section.append(el("h3", "sc-block__title", block.title));
       if (block.text) section.append(el("p", "sc-block__text", block.text));
       if (block.bullets && block.bullets.length) {
         const list = el("ul", "sc-bullets");
@@ -102,7 +117,7 @@
     });
 
     // Key moves
-    root.querySelector("[data-sc-moves-title]").textContent = data.movesTitle || "KEY MOVES";
+    root.querySelector("[data-sc-moves-title]").textContent = quick ? quick.decisionsTitle || "Key decisions" : data.movesTitle || "KEY MOVES";
     const moves = root.querySelector("[data-sc-moves]");
     (data.moves || []).forEach((move, index) => {
       const item = el("li", "sc-move");
@@ -111,6 +126,15 @@
       item.append(context, el("h3", "sc-block__title", move.title), el("p", "sc-block__text", move.text));
       moves.append(item);
     });
+
+    if (quick && quick.landed && quick.landed.length) {
+      const landed = el("div", "sc-col sc-landed");
+      landed.append(el("h2", "sc-section-title", "Where it landed"));
+      const list = el("ul", "sc-bullets");
+      quick.landed.forEach((line) => list.append(el("li", "", line)));
+      landed.append(list);
+      moves.closest(".sc-col").after(landed);
+    }
 
     // Full case study, or the on-request panel
     const cta = root.querySelector("[data-sc-cta]");
@@ -128,6 +152,7 @@
       cta.append(el("span", "sc-cta__arrow", "↗"));
       cta.lastChild.setAttribute("aria-hidden", "true");
       cta.hidden = false;
+      if (quick) addQuickLookLinks(quick, data.fullCaseStudy.href, cta);
     } else {
       access.hidden = false;
     }
@@ -146,6 +171,56 @@
 
     setupGallery(data.gallery || []);
     root.hidden = false;
+  };
+
+  // Quick look: a note under the intro that this is a summary, a list of
+  // what the full case study covers, and on phones a bar fixed to the bottom
+  // of the screen, all leading to the full case study.
+  const addQuickLookLinks = (quick, href, cta) => {
+    const caseRead = quick.caseStudyReadTime ? ` (${quick.caseStudyReadTime})` : "";
+
+    const note = el("p", "sc-summary-note");
+    note.append(document.createTextNode("This is a one-minute summary. "));
+    const noteLink = el("a", "sc-summary-note__link", `Read the full case study${caseRead}`);
+    noteLink.href = href;
+    noteLink.append(el("span", "sc-cta__arrow", " →"));
+    noteLink.lastChild.setAttribute("aria-hidden", "true");
+    note.append(noteLink);
+    root.querySelector("[data-sc-intro]").after(note);
+
+    if (quick.inCaseStudy && quick.inCaseStudy.length) {
+      const teaser = el("section", "sc-teaser");
+      teaser.setAttribute("aria-labelledby", "sc-teaser-title");
+      const heading = el("h2", "sc-section-title", "In the full case study");
+      heading.id = "sc-teaser-title";
+      const list = el("ul", "sc-teaser__list");
+      quick.inCaseStudy.forEach((line) => list.append(el("li", "", line)));
+      teaser.append(heading, list);
+      root.querySelector(".sc-actions").before(teaser);
+    }
+    if (quick.caseStudyReadTime) cta.firstChild.textContent = `READ THE FULL CASE STUDY · ${quick.caseStudyReadTime} `;
+
+    const bar = el("a", "sc-case-bar");
+    bar.href = href;
+    bar.append(el("span", "", "Read the full case study"), el("span", "sc-case-bar__arrow", "→"));
+    bar.lastChild.setAttribute("aria-hidden", "true");
+    bar.hidden = true;
+    document.body.append(bar);
+    // The bar shows once the note under the intro has scrolled away, and
+    // steps aside while the case study button itself is on screen.
+    if ("IntersectionObserver" in window) {
+      let noteGone = false;
+      let ctaShown = false;
+      const sync = () => { bar.hidden = !noteGone || ctaShown; };
+      new IntersectionObserver(([entry]) => {
+        noteGone = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        sync();
+      }).observe(note);
+      new IntersectionObserver(([entry]) => {
+        ctaShown = entry.isIntersecting;
+        sync();
+      }).observe(cta);
+    }
   };
 
   const setupGallery = (items) => {

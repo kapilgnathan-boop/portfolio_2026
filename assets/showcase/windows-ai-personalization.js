@@ -1,4 +1,4 @@
-// Windows AI Personalization: quick project preview (draft).
+// Windows AI Personalization: quick look (a one-minute summary of the case study).
 // Source: assets/case-studies/06-windows-ai-personalization/case-study-data.js,
 // rewritten for recruiters. No colleague names, internal code names, links,
 // telemetry or roadmap dates. Impact stays qualitative; nothing here is a
@@ -66,68 +66,29 @@ window.portfolioShowcase["windows-ai-personalization"] = {
     { label: "TEAM", text: "Worked with Settings, design system, search, cloud storage and engineering partners." },
     { label: "SCOPE", text: "Picture sources, generative restyling, waiting states and apply controls in Windows Settings." },
   ],
-  glanceTitle: "AT A GLANCE",
-  glance: [
-    {
-      title: "The challenge",
-      text: "Wallpapers now come from many places, and generative AI can restyle any of them. That changes how people discover options, how long they wait and how much they trust the result.",
-      bullets: [
-        "AI restyling was easy to miss.",
-        "Waiting for a generated result felt silent and uncertain.",
-        "It was unclear whether results should apply on their own.",
-        "Each picture source followed its own rules.",
-      ],
-    },
-    {
-      title: "My contribution",
-      bullets: [
-        "Led the design of the Settings revamp and AI wallpaper experience.",
-        "Ran design sprints and shaped end-to-end flows.",
-        "Built interactive prototypes for the generative states.",
-        "Aligned partner teams on one direction.",
-      ],
-    },
-    {
-      title: "The approach",
-      bullets: [
-        "Heuristic review of the existing experience, which surfaced five gaps.",
-        "Secondary research on appetite for personalization.",
-        "Turned each gap into a design principle and a design decision.",
-      ],
-    },
-    {
-      title: "The design direction",
-      bullets: [
-        "One model for local pictures, Windows Spotlight, cloud photos and future sources.",
-        "Restyling offered inside the wallpaper flow, where people already are.",
-        "Designed loading, progress, notification and error states.",
-        "A clear choice between applying automatically and reviewing first.",
-      ],
-    },
-    {
-      title: "Execution and status",
-      bullets: [
-        "Core journeys and major flows complete; refinement continued on edge cases and errors.",
-        "Release status not yet confirmed.",
-      ],
-    },
-    {
-      title: "Outcome",
-      bullets: [
-        "Gave partner teams one shared direction for AI personalization (qualitative, self-reported).",
-        "Early alignment with engineering and the design system surfaced constraints before build.",
-        "Usage results not yet measured.",
-      ],
-    },
-    {
-      title: "Reflection",
-      bullets: [
-        "An AI feature is only as good as its discoverability, feedback and control.",
-        "Generative states are best explored in prototypes, not static screens.",
-      ],
-    },
-  ],
-  movesTitle: "REFLECTION",
+  // Quick look: a one-minute summary that points to the full case study.
+  // The problem, three key decisions (moves) and where it landed; the rest
+  // (approach, execution, reflection) lives in the case study.
+  quickLook: {
+    readTime: "1 MIN READ",
+    caseStudyReadTime: "6 MIN READ",
+    problem:
+      "Wallpapers now come from many places, and generative AI can restyle any of them. But restyling was easy to miss, the wait for a result felt silent, and people couldn’t tell whether a result would replace their wallpaper on its own.",
+    decisionsTitle: "Three key decisions",
+    landed: [
+      "Core journeys and major flows are complete; edge cases and errors were still being refined.",
+      "Gave partner teams one shared direction for AI personalization (self-reported).",
+      "Release and usage results are not measured yet.",
+    ],
+    inCaseStudy: [
+      "Where personalization lives in Windows, and the opportunity",
+      "Five gaps in today’s experience, from a heuristic review",
+      "Four design principles, from intent before automation to every state designed",
+      "One model for every picture source, the restyle flow, generation states and apply controls",
+      "How the system fits together, and the questions worked through with engineering",
+      "Outcome and reflection",
+    ],
+  },
   moves: [
     {
       context: "AI restyling was hard to find",
