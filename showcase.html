@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=showcase-80" />
+    <link rel="stylesheet" href="styles.css?v=showcase-81" />
   </head>
   <body class="project-page showcase-page">
     <header class="site-header">
@@ -41,25 +41,27 @@
       </section>
 
       <section class="sc-gallery" aria-roledescription="carousel" aria-label="Project media" data-sc-gallery>
-        <div class="sc-gallery__controls">
-          <button class="sc-round sc-sound" type="button" data-sc-sound aria-label="Turn sound on" aria-pressed="false" hidden>
-            <svg class="sc-icon-muted" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 8v4h3l4 3.5v-11l-4 3.5zM13.5 8l4 4M17.5 8l-4 4" /></svg>
-            <svg class="sc-icon-sound" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 8v4h3l4 3.5v-11l-4 3.5zM13.5 7.5a3.5 3.5 0 0 1 0 5M15.5 5.5a6.5 6.5 0 0 1 0 9" /></svg>
-          </button>
-          <button class="sc-round" type="button" data-sc-prev aria-label="Previous media">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6" /></svg>
-          </button>
-          <button class="sc-round" type="button" data-sc-next aria-label="Next media">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6" /></svg>
-          </button>
-          <button class="sc-round" type="button" data-sc-toggle aria-label="Pause autoplay">
-            <svg class="sc-icon-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10" /></svg>
-            <svg class="sc-icon-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11l9-5.5z" /></svg>
-          </button>
-        </div>
         <div class="sc-gallery__frame">
-          <div class="sc-stage" data-sc-stage aria-live="polite"></div>
-          <div class="sc-progress" aria-hidden="true"><span data-sc-bar></span></div>
+          <div class="sc-window">
+            <div class="sc-stage" data-sc-stage aria-live="polite"></div>
+            <button class="sc-round sc-window__nav sc-window__nav--prev" type="button" data-sc-prev aria-label="Previous media">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6" /></svg>
+            </button>
+            <button class="sc-round sc-window__nav sc-window__nav--next" type="button" data-sc-next aria-label="Next media">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6" /></svg>
+            </button>
+            <div class="sc-window__bar">
+              <button class="sc-round sc-window__button" type="button" data-sc-toggle aria-label="Pause autoplay">
+                <svg class="sc-icon-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10" /></svg>
+                <svg class="sc-icon-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11l9-5.5z" /></svg>
+              </button>
+              <div class="sc-progress" aria-hidden="true"><span data-sc-bar></span></div>
+              <button class="sc-round sc-sound sc-window__button" type="button" data-sc-sound aria-label="Turn sound on" aria-pressed="false" hidden>
+                <svg class="sc-icon-muted" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 8v4h3l4 3.5v-11l-4 3.5zM13.5 8l4 4M17.5 8l-4 4" /></svg>
+                <svg class="sc-icon-sound" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 8v4h3l4 3.5v-11l-4 3.5zM13.5 7.5a3.5 3.5 0 0 1 0 5M15.5 5.5a6.5 6.5 0 0 1 0 9" /></svg>
+              </button>
+            </div>
+          </div>
           <div class="sc-thumbs" data-sc-thumbs></div>
         </div>
       </section>

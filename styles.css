@@ -6240,3 +6240,117 @@ html.has-dialog {
 body[class] .site-header {
   border-bottom: 1px solid #e6e6e6;
 }
+
+/* ==========================================================
+   Preview gallery: controls inside the window. Back and next sit
+   on each side; pause (left), the slide progress line and mute
+   (right) sit on a dark strip along the bottom, like the case
+   study video. On desktop they fade in while the pointer is over
+   the window or a control has focus; on touch screens they stay.
+   ========================================================== */
+.sc-window {
+  position: relative;
+  overflow: hidden;
+}
+
+.sc-window__nav,
+.sc-window__bar {
+  transition: opacity 240ms ease;
+}
+
+.sc-window__nav {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(8px);
+  transform: translateY(-50%);
+}
+
+.sc-window__nav--prev {
+  left: 16px;
+}
+
+.sc-window__nav--next {
+  right: 16px;
+}
+
+.sc-window__bar {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 16px 16px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.55) 100%);
+  pointer-events: none;
+}
+
+.sc-window__bar > * {
+  pointer-events: auto;
+}
+
+.sc-window__button {
+  flex: none;
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(8px);
+}
+
+.sc-window__nav:hover,
+.sc-window__button:hover {
+  border-color: #ffffff;
+  background: #ffffff;
+}
+
+.sc-window__nav:focus-visible,
+.sc-window__button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.sc-window .sc-progress {
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.sc-window .sc-progress span {
+  border-radius: 2px;
+  background: #ffffff;
+}
+
+@media (hover: hover) {
+  .sc-window:not(:hover):not(:focus-within) .sc-window__nav,
+  .sc-window:not(:hover):not(:focus-within) .sc-window__bar {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .sc-window__nav,
+  .sc-window__button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .sc-window__nav--prev {
+    left: 10px;
+  }
+
+  .sc-window__nav--next {
+    right: 10px;
+  }
+
+  .sc-window__bar {
+    gap: 8px;
+    padding: 28px 10px 10px;
+  }
+}
