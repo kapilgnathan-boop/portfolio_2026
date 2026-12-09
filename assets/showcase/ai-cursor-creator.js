@@ -75,69 +75,31 @@ window.portfolioShowcase["ai-cursor-creator"] = {
   ],
   facts: [
     { label: "ROLE", text: "Designer and builder, from concept to working tool." },
-    { label: "TOOLS", text: "Built with Claude and VS Code, as a Windows desktop app." },
-    { label: "SCOPE", text: "Palette extraction, cursor recolouring, in-context preview, and export or apply to Windows." },
+    { label: "TOOLS", text: "Claude and VS Code, as a Windows desktop app." },
+    { label: "SCOPE", text: "Palette extraction, cursor recolouring, preview, and export or apply." },
   ],
-  glanceTitle: "AT A GLANCE",
-  glance: [
-    {
-      title: "The challenge",
-      text: "A desktop theme can follow your wallpaper, but the cursor usually doesn’t. Restyling a full cursor set by hand is slow, and colours that look good can still be hard to see.",
-      bullets: [
-        "A full Windows cursor set has more than a dozen cursors, each in several sizes.",
-        "Picked colours need to stay readable on dark and light themes.",
-        "It’s hard to judge a cursor until you see it on a real desktop.",
-      ],
-    },
-    {
-      title: "My contribution",
-      bullets: [
-        "Designed and built the tool end to end with AI-assisted coding.",
-        "Defined how colours are picked from a photo and mapped onto a cursor.",
-        "Designed the preview views and the export and apply flow.",
-      ],
-    },
-    {
-      title: "How it works",
-      bullets: [
-        "Drop in a photo; it picks up to three vivid, distinct accent colours.",
-        "Load a cursor pack; each cursor’s body, stroke and shadow can be recoloured.",
-        "Choose one, two or three colours, set the outline, size and transparency.",
-        "Export a ready-to-install pack, or apply it to Windows directly.",
-      ],
-    },
-    {
-      title: "The design direction",
-      bullets: [
-        "Automatic by default: colours come from the photo, with a manual override.",
-        "Readability first: colour picking favours contrast, and the outline adapts to dark or light themes.",
-        "See it in context before applying, not just as a grid of icons.",
-      ],
-    },
-    {
-      title: "Execution and status",
-      bullets: [
-        "A working tool, used in my own practice.",
-        "A working slice of a wider idea: personalising the whole desktop from one photo.",
-        "Adoption beyond my own work was limited.",
-      ],
-    },
-    {
-      title: "Outcome",
-      bullets: [
-        "A manual, file-by-file task became fast and repeatable (qualitative, self-assessed).",
-        "Time saved and usage were not measured.",
-      ],
-    },
-    {
-      title: "Reflection",
-      bullets: [
-        "Building fast with AI is easy; building something others adopt is the real work.",
-        "Validate that a problem is shared before building a tool for it.",
-      ],
-    },
-  ],
-  movesTitle: "KEY MOVES",
+  // Quick look: a one-minute summary that points to the full case study.
+  // The problem, three key decisions (moves) and the outcome; the rest
+  // (approach, execution, reflection) lives in the case study.
+  quickLook: {
+    readTime: "1 MIN READ",
+    caseStudyReadTime: "4 MIN READ",
+    problem:
+      "A desktop theme can follow your wallpaper, but the cursor usually doesn’t. Restyling a full cursor set by hand is slow, and colours that look good can still be hard to see.",
+    decisionsTitle: "Three key decisions",
+    landed: [
+      "A working tool, used in my own practice.",
+      "A manual, file-by-file task became fast and repeatable (self-assessed).",
+      "Adoption beyond my own work was limited; time saved wasn’t measured.",
+    ],
+    inCaseStudy: [
+      "The wider AI design-tooling experiments this tool came from",
+      "Four lessons, from problem before tool to safe by default",
+      "An AI-assisted asset builder, prototyping with code and workflow experiments",
+      "What didn’t work, and how it reframed my practice",
+      "Outcome and reflection",
+    ],
+  },
   moves: [
     {
       context: "Matching a cursor to a wallpaper meant guessing colours",

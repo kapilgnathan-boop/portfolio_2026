@@ -63,72 +63,33 @@ window.portfolioShowcase["microsoft-family"] = {
     },
   ],
   facts: [
-    { label: "ROLE", text: "Senior Designer, shaping the information architecture, design framework and visual direction." },
-    { label: "TEAM", text: "Worked closely with product and engineering leaders through workshops and design reviews." },
-    { label: "SCOPE", text: "The family dashboard, setup, reporting and safety controls across mobile, web and Windows." },
+    { label: "ROLE", text: "Senior Designer. Led the information architecture, framework and visual direction." },
+    { label: "PARTNERED WITH", text: "Product and engineering leaders, through workshops and reviews." },
+    { label: "SCOPE", text: "Dashboard, setup, reporting and safety controls on mobile, web and Windows." },
   ],
-  glanceTitle: "AT A GLANCE",
-  glance: [
-    {
-      title: "The challenge",
-      text: "Microsoft Family had grown across mobile, web and Windows. Over time, what parents needed became hard to find and controls ended up in different places.",
-      bullets: [
-        "The home screen didn’t show what parents needed or what to do next.",
-        "Safety controls were spread across apps and surfaces.",
-        "Setup and connecting devices felt heavy.",
-        "Engineering needed decisions while the vision was still evolving.",
-      ],
-    },
-    {
-      title: "My contribution",
-      bullets: [
-        "Shaped the information architecture and design framework.",
-        "Set the migration approach, components and visual direction.",
-        "Wrote a phased design plan and ran workshops and reviews.",
-        "Built the prototypes that kept product and engineering aligned.",
-      ],
-    },
-    {
-      title: "The approach",
-      bullets: [
-        "Built on earlier Family research and jobs-to-be-done.",
-        "Mapped current flows and reviewed leading family-safety products.",
-        "Turned four problems into principles and design decisions.",
-      ],
-    },
-    {
-      title: "The design direction",
-      bullets: [
-        "A dashboard that leads with each family member, their status and the next action.",
-        "One structure for reporting, screen time, apps, web safety and approvals.",
-        "Simpler setup and device connection.",
-        "A web system made for the browser, not a stretched copy of mobile.",
-      ],
-    },
-    {
-      title: "Execution and status",
-      bullets: [
-        "Proposed and prototyped; engineering built an early version of the web structure to validate the design.",
-        "Release status not yet confirmed.",
-      ],
-    },
-    {
-      title: "Outcome",
-      bullets: [
-        "Leadership welcomed the phased plan and used it to check coverage of existing features (qualitative).",
-        "The web prototype became the shared reference for product and engineering reviews.",
-        "Usage results not yet measured.",
-      ],
-    },
-    {
-      title: "Reflection",
-      bullets: [
-        "Define the product clearly before committing to a visual hierarchy.",
-        "Feature parity is not layout parity.",
-      ],
-    },
-  ],
-  movesTitle: "REFLECTION",
+  // Quick look: a one-minute summary that points to the full case study.
+  // The problem, three key decisions (moves) and the outcome; the rest
+  // (approach, execution, reflection) lives in the case study.
+  quickLook: {
+    readTime: "1 MIN READ",
+    caseStudyReadTime: "5 MIN READ",
+    problem:
+      "Microsoft Family had grown across mobile, web and Windows. The home screen didn’t show parents what mattered, safety controls were spread across surfaces and setup felt heavy, while engineering needed decisions before the vision was settled.",
+    decisionsTitle: "Three key decisions",
+    landed: [
+      "Proposed and prototyped; engineering built an early version of the web structure to validate it.",
+      "The phased plan and web prototype became shared references for product and engineering (qualitative).",
+      "Release status and usage results not yet confirmed.",
+    ],
+    inCaseStudy: [
+      "Research signals, the opportunity and what stood in the way",
+      "Four principles, from parent intent to phasing the vision",
+      "A dashboard built on three pillars, and getting families set up",
+      "An architecture that scales, and a web system made for the browser",
+      "Questions worked through with product and engineering",
+      "Explorations, outcome and reflection",
+    ],
+  },
   moves: [
     {
       context: "Parents couldn’t find what mattered",

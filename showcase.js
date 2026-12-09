@@ -5,12 +5,12 @@
   if (!root) return;
 
   const sources = {
-    "hongs-kitchen": "assets/showcase/hongs-kitchen.js?v=showcase-5",
+    "hongs-kitchen": "assets/showcase/hongs-kitchen.js?v=showcase-6",
     "windows-ai-personalization": "assets/showcase/windows-ai-personalization.js?v=showcase-7",
-    "microsoft-family": "assets/showcase/microsoft-family.js?v=showcase-4",
-    "family-reporting": "assets/showcase/family-reporting.js?v=showcase-2",
-    "dominos-address-fix": "assets/showcase/dominos-address-fix.js?v=showcase-1",
-    "ai-cursor-creator": "assets/showcase/ai-cursor-creator.js?v=showcase-5",
+    "microsoft-family": "assets/showcase/microsoft-family.js?v=showcase-5",
+    "family-reporting": "assets/showcase/family-reporting.js?v=showcase-3",
+    "dominos-address-fix": "assets/showcase/dominos-address-fix.js?v=showcase-2",
+    "ai-cursor-creator": "assets/showcase/ai-cursor-creator.js?v=showcase-6",
   };
 
   // "Next project" follows the Work page order and wraps round to the first.
@@ -144,7 +144,11 @@
       : null;
     const isPublished = window.portfolioCaseStudyPublished ?? (() => true);
     if (caseStudySlug && !isPublished(caseStudySlug)) {
-      // Nothing to show yet.
+      // Not published yet: a quick look says so, instead of a link.
+      if (quick) {
+        introNode.after(el("p", "sc-summary-note", "Full case study coming soon."));
+        root.querySelector(".sc-actions").classList.add("sc-actions--next-only");
+      }
     } else if (data.fullCaseStudy) {
       cta.href = data.fullCaseStudy.href;
       cta.textContent = `${data.fullCaseStudy.label || "READ THE FULL CASE STUDY"} `;

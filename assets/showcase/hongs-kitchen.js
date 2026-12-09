@@ -62,71 +62,33 @@ window.portfolioShowcase["hongs-kitchen"] = {
     },
   ],
   facts: [
-    { label: "ROLE", text: "UX Design Manager and project lead, owning planning, strategy and delivery." },
-    { label: "TEAM", text: "A four-person design team, over four months in 2024." },
-    { label: "SCOPE", text: "Dine-in, takeaway and group ordering across a web app and mobile app." },
+    { label: "ROLE", text: "UX Design Manager and project lead." },
+    { label: "TEAM", text: "Four designers, over four months in 2024." },
+    { label: "SCOPE", text: "Dine-in, takeaway and group ordering on web and mobile." },
   ],
-  glanceTitle: "AT A GLANCE",
-  glance: [
-    {
-      title: "The challenge",
-      text: "In a busy quick-service restaurant, people choose under pressure: long queues, a shared menu board and groups trying to agree on one order.",
-      bullets: [
-        "Queues and crowded menu boards made choosing stressful.",
-        "Groups struggled to combine individual picks and shared dishes.",
-        "Customers couldn’t tell how their order was progressing.",
-        "In large orders, dishes arrived at different times.",
-      ],
-    },
-    {
-      title: "My contribution",
-      bullets: [
-        "Led planning, strategy and implementation as project lead.",
-        "Assigned work and guided a four-person team for four months.",
-        "Connected research findings to the experience direction.",
-        "Steered the team through to completion.",
-      ],
-    },
-    {
-      title: "The approach",
-      bullets: [
-        "Field research at five outlets with 20+ staff and 30+ customers.",
-        "Mapped the ordering journey from both sides of the counter.",
-        "Turned four moments of friction into design responses.",
-      ],
-    },
-    {
-      title: "The design direction",
-      bullets: [
-        "Order from the table instead of the queue.",
-        "A shared cart that companions can join.",
-        "Live status for each dish, with pickup alerts for takeaway.",
-        "Customise items and choose when each one is served.",
-      ],
-    },
-    {
-      title: "Execution and status",
-      bullets: [
-        "Designed for a progressive web app and a mobile app, covering dine-in and takeaway.",
-        "Reported as later adapted for other restaurant brands; scope per brand not yet confirmed.",
-      ],
-    },
-    {
-      title: "Outcome",
-      bullets: [
-        "Reported fewer group-ordering and service errors (qualitative).",
-        "Projected, not measured: a 200% rise in takeaway walk-ins choosing to dine in.",
-      ],
-    },
-    {
-      title: "Reflection",
-      bullets: [
-        "The strongest digital experiences are designed with the world beyond the screen in mind.",
-        "The most meaningful work happened at the boundary between the app and the kitchen.",
-      ],
-    },
-  ],
-  movesTitle: "REFLECTION",
+  // Quick look: a one-minute summary that points to the full case study.
+  // The problem, three key decisions (moves) and the outcome; the rest
+  // (approach, execution, reflection) lives in the case study.
+  quickLook: {
+    readTime: "1 MIN READ",
+    caseStudyReadTime: "9 MIN READ",
+    problem:
+      "In a busy quick-service restaurant, people ordered under pressure: long queues, one shared menu board and groups trying to agree on a single order. Once it was placed, nobody could see how it was going, and dishes arrived apart.",
+    decisionsTitle: "Three key decisions",
+    landed: [
+      "Designed for a web app and a mobile app, covering dine-in and takeaway.",
+      "Reported fewer group-ordering and service errors (qualitative).",
+      "Reported as later adapted for other restaurant brands; scope per brand not yet confirmed.",
+    ],
+    inCaseStudy: [
+      "The restaurant context, and the opportunity",
+      "Field research at five outlets, with 20+ staff and 30+ customers",
+      "Four principles, from choice without pressure to flexibility with guardrails",
+      "Table ordering, group ordering, item-level tracking and diner control",
+      "A shared service architecture, and the operational trade-offs",
+      "Journey maps, CSAT and competitive analysis, and design iterations",
+    ],
+  },
   moves: [
     {
       context: "Queues and menu boards pressured every choice",

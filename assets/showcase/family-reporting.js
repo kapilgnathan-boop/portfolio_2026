@@ -62,72 +62,33 @@ window.portfolioShowcase["family-reporting"] = {
     },
   ],
   facts: [
-    { label: "ROLE", text: "Senior Designer, owning the report hierarchy, empty states and template framework." },
-    { label: "TEAM", text: "Worked with product and engineering through reviews and handoff, over four months in 2026." },
-    { label: "SCOPE", text: "Weekly activity emails for parents, kept consistent with Family on web and mobile." },
+    { label: "ROLE", text: "Senior Designer. Owned the report hierarchy, empty states and template." },
+    { label: "PARTNERED WITH", text: "Product and engineering, through reviews and handoff." },
+    { label: "SCOPE", text: "Weekly activity emails for parents, consistent with Family on web and mobile." },
   ],
-  glanceTitle: "AT A GLANCE",
-  glance: [
-    {
-      title: "The challenge",
-      text: "For many parents, the weekly email is the first, and sometimes only, place they see their family’s activity. Over time the reports had become hard to read.",
-      bullets: [
-        "Inconsistent subject lines made reports easy to ignore.",
-        "Information competed for attention with no clear order.",
-        "A blank report could mean no device, no activity or an error.",
-        "Wording and links differed between email, web and mobile.",
-      ],
-    },
-    {
-      title: "My contribution",
-      bullets: [
-        "Redesigned the report hierarchy and subject lines.",
-        "Designed the empty states.",
-        "Built a reusable template framework with component specs.",
-        "Followed handoff through every open engineering question.",
-      ],
-    },
-    {
-      title: "The approach",
-      bullets: [
-        "Reviewed the existing reports and customer feedback.",
-        "Pushed for evidence behind hierarchy decisions, not visual taste.",
-        "Treated reporting as one system instead of fixing emails one by one.",
-      ],
-    },
-    {
-      title: "The design direction",
-      bullets: [
-        "A fixed order: the family member, the period, an overall status, then activity.",
-        "Clear subject lines and headlines.",
-        "Two empty states that explain what happened and what to do next.",
-        "Shared terms and link destinations across email, web and mobile.",
-      ],
-    },
-    {
-      title: "Execution and status",
-      bullets: [
-        "Designs and template framework delivered and confirmed complete.",
-        "Template fixes and updated subject lines moved into development and testing; full rollout not yet confirmed.",
-      ],
-    },
-    {
-      title: "Outcome",
-      bullets: [
-        "Turned one-off emails into a system engineering could build and extend (qualitative).",
-        "Colours, components, links and device colours documented for handoff.",
-        "Engagement and satisfaction not yet measured.",
-      ],
-    },
-    {
-      title: "Reflection",
-      bullets: [
-        "A target is not an outcome; design for what can actually be measured.",
-        "Empty states are a core part of the experience, not filler.",
-      ],
-    },
-  ],
-  movesTitle: "REFLECTION",
+  // Quick look: a one-minute summary that points to the full case study.
+  // The problem, three key decisions (moves) and the outcome; the rest
+  // (approach, execution, reflection) lives in the case study.
+  quickLook: {
+    readTime: "1 MIN READ",
+    caseStudyReadTime: "5 MIN READ",
+    problem:
+      "For many parents, the weekly email is the first, and sometimes only, place they see their family’s activity. But the reports were hard to read: nothing had a clear order, a blank report looked like an error and wording differed from web and mobile.",
+    decisionsTitle: "Three key decisions",
+    landed: [
+      "Designs and template framework delivered and confirmed complete.",
+      "Template fixes and new subject lines moved into development and testing; full rollout not yet confirmed.",
+      "Engagement and satisfaction not yet measured.",
+    ],
+    inCaseStudy: [
+      "The opportunity, and what stood in the way",
+      "Four principles, from status before detail to a system, not emails",
+      "A hierarchy parents can scan, and honest empty states",
+      "Clear web safety reporting, and a reusable template",
+      "How a report is built, and the questions worked through with engineering",
+      "Outcome and reflection",
+    ],
+  },
   moves: [
     {
       context: "Parents couldn’t tell what mattered",

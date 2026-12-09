@@ -47,68 +47,32 @@ window.portfolioShowcase["dominos-address-fix"] = {
   ],
   facts: [
     { label: "ROLE", text: "UX Design Manager and project lead." },
-    { label: "TEAM", text: "A four-person design team, over four months." },
-    { label: "SCOPE", text: "Address selection, location access and new-address entry in the mobile ordering app." },
+    { label: "TEAM", text: "Four designers, over four months." },
+    { label: "SCOPE", text: "Address selection, location access and new-address entry in the ordering app." },
   ],
-  glanceTitle: "AT A GLANCE",
-  glance: [
-    {
-      title: "The challenge",
-      text: "Customers kept re-entering addresses they had already saved, which led to confusion, frustration and abandoned orders.",
-      bullets: [
-        "Unclear information around addresses and location access.",
-        "Too few cues to help customers recall saved addresses.",
-        "Design and engineering bugs in the address flow.",
-        "Inaccurate GPS readings pointing to the wrong place.",
-      ],
-    },
-    {
-      title: "My contribution",
-      bullets: [
-        "Led a four-person team over four months as project lead.",
-        "Framed the problem as behaviour, interaction and technical reliability together.",
-        "Brought research, data and engineering perspectives into one direction.",
-      ],
-    },
-    {
-      title: "The approach",
-      bullets: [
-        "Field studies, app analytics and customer feedback.",
-        "Usability testing and customer-support data.",
-        "Traced where customers lost clarity and why saved addresses weren’t reused.",
-      ],
-    },
-    {
-      title: "The design direction",
-      bullets: [
-        "Explain location access in context, before asking for it.",
-        "Show relevant saved addresses as a visible choice.",
-        "Keep a clear path to add a genuinely new address, with a map-based form.",
-      ],
-    },
-    {
-      title: "Execution and status",
-      bullets: [
-        "Built on familiar mobile patterns: bottom sheets, saved-address cards and clear primary actions.",
-        "Design validation was part of the project.",
-      ],
-    },
-    {
-      title: "Outcome",
-      bullets: [
-        "Reported increase in customers allowing location access (exact figure being confirmed).",
-        "Clearer communication and easier reuse of saved addresses.",
-      ],
-    },
-    {
-      title: "Reflection",
-      bullets: [
-        "Good UX reduces uncertainty as much as it reduces steps.",
-        "A simple-looking interface problem often has several causes working together.",
-      ],
-    },
-  ],
-  movesTitle: "REFLECTION",
+  // Quick look: a one-minute summary that points to the full case study.
+  // The problem, three key decisions (moves) and the outcome; the rest
+  // (approach, execution, reflection) lives in the case study.
+  quickLook: {
+    readTime: "1 MIN READ",
+    caseStudyReadTime: "4 MIN READ",
+    problem:
+      "Customers kept re-entering addresses they had already saved. Location access was never explained, saved addresses were hard to recall and GPS sometimes pointed to the wrong place, so orders were abandoned.",
+    decisionsTitle: "Three key decisions",
+    landed: [
+      "Reported increase in customers allowing location access (exact figure being confirmed).",
+      "Clearer communication and easier reuse of saved addresses.",
+      "Design validation was part of the project.",
+    ],
+    inCaseStudy: [
+      "The business and user challenge",
+      "My role and the design strategy",
+      "Making location access intuitive",
+      "Designing for recognition, not recall",
+      "Designing for real-world location uncertainty",
+      "Validation, the result and the takeaway",
+    ],
+  },
   moves: [
     {
       context: "Location access felt like an unexplained request",
