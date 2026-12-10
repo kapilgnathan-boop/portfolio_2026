@@ -61,10 +61,13 @@ window.portfolioShowcase["hongs-kitchen"] = {
       alt: "Customer satisfaction research board grouping in-store feedback by category.",
     },
   ],
+  // Overview band: a sentence-start label, a short headline that finishes it,
+  // and one line of detail. "SO THAT" states the intent, not a measured result.
   facts: [
-    { label: "ROLE", text: "UX Design Manager and project lead." },
-    { label: "TEAM", text: "Four designers, over four months in 2024." },
-    { label: "SCOPE", text: "Dine-in, takeaway and group ordering on web and mobile." },
+    { label: "I LED", title: "The project and design team", text: "UX Design Manager and project lead." },
+    { label: "ALONGSIDE", title: "4 designers", text: "Over four months in 2024." },
+    { label: "ACROSS", title: "Dine-in and takeaway", text: "Group ordering on a web app and a mobile app." },
+    { label: "SO THAT", title: "Diners order at their own pace", text: "From the table, as one group order, with every dish tracked." },
   ],
   // Quick look: a one-minute summary that points to the full case study.
   // The problem, three key decisions (moves) and the outcome; the rest

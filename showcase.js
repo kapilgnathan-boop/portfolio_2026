@@ -5,12 +5,12 @@
   if (!root) return;
 
   const sources = {
-    "hongs-kitchen": "assets/showcase/hongs-kitchen.js?v=showcase-7",
-    "windows-ai-personalization": "assets/showcase/windows-ai-personalization.js?v=showcase-8",
-    "microsoft-family": "assets/showcase/microsoft-family.js?v=showcase-6",
-    "family-reporting": "assets/showcase/family-reporting.js?v=showcase-4",
-    "dominos-address-fix": "assets/showcase/dominos-address-fix.js?v=showcase-3",
-    "ai-cursor-creator": "assets/showcase/ai-cursor-creator.js?v=showcase-7",
+    "hongs-kitchen": "assets/showcase/hongs-kitchen.js?v=showcase-8",
+    "windows-ai-personalization": "assets/showcase/windows-ai-personalization.js?v=showcase-9",
+    "microsoft-family": "assets/showcase/microsoft-family.js?v=showcase-7",
+    "family-reporting": "assets/showcase/family-reporting.js?v=showcase-5",
+    "dominos-address-fix": "assets/showcase/dominos-address-fix.js?v=showcase-4",
+    "ai-cursor-creator": "assets/showcase/ai-cursor-creator.js?v=showcase-8",
   };
 
   // "Next project" follows the Work page order and wraps round to the first.
@@ -91,7 +91,10 @@
     const facts = root.querySelector("[data-sc-facts]");
     (data.facts || []).forEach((fact) => {
       const item = el("div", "sc-fact");
-      item.append(el("dt", "sc-label", fact.label), el("dd", "sc-fact__text", fact.text));
+      const detail = el("dd", "sc-fact__text");
+      if (fact.title) detail.append(el("strong", "sc-fact__title", fact.title), el("span", "sc-fact__detail", fact.text));
+      else detail.textContent = fact.text;
+      item.append(el("dt", "sc-label", fact.label), detail);
       facts.append(item);
     });
 
@@ -133,6 +136,8 @@
       quick.landed.forEach((line) => list.append(el("li", "", line)));
       landed.append(list);
       moves.closest(".sc-col").after(landed);
+      // The stills deck sits under the Outcome title, before its points.
+      landed.querySelector(".sc-section-title").after(root.querySelector("[data-sc-gallery]"));
     }
 
     // Full case study, or the on-request panel
@@ -172,8 +177,111 @@
       next.hidden = false;
     }
 
-    setupGallery(data.gallery || []);
+    // Films get their own window under the case-study link; the deck keeps the stills.
+    const media = data.gallery || [];
+    const isFilm = (item) => item.type === "video" && item.src;
+    // The film stays under the case-study link, even when the deck has moved under Outcome.
+    const overview = root.querySelector(".sc-overview");
+    media.filter(isFilm).forEach((item) => overview.before(createFilm(item)));
+    setupGallery(media.filter((item) => !isFilm(item)));
     root.hidden = false;
+  };
+
+  // A film window: plays muted while on screen and loops; pause, progress and
+  // (for films with audio) sound sit on a strip along the bottom, like the deck.
+  const createFilm = (item) => {
+    const section = el("section", "sc-film");
+    section.setAttribute("aria-label", item.label || "Project film");
+    const frame = el("div", "sc-film__frame");
+    const win = el("div", "sc-window sc-film__window");
+    if (item.background) win.style.background = item.background;
+
+    const video = document.createElement("video");
+    video.src = item.src;
+    if (item.poster) video.poster = item.poster;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    if (item.fit === "contain") video.classList.add("sc-film__video--contain");
+    video.className += " sc-film__video";
+    if (item.alt) video.setAttribute("aria-label", item.alt);
+
+    const bar = el("div", "sc-window__bar");
+    const toggle = el("button", "sc-round sc-window__button");
+    toggle.type = "button";
+    toggle.innerHTML = '<svg class="sc-icon-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10" /></svg><svg class="sc-icon-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11l9-5.5z" /></svg>';
+    const progress = el("div", "sc-progress");
+    progress.setAttribute("aria-hidden", "true");
+    const fill = el("span");
+    progress.append(fill);
+    bar.append(toggle, progress);
+
+    let sound = null;
+    if (item.audio) {
+      sound = el("button", "sc-round sc-sound sc-window__button");
+      sound.type = "button";
+      sound.innerHTML = '<svg class="sc-icon-muted" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 8v4h3l4 3.5v-11l-4 3.5zM13.5 8l4 4M17.5 8l-4 4" /></svg><svg class="sc-icon-sound" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 8v4h3l4 3.5v-11l-4 3.5zM13.5 7.5a3.5 3.5 0 0 1 0 5M15.5 5.5a6.5 6.5 0 0 1 0 9" /></svg>';
+      bar.append(sound);
+    }
+
+    win.append(video, bar);
+    frame.append(win);
+    section.append(frame);
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let wanted = !reduceMotion; // the visitor's play/pause choice
+    let visible = false;
+
+    const sync = () => {
+      if (wanted && visible && !document.hidden) video.play().catch(() => {});
+      else video.pause();
+      toggle.classList.toggle("is-paused", !wanted);
+      toggle.setAttribute("aria-label", wanted ? "Pause film" : "Play film");
+      if (sound) {
+        sound.classList.toggle("is-sound-on", !video.muted);
+        sound.setAttribute("aria-pressed", video.muted ? "false" : "true");
+        sound.setAttribute("aria-label", video.muted ? "Turn sound on" : "Turn sound off");
+      }
+    };
+
+    // Touch screens: like the deck, the strip fades 2s into playback and a tap
+    // on the film brings it back for 3s. With a mouse, a click plays or pauses.
+    const touch = window.matchMedia("(hover: none)");
+    let uiTimer = 0;
+    const showUi = (delay) => {
+      clearTimeout(uiTimer);
+      win.classList.remove("is-ui-hidden");
+      if (!touch.matches || !wanted) return;
+      uiTimer = setTimeout(() => { if (wanted) win.classList.add("is-ui-hidden"); }, delay);
+    };
+    toggle.addEventListener("click", () => { wanted = !wanted; sync(); showUi(3000); });
+    video.addEventListener("click", () => {
+      if (touch.matches) { showUi(3000); return; }
+      wanted = !wanted;
+      sync();
+    });
+    showUi(2000);
+    if (sound) sound.addEventListener("click", () => { video.muted = !video.muted; sync(); });
+    document.addEventListener("visibilitychange", sync);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      }, { threshold: 0.4 }).observe(win);
+    } else {
+      visible = true;
+    }
+
+    const tick = () => {
+      if (video.duration && Number.isFinite(video.duration)) {
+        fill.style.transform = `scaleX(${video.currentTime / video.duration})`;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    sync();
+    return section;
   };
 
   // Quick look: a link to the full case study under the intro, and on phones
@@ -217,8 +325,7 @@
   const setupGallery = (items) => {
     const gallery = root.querySelector("[data-sc-gallery]");
     const stage = gallery.querySelector("[data-sc-stage]");
-    const thumbs = gallery.querySelector("[data-sc-thumbs]");
-    const bar = gallery.querySelector("[data-sc-bar]");
+    const dashRow = gallery.querySelector("[data-sc-dashes]");
     const toggle = gallery.querySelector("[data-sc-toggle]");
     const soundButton = gallery.querySelector("[data-sc-sound]");
     // Videos start muted (browsers block autoplay with sound). Once the visitor
@@ -239,7 +346,10 @@
       slide.setAttribute("role", "group");
       slide.setAttribute("aria-roledescription", "slide");
       slide.setAttribute("aria-label", `${index + 1} of ${items.length}`);
-      slide.hidden = true;
+      // A side card brings itself to the front when clicked.
+      slide.addEventListener("click", () => {
+        if (index !== current) go(index, true);
+      });
 
       if (item.src && item.fit === "contain") slide.classList.add("sc-slide--contain");
       if (item.src && item.background) slide.style.background = item.background;
@@ -273,22 +383,17 @@
       return slide;
     });
 
-    const thumbButtons = items.map((item, index) => {
-      const button = el("button", "sc-thumb");
+    // One dash per item, like the case-study slideshow: earlier ones full,
+    // the current one filling, later ones empty. Each dash jumps to its item.
+    const dashes = items.map((item, index) => {
+      const button = el("button", "sc-dash");
       button.type = "button";
       button.setAttribute("aria-label", `Show ${kindLabel(item).toLowerCase()} ${index + 1}${item.label ? `: ${item.label}` : ""}`);
-      if (item.src) {
-        const src = item.type === "video" ? item.poster : item.src;
-        if (src) button.style.backgroundImage = `url("${src}")`;
-      } else {
-        button.classList.add("sc-thumb--placeholder");
-        button.style.setProperty("--sc-grey", PLACEHOLDER_GREYS[index % PLACEHOLDER_GREYS.length]);
-        button.append(el("span", "sc-thumb__number", String(index + 1)));
-      }
-      if (item.type === "video") button.append(el("span", "sc-thumb__video"));
+      const fill = el("span", "sc-dash__fill");
+      button.append(fill);
       button.addEventListener("click", () => go(index, true));
-      thumbs.append(button);
-      return button;
+      dashRow.append(button);
+      return { button, fill };
     });
 
     let current = -1;
@@ -305,7 +410,8 @@
     const running = () => onScreen() && !held;
 
     const setBar = (fraction) => {
-      bar.style.transform = `scaleX(${Math.max(0, Math.min(1, fraction))})`;
+      const dash = dashes[current];
+      if (dash) dash.fill.style.transform = `scaleX(${Math.max(0, Math.min(1, fraction))})`;
     };
 
     const syncToggle = () => {
@@ -335,25 +441,31 @@
 
     const go = (index, fromUser) => {
       const next = (index + items.length) % items.length;
+      const count = items.length;
       slides.forEach((slide, i) => {
         const on = i === next;
-        slide.hidden = !on;
+        // Deck position: 0 is the front card, ±1 the side cards, ±2 wait behind them.
+        let offset = (i - next + count) % count;
+        if (offset > count / 2) offset -= count;
+        slide.dataset.offset = Math.abs(offset) <= 2 ? String(offset) : "far";
+        slide.classList.toggle("is-front", on);
+        slide.setAttribute("aria-hidden", on ? "false" : "true");
         const video = slide.querySelector("video");
         if (video && !on) {
           video.pause();
           video.currentTime = 0;
         }
       });
-      thumbButtons.forEach((button, i) => {
+      dashes.forEach(({ button, fill }, i) => {
         const on = i === next;
         button.classList.toggle("is-current", on);
         button.setAttribute("aria-current", on ? "true" : "false");
+        fill.style.transform = `scaleX(${i < next ? 1 : 0})`;
       });
       current = next;
       elapsed = 0;
       last = performance.now();
-      if (!playing) setBar((current + 1) / items.length);
-      else setBar(0);
+      setBar(playing ? 0 : 1);
       syncSound();
       syncVideo();
       if (fromUser) stage.setAttribute("aria-live", "polite");
@@ -382,7 +494,7 @@
     toggle.addEventListener("click", () => {
       playing = !playing;
       last = performance.now();
-      if (!playing) setBar((current + 1) / items.length);
+      if (!playing) setBar(1);
       else {
         elapsed = 0;
         setBar(0);
@@ -420,6 +532,21 @@
         syncVideo();
       }).observe(gallery);
     }
+    // Swipe the deck on touch screens.
+    let swipeStart = null;
+    stage.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse") return;
+      swipeStart = { x: event.clientX, y: event.clientY };
+    });
+    stage.addEventListener("pointerup", (event) => {
+      if (!swipeStart) return;
+      const dx = event.clientX - swipeStart.x;
+      const dy = event.clientY - swipeStart.y;
+      swipeStart = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(current + (dx < 0 ? 1 : -1), true);
+    });
+    stage.addEventListener("pointercancel", () => { swipeStart = null; });
+
     gallery.addEventListener("keydown", (event) => {
       if (event.key === "ArrowLeft") go(current - 1, true);
       else if (event.key === "ArrowRight") go(current + 1, true);

@@ -61,10 +61,13 @@ window.portfolioShowcase["family-reporting"] = {
       alt: "The redesigned weekly report: no-activity message, screen time chart, apps and games, recent searches, websites and spending.",
     },
   ],
+  // Overview band: a sentence-start label, a short headline that finishes it,
+  // and one line of detail. "SO THAT" states the intent, not a measured result.
   facts: [
-    { label: "ROLE", text: "Senior Designer. Owned the report hierarchy, empty states and template." },
-    { label: "PARTNERED WITH", text: "Product and engineering, through reviews and handoff." },
-    { label: "SCOPE", text: "Weekly activity emails for parents, consistent with Family on web and mobile." },
+    { label: "I LED", title: "The weekly report system", text: "Senior Designer. Hierarchy, empty states and the template." },
+    { label: "ALONGSIDE", title: "Product and engineering", text: "Through reviews and handoff." },
+    { label: "ACROSS", title: "Weekly emails for parents", text: "Activity reports, consistent with Family on web and mobile." },
+    { label: "SO THAT", title: "Parents get the point in seconds", text: "Status comes first, and an empty report explains itself." },
   ],
   // Quick look: a one-minute summary that points to the full case study.
   // The problem, three key decisions (moves) and the outcome; the rest

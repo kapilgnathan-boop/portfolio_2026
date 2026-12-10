@@ -62,10 +62,13 @@ window.portfolioShowcase["microsoft-family"] = {
       alt: "Six prototype screens: screen time, content filter, spending, daily schedule, a game's limits and My family.",
     },
   ],
+  // Overview band: a sentence-start label, a short headline that finishes it,
+  // and one line of detail. "SO THAT" states the intent, not a measured result.
   facts: [
-    { label: "ROLE", text: "Senior Designer. Led the information architecture, framework and visual direction." },
-    { label: "PARTNERED WITH", text: "Product and engineering leaders, through workshops and reviews." },
-    { label: "SCOPE", text: "Dashboard, setup, reporting and safety controls on mobile, web and Windows." },
+    { label: "I LED", title: "Structure and visual direction", text: "Senior Designer. Information architecture, framework and visuals." },
+    { label: "ALONGSIDE", title: "Product and engineering leads", text: "Through workshops and reviews." },
+    { label: "ACROSS", title: "Mobile, web and Windows", text: "Dashboard, setup, reporting and safety controls." },
+    { label: "SO THAT", title: "Parents see what matters first", text: "One structure on every screen, phased so teams could start building now." },
   ],
   // Quick look: a one-minute summary that points to the full case study.
   // The problem, three key decisions (moves) and the outcome; the rest

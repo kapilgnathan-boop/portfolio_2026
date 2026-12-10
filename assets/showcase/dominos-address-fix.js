@@ -45,10 +45,13 @@ window.portfolioShowcase["dominos-address-fix"] = {
       alt: "Four screens: a new-location prompt, saved addresses, the cart with Set location and add address, and the new-address form.",
     },
   ],
+  // Overview band: a sentence-start label, a short headline that finishes it,
+  // and one line of detail. "SO THAT" states the intent, not a measured result.
   facts: [
-    { label: "ROLE", text: "UX Design Manager and project lead." },
-    { label: "TEAM", text: "Four designers, over four months." },
-    { label: "SCOPE", text: "Address selection, location access and new-address entry in the ordering app." },
+    { label: "I LED", title: "The project and design team", text: "UX Design Manager and project lead." },
+    { label: "ALONGSIDE", title: "4 designers", text: "Over four months." },
+    { label: "ACROSS", title: "The address step", text: "Address selection, location access and new-address entry in the ordering app." },
+    { label: "SO THAT", title: "Saved addresses are easy to reuse", text: "Location access is explained, and a saved address nearby is one tap away." },
   ],
   // Quick look: a one-minute summary that points to the full case study.
   // The problem, three key decisions (moves) and the outcome; the rest

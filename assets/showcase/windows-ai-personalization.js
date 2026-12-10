@@ -61,10 +61,13 @@ window.portfolioShowcase["windows-ai-personalization"] = {
       alt: "Three directions explored: Spotlight and Bing images as wallpaper, generated apps and widgets, and agent-led personalization.",
     },
   ],
+  // Overview band: a sentence-start label, a short headline that finishes it,
+  // and one line of detail. "SO THAT" states the intent, not a measured result.
   facts: [
-    { label: "ROLE", text: "Senior Designer. Led the Settings revamp and AI wallpaper experience." },
-    { label: "PARTNERED WITH", text: "Settings, design system, search, cloud & engineering." },
-    { label: "SCOPE", text: "Picture sources, generative restyling, wait states and apply controls." },
+    { label: "I LED", title: "Settings revamp + AI wallpaper", text: "Senior Designer, across the whole experience." },
+    { label: "ALONGSIDE", title: "5 partner teams", text: "Settings, design system, search, cloud and engineering." },
+    { label: "ACROSS", title: "The full restyle journey", text: "Picture sources, generative restyling, wait states and apply controls." },
+    { label: "SO THAT", title: "People stay in control of their desktop", text: "Restyling sits where wallpapers are chosen, and every result can be kept, discarded or undone." },
   ],
   // Quick look: a one-minute summary that points to the full case study.
   // The problem, three key decisions (moves) and where it landed; the rest

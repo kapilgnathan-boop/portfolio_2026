@@ -73,10 +73,13 @@ window.portfolioShowcase["ai-cursor-creator"] = {
       alt: "Two themed desktops with cursors recoloured to match each wallpaper.",
     },
   ],
+  // Overview band: a sentence-start label, a short headline that finishes it,
+  // and one line of detail. "SO THAT" states the intent, not a measured result.
   facts: [
-    { label: "ROLE", text: "Designer and builder, from concept to working tool." },
-    { label: "TOOLS", text: "Claude and VS Code, as a Windows desktop app." },
-    { label: "SCOPE", text: "Palette extraction, cursor recolouring, preview, and export or apply." },
+    { label: "I BUILT", title: "Concept to working tool", text: "As designer and builder." },
+    { label: "USING", title: "Claude and VS Code", text: "As a Windows desktop app." },
+    { label: "ACROSS", title: "The full cursor flow", text: "Palette extraction, recolouring, preview, and export or apply." },
+    { label: "SO THAT", title: "Your cursor matches your wallpaper", text: "A slow, file-by-file job becomes quick and repeatable." },
   ],
   // Quick look: a one-minute summary that points to the full case study.
   // The problem, three key decisions (moves) and the outcome; the rest

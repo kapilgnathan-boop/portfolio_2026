@@ -7214,3 +7214,367 @@ body[class] .site-header {
 .project-story-figure .loop-frames .loop-frames__counter {
   margin-top: 24px;
 }
+
+/* ==========================================================
+   Preview gallery as a 3D card deck, like the case-study
+   slideshows: the current item is the front card, the previous
+   and next sit behind it as frosted side cards. The controls
+   stay on the front card; thumbnails line up under it.
+   ========================================================== */
+.sc-gallery__frame {
+  --deck-peek: 48px;
+  --deck-radius: 16px;
+  padding-inline: var(--deck-peek);
+}
+
+/* Slide dashes, like the case-study slideshow: one per item, centred
+   between pause and mute. Each is a tall hit area around a thin line. */
+.sc-dashes {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sc-dash {
+  position: relative;
+  flex: 0 1 48px;
+  min-width: 14px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.sc-dash::before,
+.sc-dash__fill {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 2px;
+}
+
+.sc-dash::before {
+  background: rgb(255 255 255 / 35%);
+  content: "";
+  transition: background 160ms ease;
+}
+
+.sc-dash:hover::before {
+  background: rgb(255 255 255 / 55%);
+}
+
+.sc-dash__fill {
+  background: #ffffff;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.sc-dash:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (max-width: 560px) {
+  .sc-dashes {
+    gap: 4px;
+  }
+
+  .sc-dash {
+    flex-basis: 32px;
+  }
+}
+
+.sc-gallery .sc-window {
+  overflow: visible;
+  border-radius: 0;
+}
+
+.sc-gallery .sc-stage {
+  overflow: visible;
+  background: none;
+  perspective: 1600px;
+  transform-style: preserve-3d;
+  touch-action: pan-y;
+}
+
+.sc-gallery .sc-slide {
+  overflow: hidden;
+  border-radius: var(--deck-radius);
+  background: #ecebe6;
+  box-shadow: 0 18px 40px rgb(20 22 20 / 16%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateZ(-240px) scale(0.72);
+  transition:
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 640ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: none;
+}
+
+.sc-gallery .sc-slide.is-front {
+  z-index: 3;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  box-shadow: 0 0 0 1px rgb(5 5 5 / 8%), 0 32px 64px rgb(20 22 20 / 30%), 0 10px 24px rgb(20 22 20 / 18%);
+}
+
+.sc-gallery .sc-slide[data-offset="-1"],
+.sc-gallery .sc-slide[data-offset="1"] {
+  z-index: 2;
+  opacity: 0.5;
+  pointer-events: auto;
+  cursor: pointer;
+  box-shadow: 0 18px 40px rgb(20 22 20 / 30%), 0 4px 12px rgb(20 22 20 / 16%);
+}
+
+.sc-gallery .sc-slide[data-offset="-1"] {
+  transform: translateX(calc(-7% - var(--deck-peek))) translateZ(-120px) rotateY(8deg) scale(0.86);
+}
+
+.sc-gallery .sc-slide[data-offset="1"] {
+  transform: translateX(calc(7% + var(--deck-peek))) translateZ(-120px) rotateY(-8deg) scale(0.86);
+}
+
+.sc-gallery .sc-slide[data-offset="-2"] {
+  z-index: 1;
+  transform: translateX(calc(-7% - var(--deck-peek))) translateZ(-260px) scale(0.72);
+}
+
+.sc-gallery .sc-slide[data-offset="2"] {
+  z-index: 1;
+  transform: translateX(calc(7% + var(--deck-peek))) translateZ(-260px) scale(0.72);
+}
+
+/* Frosted side cards, so the front card's edges stand clear. */
+.sc-gallery .sc-slide::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(255 255 255 / 0%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0%);
+  content: "";
+  pointer-events: none;
+  transition: background 640ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sc-gallery .sc-slide[data-offset="-1"]::after,
+.sc-gallery .sc-slide[data-offset="1"]::after {
+  background: rgb(255 255 255 / 45%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 70%);
+}
+
+.sc-gallery .sc-slide img,
+.sc-gallery .sc-slide video,
+.sc-gallery .sc-slide .sc-placeholder__tag {
+  transition: filter 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sc-gallery .sc-slide[data-offset="-1"] > *,
+.sc-gallery .sc-slide[data-offset="1"] > * {
+  filter: blur(4px) saturate(0.4);
+}
+
+.sc-gallery .sc-window__nav,
+.sc-gallery .sc-window__bar {
+  z-index: 5;
+}
+
+@media (max-width: 760px) {
+  .sc-gallery__frame {
+    --deck-peek: 16px;
+    --deck-radius: 12px;
+  }
+
+  .sc-gallery .sc-slide.is-front {
+    box-shadow: 0 0 0 1px rgb(5 5 5 / 8%), 0 18px 36px rgb(20 22 20 / 26%), 0 6px 14px rgb(20 22 20 / 16%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-gallery .sc-slide {
+    transition: opacity 240ms ease;
+  }
+}
+
+/* Quick look: the project film in its own window, between the case-study
+   link and the card deck, the same width as the deck's front card. */
+.sc-film {
+  width: min(1000px, calc(100% - 6.8vw));
+  margin: 0 auto 64px;
+}
+
+.sc-film__frame {
+  padding-inline: 48px;
+}
+
+.sc-film__window {
+  aspect-ratio: 16 / 9;
+  background: #000000;
+  box-shadow: 0 0 0 1px rgb(5 5 5 / 8%), 0 32px 64px rgb(20 22 20 / 30%), 0 10px 24px rgb(20 22 20 / 18%);
+}
+
+.sc-film__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.sc-film__video--contain {
+  object-fit: contain;
+}
+
+.sc-film .sc-progress {
+  flex: 1;
+}
+
+.sc-film .sc-window__bar {
+  z-index: 3;
+}
+
+@media (max-width: 760px) {
+  .sc-film {
+    margin-bottom: 40px;
+  }
+
+  .sc-film__frame {
+    padding-inline: 16px;
+  }
+
+  .sc-film__window {
+    box-shadow: 0 0 0 1px rgb(5 5 5 / 8%), 0 18px 36px rgb(20 22 20 / 26%), 0 6px 14px rgb(20 22 20 / 16%);
+  }
+}
+
+/* ==========================================================
+   Quick-look overview as one band: four columns split by thin
+   lines (I led · Alongside · Across · So that). Each has a small
+   label, a short headline that finishes the label's sentence, and
+   one muted line of detail. On phones: two by two.
+   ========================================================== */
+.sc-facts {
+  grid-template-columns: none;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0;
+  align-items: stretch;
+  margin-inline: 48px;
+  border-top: 1px solid #d7d7d7;
+  border-bottom: 1px solid #d7d7d7;
+}
+
+.sc-fact {
+  gap: 14px;
+  padding: 28px 28px 32px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.sc-fact + .sc-fact {
+  border-left: 1px solid #e3e3e3;
+}
+
+.sc-fact:first-child {
+  padding-left: 0;
+}
+
+.sc-fact:last-child {
+  padding-right: 0;
+}
+
+.sc-fact .sc-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.sc-fact__text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.sc-fact__title {
+  color: #050505;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.sc-fact__detail {
+  color: #656660;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .sc-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+    gap: 0;
+    margin-inline: 16px;
+  }
+
+  .sc-fact,
+  .sc-fact:first-child,
+  .sc-fact:last-child {
+    gap: 10px;
+    padding: 20px 16px 22px;
+  }
+
+  .sc-fact:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .sc-fact:nth-child(even) {
+    padding-right: 0;
+  }
+
+  .sc-fact + .sc-fact {
+    border-left: 0;
+  }
+
+  .sc-fact:nth-child(even) {
+    border-left: 1px solid #e3e3e3;
+  }
+
+  .sc-fact:nth-child(n + 3) {
+    border-top: 1px solid #e3e3e3;
+  }
+
+  .sc-fact:nth-child(3) {
+    grid-column: auto;
+  }
+
+  .sc-fact__title {
+    font-size: 17px;
+  }
+
+  .sc-fact__detail {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+}
+
+/* Quick look: the stills deck under the Outcome title. The text column is
+   700px, so the deck breaks out to its full width, centred on the column. */
+.sc-landed > .sc-gallery {
+  --deck-width: min(1000px, calc(100vw - 6.8vw));
+  align-self: auto;
+  width: var(--deck-width);
+  max-width: none;
+  margin: 8px 0 16px calc((100% - var(--deck-width)) / 2);
+}
