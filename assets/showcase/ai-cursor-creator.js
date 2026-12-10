@@ -77,8 +77,6 @@ window.portfolioShowcase["ai-cursor-creator"] = {
   // and one line of detail. "SO THAT" states the intent, not a measured result.
   facts: [
     { label: "I BUILT", title: "Concept to working tool", text: "As designer and builder." },
-    { label: "USING", title: "Claude and VS Code", text: "As a Windows desktop app." },
-    { label: "ACROSS", title: "The full cursor flow", text: "Palette extraction, recolouring, preview, and export or apply." },
     { label: "SO THAT", title: "Your cursor matches your wallpaper", text: "A slow, file-by-file job becomes quick and repeatable." },
   ],
   // Quick look: a one-minute summary that points to the full case study.
@@ -89,6 +87,21 @@ window.portfolioShowcase["ai-cursor-creator"] = {
     caseStudyReadTime: "4 MIN READ",
     problem:
       "A desktop theme can follow your wallpaper, but the cursor usually doesn’t. Restyling a full cursor set by hand is slow, and colours that look good can still be hard to see.",
+    // Project glance card: role, platform, partners and reflection, taken from
+    // the case study. Why it mattered = problem; approach = the decisions;
+    // outcome = the stills deck plus the landed points.
+    card: {
+      summary: "A desktop tool that turns any photo into a matching Windows cursor set.",
+      tags: ["Designer and builder", "Design Technology", "AI-assisted coding"],
+      meta: [{ label: "Platform", value: "Windows desktop" }, { label: "Year", value: "2025 — 2026" }],
+      partnersLabel: "Built with",
+      partners: ["Claude", "VS Code"],
+      reflection: [
+        "Impact is adoption, not volume.",
+        "Looking for shared problems first avoids building the same tool twice.",
+        "The smallest surface can decide whether a look feels finished.",
+      ],
+    },
     decisionsTitle: "Three key decisions",
     landed: [
       "A working tool, used in my own practice.",

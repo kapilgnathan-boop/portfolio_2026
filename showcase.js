@@ -5,12 +5,12 @@
   if (!root) return;
 
   const sources = {
-    "hongs-kitchen": "assets/showcase/hongs-kitchen.js?v=showcase-8",
-    "windows-ai-personalization": "assets/showcase/windows-ai-personalization.js?v=showcase-9",
-    "microsoft-family": "assets/showcase/microsoft-family.js?v=showcase-7",
-    "family-reporting": "assets/showcase/family-reporting.js?v=showcase-5",
-    "dominos-address-fix": "assets/showcase/dominos-address-fix.js?v=showcase-4",
-    "ai-cursor-creator": "assets/showcase/ai-cursor-creator.js?v=showcase-8",
+    "hongs-kitchen": "assets/showcase/hongs-kitchen.js?v=showcase-10",
+    "windows-ai-personalization": "assets/showcase/windows-ai-personalization.js?v=showcase-13",
+    "microsoft-family": "assets/showcase/microsoft-family.js?v=showcase-9",
+    "family-reporting": "assets/showcase/family-reporting.js?v=showcase-7",
+    "dominos-address-fix": "assets/showcase/dominos-address-fix.js?v=showcase-6",
+    "ai-cursor-creator": "assets/showcase/ai-cursor-creator.js?v=showcase-10",
   };
 
   // "Next project" follows the Work page order and wraps round to the first.
@@ -98,46 +98,45 @@
       facts.append(item);
     });
 
-    // At a glance (a quick look shows only the problem here; where it landed
-    // follows the key decisions)
-    root.querySelector("[data-sc-glance-title]").textContent = quick ? "The problem" : data.glanceTitle || "AT A GLANCE";
-    const glance = root.querySelector("[data-sc-glance]");
-    const glanceBlocks = quick
-      ? [{ text: quick.problem }]
-      : data.glance || [];
-    if (quick) glance.classList.add("sc-glance--quick");
-    glanceBlocks.forEach((block) => {
-      const section = el("section", "sc-block");
-      if (block.title) section.append(el("h3", "sc-block__title", block.title));
-      if (block.text) section.append(el("p", "sc-block__text", block.text));
-      if (block.bullets && block.bullets.length) {
-        const list = el("ul", "sc-bullets");
-        block.bullets.forEach((line) => list.append(el("li", "", line)));
-        section.append(list);
-      }
-      glance.append(section);
-    });
+    // Quick look: one Project glance card (why it mattered, approach, outcome
+    // with the stills deck, reflection) in place of the separate columns.
+    // Other previews keep the at-a-glance and key-moves columns.
+    let card = null;
+    if (quick) {
+      card = buildGlanceCard(data, quick);
+      const body = root.querySelector(".sc-body");
+      body.querySelectorAll(":scope > .sc-col").forEach((col) => col.remove());
+      body.classList.add("sc-body--card");
+      body.prepend(card);
+      card.querySelector("[data-sc-deck-slot]").replaceWith(root.querySelector("[data-sc-gallery]"));
+      root.querySelector(".sc-actions").classList.add("sc-actions--next-only");
+    } else {
+      // At a glance
+      root.querySelector("[data-sc-glance-title]").textContent = data.glanceTitle || "AT A GLANCE";
+      const glance = root.querySelector("[data-sc-glance]");
+      const glanceBlocks = data.glance || [];
+      glanceBlocks.forEach((block) => {
+        const section = el("section", "sc-block");
+        if (block.title) section.append(el("h3", "sc-block__title", block.title));
+        if (block.text) section.append(el("p", "sc-block__text", block.text));
+        if (block.bullets && block.bullets.length) {
+          const list = el("ul", "sc-bullets");
+          block.bullets.forEach((line) => list.append(el("li", "", line)));
+          section.append(list);
+        }
+        glance.append(section);
+      });
 
-    // Key moves
-    root.querySelector("[data-sc-moves-title]").textContent = quick ? quick.decisionsTitle || "Key decisions" : data.movesTitle || "KEY MOVES";
-    const moves = root.querySelector("[data-sc-moves]");
-    (data.moves || []).forEach((move, index) => {
-      const item = el("li", "sc-move");
-      const context = el("p", "sc-label sc-move__context");
-      context.append(el("span", "sc-move__number", String(index + 1).padStart(2, "0")), document.createTextNode(move.context));
-      item.append(context, el("h3", "sc-block__title", move.title), el("p", "sc-block__text", move.text));
-      moves.append(item);
-    });
-
-    if (quick && quick.landed && quick.landed.length) {
-      const landed = el("div", "sc-col sc-landed");
-      landed.append(el("h2", "sc-section-title", quick.landedTitle || "Outcome"));
-      const list = el("ul", "sc-bullets");
-      quick.landed.forEach((line) => list.append(el("li", "", line)));
-      landed.append(list);
-      moves.closest(".sc-col").after(landed);
-      // The stills deck sits under the Outcome title, before its points.
-      landed.querySelector(".sc-section-title").after(root.querySelector("[data-sc-gallery]"));
+      // Key moves
+      root.querySelector("[data-sc-moves-title]").textContent = data.movesTitle || "KEY MOVES";
+      const moves = root.querySelector("[data-sc-moves]");
+      (data.moves || []).forEach((move, index) => {
+        const item = el("li", "sc-move");
+        const context = el("p", "sc-label sc-move__context");
+        context.append(el("span", "sc-move__number", String(index + 1).padStart(2, "0")), document.createTextNode(move.context));
+        item.append(context, el("h3", "sc-block__title", move.title), el("p", "sc-block__text", move.text));
+        moves.append(item);
+      });
     }
 
     // Full case study, or the on-request panel
@@ -161,6 +160,7 @@
       cta.lastChild.setAttribute("aria-hidden", "true");
       cta.hidden = false;
       if (quick) addQuickLookLinks(quick, data.fullCaseStudy.href, cta);
+      if (card) card.append(cta);
     } else {
       access.hidden = false;
     }
@@ -177,14 +177,86 @@
       next.hidden = false;
     }
 
-    // Films get their own window under the case-study link; the deck keeps the stills.
+    // Films get their own window under the headline; the deck keeps the stills.
     const media = data.gallery || [];
     const isFilm = (item) => item.type === "video" && item.src;
-    // The film stays under the case-study link, even when the deck has moved under Outcome.
-    const overview = root.querySelector(".sc-overview");
-    media.filter(isFilm).forEach((item) => overview.before(createFilm(item)));
+    // The film sits right under the headline, before the intro copy.
+    let filmAnchor = titleNode;
+    media.filter(isFilm).forEach((item) => {
+      const film = createFilm(item);
+      filmAnchor.after(film);
+      filmAnchor = film;
+    });
     setupGallery(media.filter((item) => !isFilm(item)));
     root.hidden = false;
+  };
+
+  // Project glance card: title, summary and role tags, platform and year on
+  // the right, partners, then four numbered sections. The outcome section
+  // holds a slot that the stills deck moves into.
+  const buildGlanceCard = (data, quick) => {
+    const info = quick.card || {};
+    const card = el("section", "sc-glance-card");
+    card.setAttribute("aria-labelledby", "sc-glance-card-title");
+
+    const tagList = (items, label) => {
+      const list = el("ul", "sc-glance-card__tags");
+      list.setAttribute("aria-label", label);
+      items.forEach((item) => list.append(el("li", "", item)));
+      return list;
+    };
+
+    const top = el("div", "sc-glance-card__top");
+    const intro = el("div", "sc-glance-card__intro");
+    const title = el("h2", "sc-glance-card__title", "Project glance");
+    title.id = "sc-glance-card-title";
+    intro.append(title);
+    if (info.summary) intro.append(el("p", "sc-glance-card__summary", info.summary));
+    if (info.tags && info.tags.length) intro.append(tagList(info.tags, "My role"));
+    top.append(intro);
+    if (info.meta && info.meta.length) {
+      const meta = el("dl", "sc-glance-card__meta");
+      info.meta.forEach((item) => {
+        const group = el("div");
+        group.append(el("dt", "", item.label), el("dd", "", item.value));
+        meta.append(group);
+      });
+      top.append(meta);
+    }
+    card.append(top);
+
+    if (info.partners && info.partners.length) {
+      const label = info.partnersLabel || "Partners collaborated";
+      card.append(el("p", "sc-glance-card__label", label), tagList(info.partners, label));
+    }
+
+    const bullets = (lines) => {
+      const list = el("ul", "sc-bullets");
+      lines.forEach((line) => list.append(el("li", "", line)));
+      return list;
+    };
+    const sections = [
+      { title: "Why it mattered", content: quick.problem ? [el("p", "sc-block__text", quick.problem)] : [] },
+      { title: "Approach and direction", content: (data.moves || []).length ? [bullets(data.moves.map((move) => move.title))] : [] },
+      {
+        title: quick.landedTitle || "Outcome",
+        content: [el("div", "", null), ...((quick.landed || []).length ? [bullets(quick.landed)] : [])],
+        deck: true,
+      },
+      { title: "Reflection", content: (info.reflection || []).length ? [bullets(info.reflection)] : [] },
+    ].filter((section) => section.deck || section.content.length);
+
+    sections.forEach((section, index) => {
+      const block = el("section", "sc-glance-card__block");
+      const heading = el("h3", "sc-glance-card__heading");
+      const dot = el("span", "sc-glance-card__dot", "·");
+      dot.setAttribute("aria-hidden", "true");
+      heading.append(el("span", "", String(index + 1).padStart(2, "0")), dot, document.createTextNode(section.title));
+      block.append(heading, ...section.content);
+      if (section.deck) block.querySelector("div").setAttribute("data-sc-deck-slot", "");
+      card.append(block);
+    });
+    return card;
   };
 
   // A film window: plays muted while on screen and loops; pause, progress and

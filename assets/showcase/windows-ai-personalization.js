@@ -65,9 +65,7 @@ window.portfolioShowcase["windows-ai-personalization"] = {
   // and one line of detail. "SO THAT" states the intent, not a measured result.
   facts: [
     { label: "I LED", title: "Settings revamp + AI wallpaper", text: "Senior Designer, across the whole experience." },
-    { label: "ALONGSIDE", title: "5 partner teams", text: "Settings, design system, search, cloud and engineering." },
-    { label: "ACROSS", title: "The full restyle journey", text: "Picture sources, generative restyling, wait states and apply controls." },
-    { label: "SO THAT", title: "People stay in control of their desktop", text: "Restyling sits where wallpapers are chosen, and every result can be kept, discarded or undone." },
+    { label: "SO THAT", title: "People stay in control of their desktop", text: "AI restyling sits where wallpapers are chosen, and every result can be kept, discarded or undone." },
   ],
   // Quick look: a one-minute summary that points to the full case study.
   // The problem, three key decisions (moves) and where it landed; the rest
@@ -77,6 +75,21 @@ window.portfolioShowcase["windows-ai-personalization"] = {
     caseStudyReadTime: "6 MIN READ",
     problem:
       "Wallpapers now come from many places, and generative AI can restyle any of them. But restyling was easy to miss, the wait for a result felt silent, and people couldn’t tell whether a result would replace their wallpaper on its own.",
+    // Project glance card: role, platform, partners and reflection, taken from
+    // the case study. Why it mattered = problem; approach = the decisions;
+    // outcome = the stills deck plus the landed points.
+    card: {
+      summary: "Making AI personalization discoverable, controllable and native to Windows.",
+      tags: ["Senior Designer", "AI Product Design", "Settings & AI wallpaper"],
+      meta: [{ label: "Platform", value: "Windows" }, { label: "Year", value: "2025 — 2026" }],
+      partnersLabel: "Partners collaborated",
+      partners: ["Settings", "Spotlight", "Copilot", "OneDrive Photos", "Engineering"],
+      reflection: [
+        "An AI feature’s value depends on discoverability, feedback and control, not only on what the model can do.",
+        "Aligning early with the design system and engineering avoids surprises later.",
+        "Generative states are best explored in prototypes, not static screens.",
+      ],
+    },
     decisionsTitle: "Three key decisions",
     landed: [
       "Core journeys and major flows are complete; edge cases and errors were still being refined.",

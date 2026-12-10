@@ -7578,3 +7578,203 @@ body[class] .site-header {
   max-width: none;
   margin: 8px 0 16px calc((100% - var(--deck-width)) / 2);
 }
+
+/* Quick look: the Project glance card. One white card holds the summary,
+   role tags, platform and year, partners and four numbered sections; the
+   stills deck sits in Outcome and the full case study button closes it. */
+.sc-body--card {
+  width: min(1000px, calc(100% - 6.8vw));
+  gap: 32px;
+}
+
+.sc-glance-card {
+  align-self: stretch;
+  border: 1px solid #ececec;
+  border-radius: 16px;
+  padding: 32px 64px 48px;
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 6%);
+}
+
+.sc-glance-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+}
+
+.sc-glance-card__title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.sc-glance-card__summary {
+  margin: 6px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.sc-glance-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sc-glance-card__tags li {
+  border: 1px solid #d7d7d7;
+  border-radius: 3px;
+  padding: 4px 8px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.sc-glance-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+  margin: 0;
+  text-align: right;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.sc-glance-card__meta dt {
+  color: #656660;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.sc-glance-card__meta dd {
+  margin: 2px 0 0;
+}
+
+.sc-glance-card__label {
+  margin: 28px 0 0;
+  color: #656660;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.sc-glance-card__label + .sc-glance-card__tags {
+  margin-top: 10px;
+}
+
+.sc-glance-card__block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 32px;
+  border-top: 1px solid #e6e6e6;
+  padding-top: 20px;
+}
+
+.sc-glance-card__heading {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.sc-glance-card__dot {
+  color: #b6b5ad;
+  font-weight: 400;
+}
+
+.sc-glance-card .sc-block__text,
+.sc-glance-card .sc-bullets {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.sc-glance-card .sc-bullets li + li {
+  margin-top: 4px;
+}
+
+.sc-glance-card .sc-gallery {
+  width: 100%;
+  margin: 8px 0 12px;
+}
+
+.sc-glance-card > .sc-cta {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 40px;
+  padding-block: 16px;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 760px) {
+  .sc-body--card {
+    width: calc(100% - 32px);
+  }
+
+  .sc-glance-card {
+    padding: 24px 20px 28px;
+    border-radius: 12px;
+  }
+
+  .sc-glance-card__top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .sc-glance-card__meta {
+    flex-direction: row;
+    gap: 32px;
+    text-align: left;
+  }
+
+  .sc-glance-card__title {
+    font-size: 26px;
+  }
+
+  .sc-glance-card__tags li {
+    font-size: 13px;
+  }
+
+  .sc-glance-card__heading {
+    font-size: 18px;
+  }
+
+  .sc-glance-card .sc-gallery {
+    width: calc(100% + 40px);
+    margin-inline: -20px;
+  }
+  .sc-glance-card > .sc-cta {
+    padding-inline: 14px;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+}
+
+/* Quick look: the film sits inside the hero, between the headline and the
+   intro copy. */
+.project-detail-hero > .sc-film {
+  width: min(1000px, 100%);
+  margin: 44px auto 36px;
+}
+
+@media (max-width: 760px) {
+  .project-detail-hero > .sc-film {
+    width: 100%;
+    margin: 28px auto 24px;
+  }
+}

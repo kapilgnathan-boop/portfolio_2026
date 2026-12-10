@@ -66,8 +66,6 @@ window.portfolioShowcase["microsoft-family"] = {
   // and one line of detail. "SO THAT" states the intent, not a measured result.
   facts: [
     { label: "I LED", title: "Structure and visual direction", text: "Senior Designer. Information architecture, framework and visuals." },
-    { label: "ALONGSIDE", title: "Product and engineering leads", text: "Through workshops and reviews." },
-    { label: "ACROSS", title: "Mobile, web and Windows", text: "Dashboard, setup, reporting and safety controls." },
     { label: "SO THAT", title: "Parents see what matters first", text: "One structure on every screen, phased so teams could start building now." },
   ],
   // Quick look: a one-minute summary that points to the full case study.
@@ -78,6 +76,21 @@ window.portfolioShowcase["microsoft-family"] = {
     caseStudyReadTime: "5 MIN READ",
     problem:
       "Microsoft Family had grown across mobile, web and Windows. The home screen didn’t show parents what mattered, safety controls were spread across surfaces and setup felt heavy, while engineering needed decisions before the vision was settled.",
+    // Project glance card: role, platform, partners and reflection, taken from
+    // the case study. Why it mattered = problem; approach = the decisions;
+    // outcome = the stills deck plus the landed points.
+    card: {
+      summary: "One clear family home base across mobile, web and Windows.",
+      tags: ["Senior Designer", "Information architecture", "Visual direction"],
+      meta: [{ label: "Platform", value: "Mobile, web & Windows" }, { label: "Year", value: "2026" }],
+      partnersLabel: "Partners collaborated",
+      partners: ["Product leads", "Engineering leads"],
+      reflection: [
+        "Define the product clearly before committing visual hierarchy.",
+        "Feature parity is not layout parity.",
+        "A phased architecture lets engineering move forward without pretending the long-term vision is settled.",
+      ],
+    },
     decisionsTitle: "Three key decisions",
     landed: [
       "Proposed and prototyped; engineering built an early version of the web structure to validate it.",

@@ -49,8 +49,6 @@ window.portfolioShowcase["dominos-address-fix"] = {
   // and one line of detail. "SO THAT" states the intent, not a measured result.
   facts: [
     { label: "I LED", title: "The project and design team", text: "UX Design Manager and project lead." },
-    { label: "ALONGSIDE", title: "4 designers", text: "Over four months." },
-    { label: "ACROSS", title: "The address step", text: "Address selection, location access and new-address entry in the ordering app." },
     { label: "SO THAT", title: "Saved addresses are easy to reuse", text: "Location access is explained, and a saved address nearby is one tap away." },
   ],
   // Quick look: a one-minute summary that points to the full case study.
@@ -61,6 +59,21 @@ window.portfolioShowcase["dominos-address-fix"] = {
     caseStudyReadTime: "4 MIN READ",
     problem:
       "Customers kept re-entering addresses they had already saved. Location access was never explained, saved addresses were hard to recall and GPS sometimes pointed to the wrong place, so orders were abandoned.",
+    // Project glance card: role, platform, partners and reflection, taken from
+    // the case study. Why it mattered = problem; approach = the decisions;
+    // outcome = the stills deck plus the landed points.
+    card: {
+      summary: "Address selection that explains location access and makes saved addresses easy to reuse.",
+      tags: ["UX Design Manager", "Project lead", "UX optimisation"],
+      meta: [{ label: "Platform", value: "Mobile app" }, { label: "Year", value: "2023" }],
+      partnersLabel: "Team",
+      partners: ["4 designers", "4 months"],
+      reflection: [
+        "Effective UX is as much about reducing uncertainty as it is about reducing steps.",
+        "A simple interface problem can come from unclear communication, cognitive load and technical limits working together.",
+        "Sometimes the best intervention isn’t a new feature, but helping people decide with information they already have.",
+      ],
+    },
     decisionsTitle: "Three key decisions",
     landed: [
       "Reported increase in customers allowing location access (exact figure being confirmed).",

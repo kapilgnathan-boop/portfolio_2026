@@ -65,8 +65,6 @@ window.portfolioShowcase["family-reporting"] = {
   // and one line of detail. "SO THAT" states the intent, not a measured result.
   facts: [
     { label: "I LED", title: "The weekly report system", text: "Senior Designer. Hierarchy, empty states and the template." },
-    { label: "ALONGSIDE", title: "Product and engineering", text: "Through reviews and handoff." },
-    { label: "ACROSS", title: "Weekly emails for parents", text: "Activity reports, consistent with Family on web and mobile." },
     { label: "SO THAT", title: "Parents get the point in seconds", text: "Status comes first, and an empty report explains itself." },
   ],
   // Quick look: a one-minute summary that points to the full case study.
@@ -77,6 +75,21 @@ window.portfolioShowcase["family-reporting"] = {
     caseStudyReadTime: "5 MIN READ",
     problem:
       "For many parents, the weekly email is the first, and sometimes only, place they see their family’s activity. But the reports were hard to read: nothing had a clear order, a blank report looked like an error and wording differed from web and mobile.",
+    // Project glance card: role, platform, partners and reflection, taken from
+    // the case study. Why it mattered = problem; approach = the decisions;
+    // outcome = the stills deck plus the landed points.
+    card: {
+      summary: "A weekly activity email parents can read in seconds, built as a reusable template.",
+      tags: ["Senior Designer", "Information design", "Email template"],
+      meta: [{ label: "Platform", value: "Email" }, { label: "Year", value: "2026" }],
+      partnersLabel: "Partners collaborated",
+      partners: ["Product", "Engineering"],
+      reflection: [
+        "A target is not an outcome.",
+        "Email design has to account for what can actually be measured.",
+        "Empty states are a core part of the experience, not filler.",
+      ],
+    },
     decisionsTitle: "Three key decisions",
     landed: [
       "Designs and template framework delivered and confirmed complete.",

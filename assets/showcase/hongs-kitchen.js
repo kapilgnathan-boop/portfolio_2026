@@ -65,8 +65,6 @@ window.portfolioShowcase["hongs-kitchen"] = {
   // and one line of detail. "SO THAT" states the intent, not a measured result.
   facts: [
     { label: "I LED", title: "The project and design team", text: "UX Design Manager and project lead." },
-    { label: "ALONGSIDE", title: "4 designers", text: "Over four months in 2024." },
-    { label: "ACROSS", title: "Dine-in and takeaway", text: "Group ordering on a web app and a mobile app." },
     { label: "SO THAT", title: "Diners order at their own pace", text: "From the table, as one group order, with every dish tracked." },
   ],
   // Quick look: a one-minute summary that points to the full case study.
@@ -77,6 +75,20 @@ window.portfolioShowcase["hongs-kitchen"] = {
     caseStudyReadTime: "9 MIN READ",
     problem:
       "In a busy quick-service restaurant, people ordered under pressure: long queues, one shared menu board and groups trying to agree on a single order. Once it was placed, nobody could see how it was going, and dishes arrived apart.",
+    // Project glance card: role, platform, partners and reflection, taken from
+    // the case study. Why it mattered = problem; approach = the decisions;
+    // outcome = the stills deck plus the landed points.
+    card: {
+      summary: "Table-side ordering that lets diners order at their own pace, together.",
+      tags: ["UX Design Manager", "Project lead", "Service design"],
+      meta: [{ label: "Platform", value: "Web & mobile app" }, { label: "Year", value: "2024" }],
+      partnersLabel: "Team",
+      partners: ["4 designers", "4 months"],
+      reflection: [
+        "Service design means designing the handoff, not only the screen.",
+        "The experience is credible only when what customers see and what staff do stay aligned.",
+      ],
+    },
     decisionsTitle: "Three key decisions",
     landed: [
       "Designed for a web app and a mobile app, covering dine-in and takeaway.",
