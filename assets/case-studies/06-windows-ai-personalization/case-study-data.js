@@ -48,7 +48,7 @@ window.portfolioCaseStudies["windows-ai-personalization"] = {
     columns: ["Before", "Direction"],
     rows: [
       ["Separate settings for each picture source", "One source model for local pictures, Spotlight, cloud photos and future sources"],
-      ["AI restyling hard to find", "Restyling offered where people already choose their wallpaper"],
+      ["No AI restyling in Settings", "Restyling offered where people already choose their wallpaper"],
       ["Generation feels like a black box", "Clear loading, progress and completion states"],
       ["Results applied without asking", "People choose between applying automatically or reviewing first"],
       ["New sources need new screens", "A pattern that scales to new providers without redesign"],
@@ -242,6 +242,19 @@ window.portfolioCaseStudies["windows-ai-personalization"] = {
         { id: "context-map", title: "Where personalization lives", description: "The surfaces and sources involved.", src: "assets/case-studies/06-windows-ai-personalization/images/context-map.svg", diagram: true, width: 1356, height: 1044 },
       ],
       transformation: true,
+      // Right after the "shift at a glance" table. The account in the
+      // sidebar is blurred in this copy.
+      transformationAssets: [
+        {
+          id: "before-settings",
+          title: "Before",
+          description: "Background settings before the revamp: Picture, Solid colour and Slideshow, with a row of recent images.",
+          src: "assets/case-studies/06-windows-ai-personalization/images/compare-before.jpg?v=2",
+          alt: "Before: Background settings with Picture, Solid colour and Slideshow options and a row of recent images.",
+          width: 1500,
+          height: 845,
+        },
+      ],
     },
     {
       id: "problem",
