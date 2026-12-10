@@ -126,7 +126,7 @@ window.portfolioCaseStudies["windows-ai-personalization"] = {
         {
           id: "restyle-flow",
           title: "Restyle flow",
-          description: "The end-to-end restyling journey inside Settings.",
+          description: "Bringing Spotlight AI restyle controls inside Settings.",
           src: "assets/case-studies/06-windows-ai-personalization/images/restyle-flow.jpg",
           width: 2400,
           height: 1350,
@@ -300,6 +300,25 @@ window.portfolioCaseStudies["windows-ai-personalization"] = {
       id: "solution",
       number: "04",
       title: "Designing the experience",
+      // Slideshow right under the chapter title (same deck as the source model).
+      leadAssets: [
+        {
+          id: "settings-flow",
+          title: "Background settings, step by step",
+          description: "From the Personalization page to choosing a source, a collection and what happens when a download fails.",
+          width: 2400,
+          height: 1350,
+          loop: {
+            interval: 3500,
+            frames: [
+              { src: "assets/case-studies/06-windows-ai-personalization/images/flow-01.jpg", label: "PERSONALIZATION", alt: "The Personalization page in Settings, with themes and image collections to apply and links to Background, Colors, Themes and more." },
+              { src: "assets/case-studies/06-windows-ai-personalization/images/flow-02.jpg", label: "SPOTLIGHT COLLECTION", alt: "Background settings with Slideshow and the Spotlight source: a Travel - India collection, its images, and options to reimagine the background with a prompt or create one with Copilot." },
+              { src: "assets/case-studies/06-windows-ai-personalization/images/flow-03.jpg", label: "DOWNLOAD FAILED", alt: "Background settings with a 'Spotlight download failed' banner, a Try again button and the Microsoft Design - Landscapes library." },
+              { src: "assets/case-studies/06-windows-ai-personalization/images/flow-04.jpg", label: "SOURCE MENU", alt: "Background settings with two menus open: Picture, Solid color or Slideshow, and the source list Spotlight, OneDrive Photos or Folder with images." },
+            ],
+          },
+        },
+      ],
       paragraphs: ["Four connected decisions bring the strategy into Settings."],
       features: true,
       architecture: true,
