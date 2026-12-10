@@ -1080,10 +1080,10 @@ const localDraftProjects = [
   },
   {
     slug: "ai-design-tooling",
-    title: "AI-Assisted Design Tooling",
-    displayTitle: "FEWER TOOLS, BETTER PROBLEMS",
-    displayLines: ["FEWER", "TOOLS,", "BETTER", "PROBLEMS"],
-    category: "Design Technology · Lab",
+    title: "Cursor Configurator",
+    displayTitle: "YOUR WALLPAPER, YOUR CURSOR",
+    displayLines: ["YOUR", "WALLPAPER,", "YOUR CURSOR"],
+    category: "Design Technology",
     year: "2025 — 2026",
     color: "#f0efeb",
     backdrop: {
@@ -1900,7 +1900,7 @@ if (projectPage) {
     "microsoft-family": "assets/case-studies/01-family-mobile-rearchitecture/case-study-data.js",
     "family-reporting": "assets/case-studies/03-family-reporting-mailers/case-study-data.js",
     "windows-motion": "assets/case-studies/08-windows-oobe-hello-motion/case-study-data.js",
-    "ai-design-tooling": "assets/case-studies/12-ai-design-tooling/case-study-data.js",
+    "ai-design-tooling": "assets/case-studies/12-ai-design-tooling/case-study-data.js?v=5",
   };
   const title = projectPage.querySelector("[data-project-title]");
   const category = projectPage.querySelector("[data-project-category]");
@@ -2080,13 +2080,18 @@ if (projectPage) {
     return wrap;
   };
 
-  // Reusable looping crossfade: give an asset `loop: { interval, frames: [{ src, alt, label }] }`.
+  // Reusable 3D card deck: give an asset `loop: { interval, frames: [{ src, alt, label }] }`.
+  // The current frame is the front card; the previous and next peek out behind
+  // it on each side. It advances on its own and keeps going after a click.
   const createLoopingFrames = (asset) => {
     const { frames, interval = 4000 } = asset.loop;
     const root = document.createElement("div");
     root.className = "loop-frames";
-    root.style.aspectRatio = `${asset.width ?? 16} / ${asset.height ?? 9}`;
     root.style.setProperty("--loop-interval", `${interval}ms`);
+    // The deck holds the front card's shape; the side cards sit outside it.
+    const deck = document.createElement("div");
+    deck.className = "loop-frames__deck";
+    deck.style.aspectRatio = `${asset.width ?? 16} / ${asset.height ?? 9}`;
     root.setAttribute("role", "group");
     root.setAttribute("aria-roledescription", "slideshow");
     root.setAttribute("aria-label", asset.title);
@@ -2097,7 +2102,10 @@ if (projectPage) {
     live.className = "visually-hidden";
     live.setAttribute("aria-live", "polite");
 
+    const cards = [];
     const images = frames.map((frame, index) => {
+      const card = document.createElement("div");
+      card.className = "loop-frames__card";
       const image = document.createElement("img");
       image.className = "loop-frames__image";
       image.src = frame.src;
@@ -2106,7 +2114,13 @@ if (projectPage) {
       image.height = asset.height ?? 900;
       image.loading = "lazy";
       image.decoding = "async";
-      stage.append(image);
+      card.append(image);
+      // A side card brings itself to the front when clicked.
+      card.addEventListener("click", () => {
+        if (index !== current && card.classList.contains("is-side")) go(index);
+      });
+      stage.append(card);
+      cards.push(card);
       return image;
     });
     const tag = createTextElement("span", "loop-frames__tag", "");
@@ -2129,6 +2143,21 @@ if (projectPage) {
     toggle.innerHTML = '<svg class="loop-frames__icon-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10"></path></svg><svg class="loop-frames__icon-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11l9-5.5z"></path></svg>';
     controls.append(toggle);
 
+    const makeArrow = (direction) => {
+      const arrow = document.createElement("button");
+      arrow.type = "button";
+      arrow.className = `loop-frames__arrow loop-frames__arrow--${direction}`;
+      arrow.setAttribute("aria-label", direction === "prev" ? "Previous step" : "Next step");
+      arrow.innerHTML = direction === "prev"
+        ? '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5"></path></svg>'
+        : '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"></path></svg>';
+      return arrow;
+    };
+    const prevArrow = makeArrow("prev");
+    const nextArrow = makeArrow("next");
+    const counter = createTextElement("p", "loop-frames__counter", "");
+    counter.setAttribute("aria-hidden", "true");
+
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let current = 0;
     let userPaused = reduceMotion;
@@ -2142,6 +2171,17 @@ if (projectPage) {
     const show = (index, announce = false) => {
       current = (index + frames.length) % frames.length;
       images.forEach((image, i) => image.classList.toggle("is-active", i === current));
+      const count = frames.length;
+      cards.forEach((card, i) => {
+        // Position relative to the front card, wrapping round: -1 left, +1 right.
+        let offset = (i - current + count) % count;
+        if (offset > count / 2) offset -= count;
+        card.dataset.offset = String(Math.max(-2, Math.min(2, offset)));
+        card.classList.toggle("is-front", offset === 0);
+        card.classList.toggle("is-side", Math.abs(offset) === 1);
+        card.setAttribute("aria-hidden", offset === 0 ? "false" : "true");
+      });
+      counter.textContent = `${current + 1} / ${count}`;
       bars.forEach((bar, i) => {
         bar.classList.toggle("is-done", i < current);
         bar.classList.toggle("is-active", i === current);
@@ -2193,6 +2233,8 @@ if (projectPage) {
       show(index, true);
       schedule();
     };
+    prevArrow.addEventListener("click", () => go(current - 1));
+    nextArrow.addEventListener("click", () => go(current + 1));
     let swipeStart = null;
     stage.addEventListener("pointerdown", (event) => {
       if (event.pointerType === "mouse") return;
@@ -2241,137 +2283,330 @@ if (projectPage) {
     show(0);
     syncToggle();
     schedule();
-    root.append(stage, tag, controls, live);
+    deck.append(stage, tag, prevArrow, nextArrow, controls);
+    root.append(deck, counter, live);
     return root;
   };
 
-  // Reusable before/after wipe: give an asset `compare: { before: {src, alt}, after: {src, alt} }`.
+  // Before/after as a 3-card deck: give an asset `compare: { before: {src, alt}, after: {src, alt} }`.
+  // The front card dissolves between old and new; the tilted side cards hold each one.
+  // "Compare side by side" (or a click on the deck) unfolds the side cards into a full-screen view
+  // with a linked magnifier: the same spot is enlarged on both images.
   const createCompareSlider = (asset) => {
     const { before, after } = asset.compare;
-    const root = document.createElement("div");
-    root.className = "compare";
-    root.style.aspectRatio = `${asset.width ?? 16} / ${asset.height ?? 9}`;
+    const width = asset.width ?? 1600;
+    const height = asset.height ?? 900;
+    const beforeLabel = before.label ?? "Old";
+    const afterLabel = after.label ?? "New";
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ease = "cubic-bezier(0.22, 1, 0.36, 1)";
+    const duration = 720;
+    const sideTilt = 40;
+    const sidePerspective = 1200;
 
-    const makeImage = (image, className) => {
+    const makeImage = (image, className, lazy = true) => {
       const element = document.createElement("img");
-      element.className = `compare__image ${className}`;
+      element.className = className;
       element.src = image.src;
       element.alt = image.alt ?? "";
-      element.width = asset.width ?? 1600;
-      element.height = asset.height ?? 900;
-      element.loading = "lazy";
+      element.width = width;
+      element.height = height;
+      if (lazy) element.loading = "lazy";
       element.decoding = "async";
       element.draggable = false;
       return element;
     };
-    const afterImage = makeImage(after, "compare__image--after");
-    const beforeImage = makeImage(before, "compare__image--before");
 
-    const beforeLabel = createTextElement("span", "compare__label compare__label--before", before.label ?? "BEFORE");
-    const afterLabel = createTextElement("span", "compare__label compare__label--after", after.label ?? "AFTER");
-    beforeLabel.setAttribute("aria-hidden", "true");
-    afterLabel.setAttribute("aria-hidden", "true");
+    const root = document.createElement("div");
+    root.className = "compare-deck";
+    const deck = document.createElement("div");
+    deck.className = "compare-deck__deck";
 
-    const divider = document.createElement("div");
-    divider.className = "compare__divider";
-    const handle = document.createElement("div");
-    handle.className = "compare__handle";
-    handle.tabIndex = 0;
-    handle.setAttribute("role", "slider");
-    handle.setAttribute("aria-label", `${asset.title}: before and after comparison`);
-    handle.setAttribute("aria-valuemin", "0");
-    handle.setAttribute("aria-valuemax", "100");
-    handle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7 4.5 12l5 5M14.5 7l5 5-5 5"></path></svg>';
-    divider.append(handle);
-
-    let position = 50;
-    let introFrame = 0;
-    let touched = false;
-    const setPosition = (value) => {
-      position = Math.min(100, Math.max(0, value));
-      root.style.setProperty("--compare-position", `${position}%`);
-      const rounded = Math.round(position);
-      handle.setAttribute("aria-valuenow", String(rounded));
-      handle.setAttribute("aria-valuetext", `${rounded}% before, ${100 - rounded}% after`);
-      beforeLabel.style.opacity = String(Math.min(1, Math.max(0, (position - 8) / 12)));
-      afterLabel.style.opacity = String(Math.min(1, Math.max(0, (92 - position) / 12)));
+    const makeSide = (image, side) => {
+      const wrap = document.createElement("div");
+      wrap.className = `compare-deck__side compare-deck__side--${side}`;
+      wrap.style.aspectRatio = `${width} / ${height}`;
+      const card = document.createElement("div");
+      card.className = "compare-deck__side-card";
+      card.append(makeImage({ ...image, alt: "" }, "compare-deck__side-image"));
+      wrap.append(card);
+      wrap.setAttribute("aria-hidden", "true");
+      return wrap;
     };
-    const stopIntro = () => {
-      touched = true;
-      if (introFrame) cancelAnimationFrame(introFrame);
-      introFrame = 0;
-      root.classList.remove("is-intro");
-    };
-    const positionFromEvent = (event) => {
-      const box = root.getBoundingClientRect();
-      return ((event.clientX - box.left) / box.width) * 100;
-    };
+    const beforeSide = makeSide(before, "before");
+    const afterSide = makeSide(after, "after");
 
-    let dragging = false;
-    root.addEventListener("pointerdown", (event) => {
-      if (event.button !== 0) return;
-      stopIntro();
-      dragging = true;
-      root.classList.add("is-dragging");
-      root.setPointerCapture(event.pointerId);
-      setPosition(positionFromEvent(event));
-      handle.focus({ preventScroll: true });
-    });
-    root.addEventListener("pointermove", (event) => {
-      if (dragging) setPosition(positionFromEvent(event));
-    });
-    const endDrag = () => {
-      dragging = false;
-      root.classList.remove("is-dragging");
-    };
-    root.addEventListener("pointerup", endDrag);
-    root.addEventListener("pointercancel", endDrag);
-    handle.addEventListener("keydown", (event) => {
-      const steps = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, PageDown: -20, PageUp: 20 };
-      let next = null;
-      if (event.key in steps) next = position + steps[event.key];
-      else if (event.key === "Home") next = 0;
-      else if (event.key === "End") next = 100;
-      if (next === null) return;
-      event.preventDefault();
-      stopIntro();
-      setPosition(next);
-    });
+    const hero = document.createElement("div");
+    hero.className = "compare-deck__hero";
+    hero.style.aspectRatio = `${width} / ${height}`;
+    const heroBefore = makeImage(before, "compare-deck__hero-image compare-deck__hero-image--before");
+    const heroAfter = makeImage(after, "compare-deck__hero-image compare-deck__hero-image--after");
+    const pills = document.createElement("div");
+    pills.className = "compare-deck__pills";
+    pills.setAttribute("aria-hidden", "true");
+    pills.append(
+      createTextElement("span", "compare-deck__pill compare-deck__pill--before", beforeLabel),
+      createTextElement("span", "compare-deck__pill compare-deck__pill--after", afterLabel),
+    );
+    hero.append(heroBefore, heroAfter, pills);
+    deck.append(beforeSide, afterSide, hero);
 
-    // A short nudge the first time it scrolls into view, so people see it can move.
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduceMotion && "IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer.disconnect();
-        if (touched) return;
-        const keyframes = [[0, 50], [550, 32], [1250, 68], [1800, 50]];
-        const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
-        let start = 0;
-        root.classList.add("is-intro");
-        const step = (now) => {
-          if (touched) return;
-          if (!start) start = now;
-          const elapsed = now - start;
-          const index = keyframes.findIndex(([time]) => time > elapsed);
-          if (index === -1) {
-            setPosition(50);
-            root.classList.remove("is-intro");
-            introFrame = 0;
-            return;
-          }
-          const [t0, p0] = keyframes[index - 1];
-          const [t1, p1] = keyframes[index];
-          setPosition(p0 + (p1 - p0) * ease((elapsed - t0) / (t1 - t0)));
-          introFrame = requestAnimationFrame(step);
+    const openButton = document.createElement("button");
+    openButton.type = "button";
+    openButton.className = "compare-deck__open";
+    openButton.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="6.5" height="10" rx="1.5"></rect><rect x="11" y="5" width="6.5" height="10" rx="1.5"></rect></svg><span>Compare side by side</span>';
+    root.append(deck, openButton);
+
+    // ----- Side-by-side view -----
+    let overlay = null;
+    let isOpen = false;
+    let busy = false;
+    let pushedHistory = false;
+    const zoom = 2;
+
+    const buildOverlay = () => {
+      const view = document.createElement("div");
+      view.className = "compare-view";
+      view.setAttribute("role", "dialog");
+      view.setAttribute("aria-modal", "true");
+      view.setAttribute("aria-label", `${asset.title ?? "Before and after"}: ${beforeLabel.toLowerCase()} and ${afterLabel.toLowerCase()} side by side`);
+
+      const backdrop = document.createElement("div");
+      backdrop.className = "compare-view__backdrop";
+      const stage = document.createElement("div");
+      stage.className = "compare-view__stage";
+
+      const makePane = (image, label, side) => {
+        const pane = document.createElement("figure");
+        pane.className = `compare-view__pane compare-view__pane--${side}`;
+        const frame = document.createElement("div");
+        frame.className = "compare-view__frame";
+        frame.style.aspectRatio = `${width} / ${height}`;
+        const clip = document.createElement("div");
+        clip.className = "compare-view__clip";
+        clip.append(makeImage(image, "compare-view__image", false));
+        const lens = document.createElement("div");
+        lens.className = "compare-view__lens";
+        lens.setAttribute("aria-hidden", "true");
+        lens.style.backgroundImage = `url("${image.src}")`;
+        frame.append(clip, lens);
+        const caption = createTextElement("figcaption", "compare-view__label", label);
+        pane.append(frame, caption);
+        return { pane, frame, lens, caption };
+      };
+      const panes = [makePane(before, beforeLabel, "before"), makePane(after, afterLabel, "after")];
+      panes.forEach(({ pane }) => stage.append(pane));
+
+      const tools = document.createElement("div");
+      tools.className = "compare-view__tools";
+      const makeTool = (className, label, svg) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `compare-view__tool ${className}`;
+        button.setAttribute("aria-label", label);
+        button.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true">${svg}</svg>`;
+        return button;
+      };
+      const close = makeTool("compare-view__tool--close", "Close side by side view", '<path d="M5.5 5.5l9 9M14.5 5.5l-9 9"></path>');
+      tools.append(close);
+
+      const hint = createTextElement("p", "compare-view__hint", "");
+      view.append(backdrop, stage, tools, hint);
+
+      // One magnifier at 2×, on whichever image the pointer (or finger) is over.
+      const showLens = (point) => {
+        panes.forEach(({ frame, lens }, index) => {
+          const active = index === point.index;
+          lens.classList.toggle("is-active", active);
+          if (!active) return;
+          const box = frame.getBoundingClientRect();
+          const size = lens.offsetWidth || 160;
+          const x = point.x * box.width;
+          const y = point.y * box.height;
+          // Under a finger, the lens floats above it so the finger doesn't cover what it shows.
+          const lift = point.touch ? size * 0.85 : 0;
+          lens.style.transform = `translate(${x - size / 2}px, ${y - size / 2 - lift}px)`;
+          lens.style.backgroundSize = `${box.width * zoom}px ${box.height * zoom}px`;
+          lens.style.backgroundPosition = `${size / 2 - x * zoom}px ${size / 2 - y * zoom}px`;
+        });
+        view.classList.add("is-inspecting");
+      };
+      const hideLens = () => {
+        view.classList.remove("is-inspecting");
+      };
+      panes.forEach(({ frame }, index) => {
+        const pointFrom = (event) => {
+          const box = frame.getBoundingClientRect();
+          return {
+            x: Math.min(1, Math.max(0, (event.clientX - box.left) / box.width)),
+            y: Math.min(1, Math.max(0, (event.clientY - box.top) / box.height)),
+            touch: event.pointerType !== "mouse",
+            index,
+          };
         };
-        window.setTimeout(() => { if (!touched) introFrame = requestAnimationFrame(step); }, 400);
-      }, { threshold: 0.6 });
-      observer.observe(root);
-    }
+        frame.addEventListener("pointerdown", (event) => {
+          if (event.pointerType === "mouse") return;
+          try { frame.setPointerCapture(event.pointerId); } catch { /* capture is a nicety */ }
+          event.preventDefault();
+          showLens(pointFrom(event));
+        });
+        frame.addEventListener("pointermove", (event) => {
+          if (busy) return;
+          if (event.pointerType === "mouse" || frame.hasPointerCapture(event.pointerId)) showLens(pointFrom(event));
+        });
+        frame.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse") hideLens(); });
+        frame.addEventListener("pointerup", (event) => { if (event.pointerType !== "mouse") hideLens(); });
+        frame.addEventListener("pointercancel", hideLens);
+      });
+      close.addEventListener("click", () => requestClose());
 
-    setPosition(50);
-    root.append(afterImage, beforeImage, beforeLabel, afterLabel, divider);
+      // A click anywhere that isn't an image or a control takes you back to the page.
+      view.addEventListener("click", (event) => {
+        if (event.target.closest(".compare-view__frame, .compare-view__tools")) return;
+        requestClose();
+      });
+      view.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          requestClose();
+        } else if (event.key === "Tab") {
+          const focusable = [...view.querySelectorAll("button:not(:disabled)")];
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        }
+      });
+
+      const isTouch = window.matchMedia("(hover: none)").matches;
+      hint.textContent = isTouch ? "Touch and drag on an image to magnify it" : "Point at an image to magnify it";
+      return { view, backdrop, panes, tools, hint, close };
+    };
+
+    // Where a pane starts (or ends) its flight: exactly on its tilted side card.
+    const sideTransform = (frame, sideWrap, side) => {
+      const finalBox = frame.getBoundingClientRect();
+      const sideBox = sideWrap.getBoundingClientRect();
+      const scale = sideBox.width / finalBox.width;
+      const dx = sideBox.left - finalBox.left;
+      const dy = sideBox.top - finalBox.top;
+      const w = frame.offsetWidth;
+      const h = frame.offsetHeight;
+      const pivotX = side === "before" ? 0 : w;
+      const tilt = side === "before" ? -sideTilt : sideTilt;
+      return `translate(${dx}px, ${dy}px) scale(${scale}) translate(${pivotX}px, ${h / 2}px) perspective(${sidePerspective / scale}px) rotateY(${tilt}deg) translate(${-pivotX}px, ${-h / 2}px)`;
+    };
+
+    const lockScroll = (lock) => {
+      const html = document.documentElement;
+      if (lock) {
+        const gap = window.innerWidth - html.clientWidth;
+        html.style.overflow = "hidden";
+        if (gap > 0) html.style.paddingRight = `${gap}px`;
+      } else {
+        html.style.overflow = "";
+        html.style.paddingRight = "";
+      }
+    };
+
+    const animateView = (parts, opening) => {
+      const { view, backdrop, panes, tools, hint } = parts;
+      const run = (element, frames, options) => {
+        const animation = element.animate(frames, { duration, easing: ease, fill: "both", ...options });
+        return animation.finished.catch(() => {});
+      };
+      if (reduceMotion) {
+        return run(view, opening ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: "ease" });
+      }
+      const sides = [[beforeSide, "before"], [afterSide, "after"]];
+      const flights = panes.map(({ frame }, index) => {
+        const [sideWrap, side] = sides[index];
+        // Starts as the frosted side card and clears as it turns to face you.
+        const from = { transform: sideTransform(frame, sideWrap, side), opacity: 0.6, filter: "blur(3px) saturate(0.4)" };
+        const to = { transform: "none", opacity: 1, filter: "none" };
+        return run(frame, opening ? [from, { opacity: 1, filter: "none", offset: 0.55 }, to] : [to, { opacity: 1, filter: "none", offset: 0.45 }, from]);
+      });
+      const heroBack = { transform: `perspective(${sidePerspective}px) translateZ(-280px)`, opacity: 0 };
+      const heroHome = { transform: "none", opacity: 1 };
+      const heroMove = opening
+        ? run(hero, [heroHome, heroBack], { duration: 380 })
+        : run(hero, [heroBack, heroHome], { duration: 420, delay: duration - 420 });
+      const fade = opening
+        ? run(backdrop, [{ opacity: 0 }, { opacity: 1 }], { duration: 520, easing: "ease-out" })
+        : run(backdrop, [{ opacity: 1 }, { opacity: 0 }], { duration: 560, delay: 120, easing: "ease-in" });
+      const chrome = [tools, hint, ...panes.map(({ caption }) => caption)].map((element) => (opening
+        ? run(element, [{ opacity: 0 }, { opacity: 1 }], { duration: 240, delay: duration - 260, easing: "ease-out" })
+        : run(element, [{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: "ease-in" })));
+      return Promise.all([...flights, heroMove, fade, ...chrome]);
+    };
+
+    const open = async () => {
+      if (isOpen || busy) return;
+      busy = true;
+      isOpen = true;
+      lockScroll(true);
+      overlay = buildOverlay();
+      overlay.view.style.visibility = "hidden";
+      document.body.append(overlay.view);
+      // The images are already cached from the deck; wait for them to decode so they fly in drawn, not blank.
+      await Promise.race([
+        Promise.all([...overlay.view.querySelectorAll("img")].map((image) => image.decode().catch(() => {}))),
+        new Promise((resolve) => { window.setTimeout(resolve, 400); }),
+      ]);
+      overlay.view.style.visibility = "";
+      root.classList.add("is-open");
+      if (!reduceMotion) [beforeSide, afterSide].forEach((side) => { side.style.visibility = "hidden"; });
+      try {
+        history.pushState({ ...(history.state ?? {}), compareView: true }, "");
+        pushedHistory = true;
+      } catch { pushedHistory = false; }
+      const finished = animateView(overlay, true);
+      overlay.close.focus({ preventScroll: true });
+      await finished;
+      busy = false;
+    };
+
+    const finishClose = async () => {
+      if (!isOpen || !overlay) return;
+      busy = true;
+      const parts = overlay;
+      parts.view.classList.remove("is-inspecting");
+      await animateView(parts, false);
+      parts.view.remove();
+      [beforeSide, afterSide].forEach((side) => { side.style.visibility = ""; });
+      hero.getAnimations().forEach((animation) => animation.cancel());
+      root.classList.remove("is-open");
+      lockScroll(false);
+      overlay = null;
+      isOpen = false;
+      busy = false;
+      openButton.focus({ preventScroll: true });
+    };
+
+    // Closing goes through history, so the phone's back gesture and the ✕ do the same thing.
+    const requestClose = () => {
+      if (!isOpen || busy) return;
+      if (pushedHistory) {
+        pushedHistory = false;
+        history.back();
+      } else {
+        finishClose();
+      }
+    };
+    window.addEventListener("popstate", () => {
+      if (!isOpen) return;
+      pushedHistory = false;
+      if (busy) {
+        // Back pressed mid-opening: close as soon as the opening lands.
+        const wait = () => (busy ? requestAnimationFrame(wait) : finishClose());
+        wait();
+      } else {
+        finishClose();
+      }
+    });
+
+    openButton.addEventListener("click", open);
+    deck.addEventListener("click", open);
     return root;
   };
 
@@ -3240,8 +3475,25 @@ if (projectPage) {
         ),
         heading,
       );
+      // Optional image boxes right under the chapter title (chapter.leadAssets).
+      appendAssetPlaceholders(section, chapter.leadAssets);
+
       (chapter.paragraphs ?? []).forEach((paragraph) => {
         section.append(createTextElement("p", "flagship-chapter__paragraph", paragraph));
+      });
+
+      // Optional sub-sections: a heading with paragraphs and/or a bulleted list.
+      (chapter.blocks ?? []).forEach((block) => {
+        section.append(createTextElement("h3", "", block.title));
+        (block.paragraphs ?? []).forEach((paragraph) => {
+          section.append(createTextElement("p", "flagship-chapter__paragraph", paragraph));
+        });
+        if (block.points?.length) {
+          const list = document.createElement("ul");
+          list.className = "flagship-chapter__list";
+          block.points.forEach((point) => list.append(createTextElement("li", "", point)));
+          section.append(list);
+        }
       });
 
       if (chapter.transformation) {

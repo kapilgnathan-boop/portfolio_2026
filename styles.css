@@ -4655,122 +4655,423 @@ a.blog-status:hover,
   }
 }
 
-/* Before/after comparison slider */
-.compare {
-  --compare-position: 50%;
-  position: relative;
-  overflow: hidden;
-  border-radius: 4px;
-  background: #f1eee8;
-  cursor: ew-resize;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
+/* Before/after deck: a dissolving front card between two tilted side cards */
+.compare-deck {
+  --cmp-radius: 16px;
+  display: grid;
+  justify-items: center;
+  gap: 24px;
 }
 
-.compare__image {
+.compare-deck__deck {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7.6;
+  cursor: zoom-in;
+}
+
+.compare-deck__hero {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 78%;
+  overflow: hidden;
+  border-radius: var(--cmp-radius);
+  background: #f1eee8;
+  box-shadow: 0 0 0 1px rgb(5 5 5 / 8%), 0 32px 64px rgb(20 22 20 / 30%), 0 10px 24px rgb(20 22 20 / 18%);
+  translate: -50% -50%;
+}
+
+.compare-deck__hero-image {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  pointer-events: none;
 }
 
-.compare__image--before {
-  clip-path: inset(0 calc(100% - var(--compare-position)) 0 0);
+.compare-deck__hero-image--after {
+  animation: compare-dissolve 7s ease-in-out infinite;
 }
 
-.compare__label {
+@keyframes compare-dissolve {
+  0%, 38% { opacity: 0; }
+  50%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.compare-deck__pills {
   position: absolute;
-  top: 16px;
-  padding: 6px 10px;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  gap: 6px;
+}
+
+.compare-deck__pill {
+  padding: 5px 10px;
   border-radius: 999px;
-  background: rgba(5, 5, 5, 0.72);
+  background: rgb(5 5 5 / 18%);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: #ffffff;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  pointer-events: none;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  animation: compare-pill-old 7s ease-in-out infinite;
 }
 
-.compare__label--before {
-  left: 16px;
+.compare-deck__pill--after {
+  animation-name: compare-pill-new;
 }
 
-.compare__label--after {
-  right: 16px;
+@keyframes compare-pill-old {
+  0%, 38% { background: rgb(5 5 5 / 78%); }
+  50%, 88% { background: rgb(5 5 5 / 18%); }
+  100% { background: rgb(5 5 5 / 78%); }
 }
 
-.compare__divider {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: var(--compare-position);
-  width: 2px;
-  margin-left: -1px;
-  background: #ffffff;
-  box-shadow: 0 0 0 1px rgba(5, 5, 5, 0.12), 0 0 12px rgba(5, 5, 5, 0.2);
-  pointer-events: none;
+@keyframes compare-pill-new {
+  0%, 38% { background: rgb(5 5 5 / 18%); }
+  50%, 88% { background: rgb(5 5 5 / 78%); }
+  100% { background: rgb(5 5 5 / 18%); }
 }
 
-.compare__handle {
+/* Side cards turn inward on their outer edge, like walls in one-point perspective. */
+.compare-deck__side {
   position: absolute;
   top: 50%;
-  left: 50%;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 6px 20px rgba(5, 5, 5, 0.22);
-  color: #050505;
-  transform: translate(-50%, -50%);
-  transition: transform 180ms ease;
-  pointer-events: auto;
+  width: 40%;
+  translate: 0 -50%;
 }
 
-.compare__handle svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.compare-deck__side--before {
+  left: 2%;
 }
 
-.compare:hover .compare__handle,
-.compare.is-dragging .compare__handle {
-  transform: translate(-50%, -50%) scale(1.08);
+.compare-deck__side--after {
+  right: 2%;
 }
 
-.compare__handle:focus-visible {
+.compare-deck__side-card {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--cmp-radius);
+  background: #f1eee8;
+  box-shadow: 0 18px 40px rgb(20 22 20 / 30%), 0 4px 12px rgb(20 22 20 / 16%);
+  opacity: 0.6;
+}
+
+.compare-deck__side--before .compare-deck__side-card {
+  transform: perspective(1200px) rotateY(-40deg);
+  transform-origin: 0 50%;
+}
+
+.compare-deck__side--after .compare-deck__side-card {
+  transform: perspective(1200px) rotateY(40deg);
+  transform-origin: 100% 50%;
+}
+
+.compare-deck__side-card::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(255 255 255 / 45%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 70%);
+  content: "";
+}
+
+.compare-deck__side-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(3px) saturate(0.4);
+}
+
+.compare-deck__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #050505;
+  color: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.compare-deck__open:hover {
+  background: #2a2b28;
+  transform: translateY(-1px);
+}
+
+.compare-deck__open:focus-visible {
   outline: 2px solid #050505;
   outline-offset: 3px;
 }
 
-@media (max-width: 560px) {
-  .compare__label {
-    top: 10px;
-    padding: 4px 8px;
-    font-size: 10px;
+.compare-deck__open svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.project-story-figure:has(> .compare-deck) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: visible;
+  background: none;
+}
+
+/* Order inside the figure: deck, caption, then the button. */
+.project-story-figure > .compare-deck {
+  display: contents;
+}
+
+.project-story-figure:has(> .compare-deck) > .flagship-artwork__caption {
+  order: 1;
+  margin-top: 16px;
+}
+
+.project-story-figure > .compare-deck .compare-deck__open {
+  order: 2;
+  margin-top: 20px;
+}
+
+@media (max-width: 760px) {
+  .compare-deck {
+    --cmp-radius: 12px;
+    gap: 20px;
   }
 
-  .compare__label--before {
-    left: 10px;
+  .compare-deck__deck {
+    aspect-ratio: 16 / 7.8;
   }
 
-  .compare__label--after {
-    right: 10px;
+  .compare-deck__hero {
+    width: 80%;
+    box-shadow: 0 0 0 1px rgb(5 5 5 / 8%), 0 18px 36px rgb(20 22 20 / 26%), 0 6px 14px rgb(20 22 20 / 16%);
   }
 
-  .compare__handle {
-    width: 40px;
-    height: 40px;
+  .compare-deck__pills {
+    top: 8px;
+    left: 8px;
+    gap: 4px;
+  }
+
+  .compare-deck__pill {
+    padding: 4px 7px;
+    font-size: 9px;
+  }
+
+  .compare-deck__side {
+    width: 38%;
+  }
+
+  .compare-deck__side--before {
+    left: 0;
+  }
+
+  .compare-deck__side--after {
+    right: 0;
+  }
+}
+
+/* Side-by-side view */
+.compare-view {
+  --cmp-radius: 16px;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 88px 40px 72px;
+}
+
+.compare-view__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(14 15 14 / 88%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.compare-view__stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: min(100%, calc((100vh - 220px) * 1500 / 845 * 2 + 16px));
+}
+
+.compare-view__pane {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.compare-view__frame {
+  position: relative;
+  transform-origin: 0 0;
+  cursor: none;
+  touch-action: none;
+}
+
+.compare-view__clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--cmp-radius);
+  background: #f1eee8;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 40%);
+}
+
+.compare-view__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.compare-view__lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 2px #ffffff, 0 12px 32px rgb(0 0 0 / 45%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.compare-view.is-inspecting .compare-view__lens.is-active {
+  opacity: 1;
+}
+
+.compare-view__label {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.compare-view__tools {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.compare-view__tool {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 160ms ease, opacity 160ms ease;
+}
+
+.compare-view__tool:hover:not(:disabled) {
+  background: rgb(255 255 255 / 16%);
+}
+
+.compare-view__tool--close {
+  background: #ffffff;
+  color: #050505;
+}
+
+.compare-view__tool--close:hover {
+  background: #e8e7e2 !important;
+}
+
+.compare-view__tool:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.compare-view__tool svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.compare-view__hint {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  margin: 0;
+  color: rgb(255 255 255 / 60%);
+  font-size: 13px;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .compare-view {
+    --cmp-radius: 12px;
+    padding: 80px 16px 64px;
+  }
+
+  .compare-view__stage {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    width: min(100%, calc((100vh - 220px) / 2 * 1500 / 845));
+  }
+
+  .compare-view__tools {
+    top: 16px;
+    right: 16px;
+  }
+
+  .compare-view__lens {
+    width: 120px;
+    height: 120px;
+  }
+
+  .compare-view__hint {
+    bottom: 22px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compare-deck__hero-image--after,
+  .compare-deck__pill {
+    animation-duration: 12s;
   }
 }
 
@@ -6568,4 +6869,348 @@ body[class] .site-header {
    own; this keeps their text in Inter like the rest of the site. */
 .project-card {
   font-family: inherit;
+}
+
+/* Case study sub-section lists (chapter.blocks[].points). */
+.flagship-chapter__list {
+  width: min(900px, calc(100% - 48px));
+  margin: 12px auto 32px;
+  padding-left: 22px;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.flagship-chapter__list li + li {
+  margin-top: 6px;
+}
+
+@media (max-width: 760px) {
+  .flagship-chapter__list {
+    font-size: 16px;
+  }
+}
+
+/* Looping frames as a 3D card deck: the current frame is the front card and
+   the previous and next peek out behind it on each side. */
+.loop-frames {
+  --deck-peek: 48px;
+  --deck-radius: 16px;
+  position: relative;
+  overflow: visible;
+  padding: 0 var(--deck-peek);
+  border-radius: 0;
+  background: none;
+}
+
+.loop-frames__deck {
+  position: relative;
+  perspective: 1600px;
+}
+
+.loop-frames__stage {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.loop-frames__card {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--deck-radius);
+  background: #f1eee8;
+  box-shadow: 0 18px 40px rgb(20 22 20 / 16%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateZ(-240px) scale(0.72);
+  transition:
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.loop-frames__card.is-front {
+  z-index: 3;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* Side cards: smaller, pushed back and turned slightly inward. Their outer
+   edge sits one peek beyond the front card. */
+.loop-frames__card[data-offset="-1"],
+.loop-frames__card[data-offset="1"] {
+  z-index: 2;
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+  filter: brightness(0.86);
+}
+
+.loop-frames__card[data-offset="-1"] {
+  transform: translateX(calc(-7% - var(--deck-peek))) translateZ(-120px) rotateY(8deg) scale(0.86);
+}
+
+.loop-frames__card[data-offset="1"] {
+  transform: translateX(calc(7% + var(--deck-peek))) translateZ(-120px) rotateY(-8deg) scale(0.86);
+}
+
+/* The next ones wait behind the side cards, ready to slide out. */
+.loop-frames__card[data-offset="-2"] {
+  z-index: 1;
+  transform: translateX(calc(-7% - var(--deck-peek))) translateZ(-260px) scale(0.72);
+}
+
+.loop-frames__card[data-offset="2"] {
+  z-index: 1;
+  transform: translateX(calc(7% + var(--deck-peek))) translateZ(-260px) scale(0.72);
+}
+
+.loop-frames__image {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  transition: none;
+}
+
+.loop-frames__tag,
+.loop-frames__controls,
+.loop-frames__arrow {
+  z-index: 4;
+}
+
+/* Progress bars and pause, centred at the bottom of the front card. */
+.loop-frames__controls {
+  right: 50%;
+  left: auto;
+  width: min(360px, calc(100% - 32px));
+  margin: 0;
+  transform: translateX(50%);
+}
+
+.loop-frames__arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 18%);
+  color: #050505;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.loop-frames__arrow--prev {
+  left: 16px;
+}
+
+.loop-frames__arrow--next {
+  right: 16px;
+}
+
+.loop-frames__arrow svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.loop-frames__arrow:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.loop-frames__counter {
+  margin: 14px 0 0;
+  color: #656660;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No sliding: cards change in place with a short fade. */
+  .loop-frames__card {
+    transition: opacity 240ms ease;
+  }
+}
+
+@media (max-width: 760px) {
+  .loop-frames {
+    --deck-peek: 16px;
+    --deck-radius: 12px;
+  }
+
+  .loop-frames__arrow {
+    width: 28px;
+    height: 28px;
+  }
+
+  .loop-frames__arrow--prev {
+    left: 8px;
+  }
+
+  .loop-frames__arrow--next {
+    right: 8px;
+  }
+
+  .loop-frames__arrow svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .loop-frames__counter {
+    margin-top: 10px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 560px) {
+  .loop-frames__controls {
+    right: 50%;
+    left: auto;
+    width: 150px;
+    transform: translateX(50%);
+  }
+}
+
+/* Side cards read as frosted glass: faded, blurred and washed out, so the
+   front card's edges stand clear of them. */
+.loop-frames__card::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(255 255 255 / 0%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0%);
+  content: "";
+  pointer-events: none;
+  transition: background 640ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.loop-frames__card .loop-frames__image {
+  transition: filter 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.loop-frames__card[data-offset="-1"],
+.loop-frames__card[data-offset="1"] {
+  opacity: 0.5;
+  filter: none;
+  box-shadow: 0 10px 24px rgb(20 22 20 / 8%);
+}
+
+.loop-frames__card[data-offset="-1"] .loop-frames__image,
+.loop-frames__card[data-offset="1"] .loop-frames__image {
+  filter: blur(4px) saturate(0.4);
+}
+
+.loop-frames__card[data-offset="-1"]::after,
+.loop-frames__card[data-offset="1"]::after {
+  background: rgb(255 255 255 / 45%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 70%);
+}
+
+/* A crisp edge and deeper shadow on the front card. */
+.loop-frames__card.is-front {
+  box-shadow: 0 0 0 1px rgb(5 5 5 / 8%), 0 22px 48px rgb(20 22 20 / 22%);
+}
+
+/* Stronger shadows so each card stands off the next. The figure around the
+   deck normally clips its contents, which cut the shadows off; let them show. */
+.project-story-figure:has(> .loop-frames) {
+  overflow: visible;
+}
+
+.loop-frames__card[data-offset="-1"],
+.loop-frames__card[data-offset="1"] {
+  box-shadow: 0 18px 40px rgb(20 22 20 / 30%), 0 4px 12px rgb(20 22 20 / 16%);
+}
+
+.loop-frames__card.is-front {
+  box-shadow:
+    0 0 0 1px rgb(5 5 5 / 8%),
+    0 32px 64px rgb(20 22 20 / 30%),
+    0 10px 24px rgb(20 22 20 / 18%);
+}
+
+@media (max-width: 760px) {
+  .loop-frames__card.is-front {
+    box-shadow:
+      0 0 0 1px rgb(5 5 5 / 8%),
+      0 18px 36px rgb(20 22 20 / 28%),
+      0 6px 14px rgb(20 22 20 / 16%);
+  }
+}
+
+/* The slide counter sits on the caption's line, at the right, in a lighter tone. */
+.loop-frames__counter {
+  position: absolute;
+  top: 100%;
+  right: var(--deck-peek);
+  margin: 12px 0 0;
+  color: #a5a69f;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Keep the centred caption clear of the counter. */
+.loop-frames + figcaption {
+  padding-inline: 56px;
+}
+
+@media (max-width: 760px) {
+  .loop-frames__counter {
+    margin-top: 12px;
+    font-size: 12px;
+  }
+
+  .loop-frames + figcaption {
+    padding-inline: 44px;
+  }
+}
+
+.loop-frames__counter {
+  padding: 0;
+  line-height: 19.5px;
+}
+
+@media (max-width: 760px) {
+  .loop-frames + figcaption {
+    padding-inline: 52px;
+  }
+}
+
+/* Page paragraph styles were overriding the counter's size; this wins. */
+.project-story-figure .loop-frames .loop-frames__counter {
+  margin: 12px 0 0;
+  padding: 0;
+  color: #a5a69f;
+  font-size: 13px;
+  line-height: 19.5px;
+}
+
+@media (max-width: 760px) {
+  .project-story-figure .loop-frames .loop-frames__counter {
+    font-size: 12px;
+  }
+
+  .project-story-figure .loop-frames + figcaption {
+    padding-inline: 60px;
+  }
+}
+
+/* Twice the gap between the card deck and its caption line. */
+.project-story-figure .loop-frames + figcaption {
+  margin-top: 24px;
+}
+
+.project-story-figure .loop-frames .loop-frames__counter {
+  margin-top: 24px;
 }

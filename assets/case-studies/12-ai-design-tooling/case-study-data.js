@@ -1,41 +1,73 @@
-// AI-assisted design tooling and prototyping workflows (project 12).
-// Local draft case study — a reflective "lab" piece.
-// Images: drop files into ./images/ and set an asset's `src` to
-// "assets/case-studies/12-ai-design-tooling/images/<file>".
-// Wording is cleaned for a public reader: no colleague names, internal
-// tool or repository names, code or links. No adoption or time saving is
-// claimed, because none was measured.
+// Cursor Configurator (project 12, slug kept as "ai-design-tooling" so links stay).
+// Local draft case study.
+//
+// Structure follows the PROJECT-12 "lab" layout from the Portfolio Works studio
+// handoff (claud handoff/MSFT project asset.zip, app/content/projects/project-12):
+// At a glance, then 01 Executive overview and my contribution, 02 Design
+// strategy, 03 Exploration and evolution, 04 The experience and its behaviour,
+// 05 Outcomes and recognition, 06 Reflection. The layout's publication
+// checklist is kept here, admin-only, and never rendered.
+//
+// Framing: a side project of the Windows personalization sprint, where the
+// cursor is one of the "ingredients" of a personal look.
+//
+// Sources:
+// - PROJECT-12 dossier, summary and case study (role, maturity, the adoption
+//   reflection, principles; "Cursor Builder" in the sources is this tool).
+// - The cursor plan of record I wrote (cursor presentation/CURSOR_POR.md),
+//   used only at a high level.
+// - The cursor presentation boards and the tool itself
+//   (assets/showcase/ai-cursor-creator.js).
+//
+// Public-safe rules (dossier: SANITIZE HEAVILY): no colleague or team names,
+// internal bugs, code names, repositories, prompts, telemetry, targets,
+// timelines or roadmap items. Only publicly visible Windows behaviour is
+// described as the current state. Nothing shipped in Windows; time saved,
+// active users and adoption were never measured, so none are claimed.
+//
+// Publication checklist (admin only, from the PROJECT-12 layout):
+// [ ] Product/manager approval for the public description (Windows clearance).
+// [ ] Legal/IP review for screenshots, prototypes and metrics; the desktop
+//     preview image shows third-party characters.
+// [ ] Confirm "Cursor Configurator" is fine as a public name.
+// [ ] Every metric has a source, timeframe and measurement status (none claimed).
+// [ ] Team contribution is separated from individual contribution.
+// [ ] Internal links, code names, telemetry and customer data are removed.
+// [ ] Accessibility: captions, alt text, reduced-motion fallback.
 window.portfolioCaseStudies = window.portfolioCaseStudies || {};
 window.portfolioCaseStudies["ai-design-tooling"] = {
   slug: "ai-design-tooling",
-  projectTitle: "AI-Assisted Design Tooling",
-  displayTitle: "FEWER TOOLS, BETTER PROBLEMS",
-  category: "Design Technology · Lab",
+  projectTitle: "Cursor Configurator",
+  displayTitle: "YOUR WALLPAPER, YOUR CURSOR",
+  category: "Design Technology",
   year: "2025 — 2026",
-  tagline: "Lab — From AI experiments to adoptable design workflows",
+  tagline: "Windows personalization lab — From an AI experiment to a cursor that fits the look",
   summary:
-    "Building AI-assisted tools to speed up asset creation and prototyping — and the more important lesson that followed: impact comes from adoption, not from the number of tools you build.",
+    "A side project of the Windows personalization sprint. I built an AI-assisted tool that turns any wallpaper into a matching cursor set, and learned that a working tool is only the start: impact comes from adoption, not from how many tools you build.",
   status: "draft",
   publishReady: false,
   layout: "flagship",
   hero: {
     src: null,
-    assetId: "hero — AI-assisted asset builder in use",
-    alt: "AI-assisted design tool generating assets.",
+    video: "assets/showcase/ai-cursor-creator/gallery-01.mp4?v=3",
+    poster: "assets/showcase/ai-cursor-creator/gallery-01-poster.jpg",
+    videoLabel: "Prototype film: from a wallpaper to a matching cursor set",
+    assetId: "hero — Cursor Configurator prototype film",
+    alt: "Screen recording of Cursor Configurator: uploading a wallpaper, picking accent colours and previewing the recoloured cursors on the desktop.",
     referenceOnly: true,
-    width: 1800,
-    height: 1000,
+    width: 1698,
+    height: 1080,
   },
   metadata: [
     { label: "Organisation", value: "Microsoft" },
-    { label: "Type", value: "Self-initiated experiments" },
+    { label: "Context", value: "Side project of the Windows personalization sprint" },
     { label: "Year", value: "2025 — 2026" },
-    { label: "Role", value: "Builder & design technologist" },
-    { label: "Tools", value: "Claude · VS Code · generative tools" },
-    { label: "Status", value: "Exploratory" },
+    { label: "Role", value: "Builder and design technologist" },
+    { label: "Tools", value: "Claude · VS Code · Figma" },
+    { label: "Status", value: "Exploratory prototype" },
     {
       label: "Services",
-      value: "Workflow prototyping, asset automation, design-to-code experiments, reflection and reframing",
+      value: "Landscape research, direction brief, flow design, AI-assisted prototyping, reflection",
     },
   ],
   atAGlance: {
@@ -43,51 +75,73 @@ window.portfolioCaseStudies["ai-design-tooling"] = {
     items: [
       {
         label: "The challenge",
-        text: "AI tools can shorten design cycles, but scattered experiments can create duplication and low adoption.",
+        text: "Wallpaper, accent colour and theme can all follow your choices. The cursor, on screen every second, stays the same.",
       },
       {
         label: "My contribution",
         points: [
-          "Built an AI-assisted asset builder and code-based prototyping workflows",
-          "Used Claude, VS Code and generative tools",
-          "Reflected on adoption and duplication across teams",
-          "Shifted to validated, shared use cases",
+          "Mapped what people can change about the cursor today",
+          "Wrote a direction brief for cursor personalization",
+          "Built a working tool with Claude and VS Code",
+          "Reflected on adoption and shifted to shared problems",
         ],
       },
       {
         label: "The approach",
         points: [
+          "Treat the cursor as an ingredient of the look",
           "Validate the shared problem before building",
-          "Optimise for integration and adoption, not tool count",
-          "Use secure, approved workflows",
+          "Keep the cursor visible: contrast before colour",
         ],
       },
-      { label: "The direction", text: "Targeted workflow prototypes rather than a single platform." },
-      { label: "Status", text: "Exploratory; adoption was limited." },
-      { label: "Outcome", text: "Faster experimentation, self-assessed. Time saved and usage were not measured." },
+      { label: "The direction", text: "A cursor that follows the wallpaper and theme people choose." },
+      { label: "Status", text: "Exploratory prototype; not shipped in Windows." },
+      { label: "Outcome", text: "A working tool and a direction. Time saved and adoption were not measured." },
       { label: "Reflection", text: "Impact is adoption, not volume." },
     ],
   },
   transformation: {
-    title: "The shift at a glance",
-    caption: "How my approach to AI tooling changed",
-    columns: ["Where I started", "Where I landed"],
+    title: "Current state and direction",
+    caption: "How the cursor changes when it becomes part of personalization",
+    columns: ["Today in Windows", "Direction"],
     rows: [
-      ["Build a tool for each pain point", "Validate a shared problem before building anything"],
-      ["Measure progress by tools shipped", "Measure progress by people actually using them"],
-      ["Build alone, share later", "Align with teams early"],
-      ["Use whatever is fastest", "Use secure, approved workflows"],
+      ["Cursor settings split across three places", "One place for everything about how the cursor looks"],
+      ["Size and a few colours in modern Settings", "Full cursor sets, presets and an outline for visibility"],
+      ["Whole cursor sets only in the legacy Mouse Properties dialog", "Pick and preview a full set in modern Settings"],
+      ["The cursor ignores theme, wallpaper and accent colour", "The cursor follows the look people choose"],
+      ["Variety means downloads and manual installs", "Variety that is built in and easy to undo"],
     ],
   },
   evidenceMatrix: {
-    title: "What the experiments taught me",
-    caption: "What happened, what I changed and why it matters",
-    columns: ["What happened", "What I changed", "Why it matters"],
+    title: "Decision framework",
+    caption: "What I found, how the design responds and the value it aims for",
+    columns: ["What I found", "Design response", "Intended value"],
     rows: [
-      ["Experiments moved fast", "Kept AI in the workflow for exploration and prototyping", "Faster iteration on ideas"],
-      ["Similar tools were built by different people", "Look for existing efforts and shared problems first", "Less duplication across teams"],
-      ["Tools saw limited adoption", "Prioritise integration into how teams already work", "Tools that people actually use"],
-      ["Security and third-party limits applied", "Work within approved tools and workflows", "Experiments that can scale safely"],
+      [
+        "People don’t know which setting changes the cursor",
+        "Bring cursor appearance into Personalization, next to wallpaper and colours",
+        "Found where people already shape their look",
+      ],
+      [
+        "Matching a cursor to a wallpaper means guessing colours",
+        "Pick accent colours from the wallpaper itself",
+        "A match in seconds instead of trial and error",
+      ],
+      [
+        "Attractive colours can make the cursor hard to find",
+        "Favour high-contrast colours and keep a separate stroke",
+        "Personal without losing visibility",
+      ],
+      [
+        "A cursor is hard to judge as a small icon",
+        "Preview the set on a real desktop before applying",
+        "Confidence before committing",
+      ],
+      [
+        "Custom sets are hard to remove",
+        "One click to apply, one click back to default",
+        "Safe to try things",
+      ],
     ],
   },
   principles: [
@@ -96,50 +150,79 @@ window.portfolioCaseStudies["ai-design-tooling"] = {
       description: "Validate that a problem is shared before building something to solve it.",
     },
     {
+      title: "Part of the look",
+      description: "The cursor should follow the wallpaper, theme and colours people choose.",
+    },
+    {
+      title: "Visible first",
+      description: "Personal colour never comes at the cost of finding the pointer.",
+    },
+    {
       title: "Adoption is the outcome",
       description: "A tool only matters when it fits how people already work.",
-    },
-    {
-      title: "Build with, not for",
-      description: "Align with the teams who will use a tool early, not after it is finished.",
-    },
-    {
-      title: "Safe by default",
-      description: "Experiment within secure, approved workflows so good ideas can scale.",
     },
   ],
   features: [
     {
-      title: "An AI-assisted asset builder",
+      title: "A palette from your wallpaper",
       paragraphs: [
-        "I built a tool that uses AI to generate design assets, turning a slow, manual task into a fast, repeatable one.",
+        "Upload a wallpaper or any photo and the tool picks up to three accent colours. It favours vivid, high-contrast and clearly different hues, so the colours work as a cursor and not just as a swatch.",
       ],
       assets: [
-        { id: "asset-builder", title: "Asset builder", description: "The builder generating a set of assets." },
+        {
+          id: "logic-flow",
+          title: "Scenario walkthrough",
+          description: "Upload a photo, pick its accent colours, recolour a cursor set, then preview and apply it.",
+          src: "assets/showcase/ai-cursor-creator/gallery-02.jpg",
+          width: 2000,
+          height: 1298,
+        },
       ],
     },
     {
-      title: "Prototyping with code",
+      title: "A whole set, recoloured",
       paragraphs: [
-        "Using Claude and VS Code, I explored design-to-code workflows that let me test interaction ideas as working prototypes instead of static screens.",
+        "A cursor set is more than an arrow: text select, link select, busy, resize and more. The tool recolours the full Windows set at once. Body, stroke and shadow are mapped separately, so edges stay crisp in the new colours.",
       ],
-      assets: [
-        { id: "code-prototypes", title: "Code prototypes", description: "Working prototypes built with AI assistance." },
-      ],
-    },
-    {
-      title: "Workflow experiments",
-      paragraphs: [
-        "Smaller experiments looked at where generative tools could speed up everyday design work.",
-      ],
-      walkthroughTitle: "Areas explored",
+      walkthroughTitle: "What changes",
       walkthrough: [
-        "Asset generation and automation",
-        "Design-to-code",
-        "Faster prototype iteration",
+        "Body colour from the main accent",
+        "Stroke for contrast on any background",
+        "Shadow kept soft, so the cursor still lifts off the page",
       ],
       assets: [
-        { id: "workflows", title: "Workflow experiments", description: "Examples of AI in everyday design tasks." },
+        {
+          id: "before-pack",
+          title: "Before: the original Windows set",
+          description: "The legacy Mouse Properties dialog and the original cursor files.",
+          src: "assets/showcase/ai-cursor-creator/gallery-03.jpg",
+          width: 2000,
+          height: 1298,
+        },
+        {
+          id: "after-pack",
+          title: "After: a new dual-tone set",
+          description: "The recoloured set in three colours, on grey, black and white backgrounds.",
+          src: "assets/showcase/ai-cursor-creator/gallery-04.jpg",
+          width: 2000,
+          height: 1298,
+        },
+      ],
+    },
+    {
+      title: "Preview, then apply",
+      paragraphs: [
+        "A desktop preview switches cursors as you point at text, links and window edges, and a live view shows the set on your own wallpaper. It applies in one click, and going back to the default is just as quick.",
+      ],
+      assets: [
+        {
+          id: "desktop-preview",
+          title: "Desktop preview",
+          description: "Two themed desktops with cursors recoloured to match each wallpaper.",
+          src: "assets/showcase/ai-cursor-creator/gallery-05.jpg",
+          width: 2000,
+          height: 1298,
+        },
       ],
     },
   ],
@@ -148,97 +231,174 @@ window.portfolioCaseStudies["ai-design-tooling"] = {
       {
         label: "Faster experimentation",
         statusLabel: "QUALITATIVE · SELF-ASSESSED",
-        detail: "AI-assisted workflows sped up how quickly I could explore and prototype ideas.",
+        detail: "Building with AI let me test the wallpaper idea as a working tool instead of static screens.",
       },
       {
         label: "Limited adoption",
         statusLabel: "QUALITATIVE · HONEST REFLECTION",
-        detail: "Overlapping tools saw limited uptake and didn’t scale on their own.",
+        detail: "The tool worked for me, but overlapped with other experiments and saw limited use beyond my own work.",
       },
       {
         label: "Time saved and usage",
         statusLabel: "NOT MEASURED",
-        detail: "No time-saved or active-user data exists for these experiments.",
+        detail: "No time-saved, active-user or adoption data exists for this prototype.",
       },
     ],
   },
   outcomesTitle: "What it added up to",
   deepDives: [
     {
-      id: "explorations",
-      title: "Explorations along the way",
-      description: "Early versions and alternative directions tried before the experiments settled.",
-      assets: [
-        { id: "explorations", title: "Explorations", description: "Early versions and alternative directions." },
-      ],
+      id: "settings-today",
+      title: "Where cursor settings live today",
+      description:
+        "In Windows 11, Settings > Accessibility > Mouse pointer and touch offers size and a few colour styles. Settings > Bluetooth & devices > Mouse links out to the legacy Mouse Properties dialog, which is still the only place to pick a full cursor scheme or change individual cursors (.cur and .ani files). Anything else means downloading a third-party pack and installing it by hand.",
     },
     {
       id: "signals",
       title: "How I evaluated the work",
       description:
-        "This reflection draws on my own assessment and feedback from teammates and learning groups. There was no formal adoption study.",
+        "This draws on my own landscape review and assessment, plus feedback from the sprint team and learning groups. There was no formal user or adoption study, and the prototype was not released.",
     },
   ],
   sections: [
     {
-      id: "opportunity",
+      id: "overview",
       number: "01",
-      title: "The opportunity",
-      paragraphs: [
-        "AI tools promise to shorten design cycles. Asset creation was slow and manual, and prototypes took too long to iterate.",
-        "So I started building: an AI-assisted asset builder, code-based prototyping workflows with Claude and VS Code, and smaller experiments with generative tools.",
-        "This is a lab piece. It is as much about what I learned as what I built.",
-        "How might AI make design work faster — in a way that a whole team actually benefits from?",
+      title: "Executive overview and my contribution",
+      // Image box under the title. Add `src` (and width/height) once the image is ready.
+      leadAssets: [
+        {
+          id: "overview-image",
+          title: "Overview image",
+          description: "Image to come.",
+        },
       ],
-      assets: [
-        { id: "before-after", title: "Before and after", description: "A manual design task compared with the AI-assisted version." },
+      blocks: [
+        {
+          title: "Executive summary",
+          paragraphs: [
+            "In the Windows personalization sprint we broke a personal look into its ingredients: wallpaper, icons, cursors, accent colours, layouts and panels, surfaces and sound. The cursor was the one people couldn’t really change.",
+            "Alongside the main sprint, I took it on as a side project. I mapped the cursor landscape, wrote a direction brief and built a working tool with Claude and VS Code that turns any wallpaper into a matching cursor set.",
+            "The tool sped up how fast I could test the idea. The more important outcome was the reflection: tools built alone, for one person, don’t automatically become team-scale impact.",
+          ],
+        },
+        {
+          title: "Why this matters",
+          paragraphs: [
+            "The cursor is on screen every second you use a PC, yet it looks much as it did a decade ago. A personal look isn’t finished while the smallest, most visible piece ignores it.",
+          ],
+        },
+        {
+          title: "The problem",
+          points: [
+            "Cursor settings are split across Accessibility, Mouse and a legacy dialog.",
+            "Modern Settings offers size and a few colours, not full cursor sets.",
+            "The cursor ignores theme, wallpaper and accent colour.",
+            "Restyling a full set by hand is slow, and attractive colours can be hard to see.",
+          ],
+        },
+        {
+          title: "My role and ownership",
+          points: [
+            "Mapped where cursor settings live and what each one changes.",
+            "Wrote the direction brief for cursor personalization.",
+            "Designed the flow in Figma and built the tool with Claude and VS Code.",
+            "Reflected on adoption and overlap, and shifted to shared problems.",
+          ],
+        },
       ],
       transformation: true,
+      deepDiveIds: ["settings-today"],
     },
     {
-      id: "experiments",
+      id: "strategy",
       number: "02",
-      title: "What I built",
-      paragraphs: ["Three strands of experimentation, each aimed at a real bottleneck in design work."],
-      features: true,
-    },
-    {
-      id: "setback",
-      number: "03",
-      title: "What didn’t work",
-      paragraphs: [
-        "The experiments moved quickly, but speed for one person didn’t become impact for the team.",
-      ],
-      findingsTitle: "Three honest findings",
-      findings: [
-        ["Overlap", "Several independently built tools solved similar problems in parallel."],
-        ["Limited adoption", "Tools that worked for me didn’t automatically fit how others worked."],
-        ["Real constraints", "Security and third-party tool limits shaped what could be used at scale."],
-      ],
-      deepDiveIds: ["explorations", "signals"],
-    },
-    {
-      id: "reframe",
-      number: "04",
-      title: "Reframing the practice",
-      paragraphs: [
-        "I shifted from building for volume to validating shared problems, aligning with teams early and prioritising integration over new tools.",
+      title: "Design strategy",
+      blocks: [
+        {
+          title: "Research and evidence",
+          points: [
+            "A review of every cursor setting in Windows 11 and what it really changes.",
+            "A look at how people get more today: third-party packs, installed by hand.",
+            "Feedback from the sprint team; no formal user or adoption study.",
+          ],
+        },
+        {
+          title: "Strategy",
+          paragraphs: [
+            "The brief brings cursor appearance into Personalization, adds curated presets and an outline for visibility, and lets the cursor follow light or dark mode and the accent colour. Accessibility sits at the centre: every style has to stay easy to find on light, dark and busy backgrounds.",
+            "It deliberately leaves out a full cursor editor and importing unknown packs.",
+          ],
+        },
       ],
       evidenceMatrix: true,
       principles: true,
-      assets: [
-        { id: "decision-framework", title: "Decision framework", description: "How I now decide whether a tool is worth building." },
+    },
+    {
+      id: "exploration",
+      number: "03",
+      title: "Exploration and evolution",
+      paragraphs: [
+        "The sprint brief started from one request: “Create a custom cursor that matches this wallpaper.” Before building, I turned it into four questions.",
+      ],
+      blocks: [
+        {
+          title: "Four questions that shaped the work",
+          points: [
+            "Colour: can a cursor have more than one colour?",
+            "Depth: which parts of a cursor can people really customize?",
+            "AI: can AI help create a cursor set, not just pick one?",
+            "Theme: how do you match a cursor to a wallpaper or theme?",
+          ],
+        },
+      ],
+      findingsTitle: "Pivotal decisions",
+      findings: [
+        ["Start from the wallpaper", "Begin with the picture people already chose, rather than a blank colour picker."],
+        ["Recolour a complete set", "Every cursor shape and click point stays as Windows designed it; only the colour is new."],
+        ["Judge it in place", "Preview the result on a desktop, not as icons in a list."],
       ],
     },
     {
-      id: "reflection",
-      number: "05",
-      title: "Outcome and reflection",
+      id: "experience",
+      number: "04",
+      title: "The experience and its behaviour",
       paragraphs: [
-        "The lasting result isn’t a single tool — it’s a better way of deciding what to build. No time-saved or adoption data was collected, so the outcome below stays qualitative.",
-        "What I learned: impact is adoption, not volume. And experimentation needs governance, security and clear ownership to grow beyond one person’s desk.",
+        "I designed the flow in Figma, then built it as a working Windows desktop app with Claude and VS Code. Building it was faster than describing it, and the team could try it instead of imagining it.",
+      ],
+      features: true,
+    },
+    {
+      id: "outcomes",
+      number: "05",
+      title: "Outcomes",
+      paragraphs: [
+        "The result is a working prototype and a clear direction, not a shipped feature. No time-saved, usage or adoption data was collected, so the outcome stays qualitative.",
       ],
       outcomes: true,
+      deepDiveIds: ["signals"],
+    },
+    {
+      id: "reflection",
+      number: "06",
+      title: "Reflection",
+      blocks: [
+        {
+          title: "What I learned",
+          points: [
+            "Impact is adoption, not volume. A tool that works for me doesn’t automatically fit how others work.",
+            "Similar tools were being built in parallel; looking for shared problems first avoids duplication.",
+            "Experimentation needs security, approved tools and clear ownership to grow beyond one person’s desk.",
+            "The smallest surface can decide whether a look feels finished.",
+          ],
+        },
+        {
+          title: "What I’d explore next",
+          paragraphs: [
+            "Possibilities, not plans: a cursor that follows light and dark mode on its own, an outline that keeps any colour visible, and testing the flow with people outside the sprint team.",
+          ],
+        },
+      ],
     },
   ],
 };
