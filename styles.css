@@ -7778,3 +7778,88 @@ body[class] .site-header {
     margin: 28px auto 24px;
   }
 }
+
+/* Quick look: scroll cue under the hero. A mouse outline whose wheel dot
+   drifts down and fades, on a loop; it fades out once scrolling starts. */
+.sc-scroll-cue {
+  display: flex;
+  justify-content: center;
+  width: 44px;
+  height: 56px;
+  margin: 28px auto 0;
+  padding-top: 6px;
+  color: #050505;
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sc-scroll-cue.is-gone {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sc-scroll-cue:focus-visible {
+  outline: 2px solid #050505;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.sc-scroll-cue__mouse {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 38px;
+  border: 1.5px solid currentColor;
+  border-radius: 12px;
+}
+
+.sc-scroll-cue__wheel {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 3px;
+  height: 7px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: sc-scroll-wheel 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes sc-scroll-wheel {
+  0% { opacity: 0; transform: translateY(-3px); }
+  25% { opacity: 1; }
+  70% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 0; transform: translateY(12px); }
+}
+
+.sc-scroll-cue:hover .sc-scroll-cue__mouse {
+  border-color: #656660;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-scroll-cue__wheel {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 760px) {
+  .sc-scroll-cue {
+    margin-top: 20px;
+  }
+}
+
+/* Less space between the scroll cue and the overview band below it. */
+.project-detail-hero:has(> .sc-scroll-cue) {
+  padding-bottom: 0;
+}
+
+.project-detail-hero:has(> .sc-scroll-cue) + .sc-overview,
+.is-quick-look .sc-overview {
+  padding-top: 36px;
+}
+
+@media (max-width: 760px) {
+  .is-quick-look .sc-overview {
+    padding-top: 24px;
+  }
+}

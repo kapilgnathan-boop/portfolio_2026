@@ -189,6 +189,7 @@
     });
     setupGallery(media.filter((item) => !isFilm(item)));
     root.hidden = false;
+    if (quick) addScrollCue();
   };
 
   // Project glance card: title, summary and role tags, platform and year on
@@ -392,6 +393,27 @@
         sync();
       }).observe(cta);
     }
+  };
+
+  // Scroll cue: a mouse outline with a wheel dot drifting down, under the
+  // hero, so it's clear the page goes on. A click goes to the overview; it
+  // fades away once the visitor has scrolled past it.
+  const addScrollCue = () => {
+    const target = root.querySelector(".sc-overview");
+    const cue = el("a", "sc-scroll-cue");
+    cue.href = "#";
+    cue.setAttribute("aria-label", "Scroll to the project overview");
+    cue.innerHTML = '<span class="sc-scroll-cue__mouse" aria-hidden="true"><span class="sc-scroll-cue__wheel"></span></span>';
+    cue.addEventListener("click", (event) => {
+      event.preventDefault();
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
+    root.querySelector(".project-detail-hero").append(cue);
+    // Gone once it has risen into the top third of the screen.
+    const sync = () => cue.classList.toggle("is-gone", cue.getBoundingClientRect().top < window.innerHeight * 0.33);
+    window.addEventListener("scroll", sync, { passive: true });
+    sync();
   };
 
   const setupGallery = (items) => {
