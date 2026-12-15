@@ -403,13 +403,38 @@ const characterSets = {
   },
 };
 
+// The turn animator's state lives here so a mode change can settle it: `pos` is the frame
+// on screen and `goal` the one it eases towards (negative = turned left, positive = right).
+const heroTurnMotion = { pos: 0, goal: 0, raf: 0, rest: null };
+
+// Whenever the outfit changes (a mode switch, or a turn crossing the rest pose in Neutral,
+// where the left turn and rest wear one outfit and the right turn the other), the old one
+// fades out on top of the new one instead of cutting, using a short-lived copy of the character image.
+const crossfadeHeroCharacter = (previousSource) => {
+  if (!heroCharacter || !previousSource || reducedMotionPreference.matches) return;
+  heroCharacter.parentElement?.querySelectorAll(".hero-character--fading").forEach((ghost) => ghost.remove());
+  const ghost = heroCharacter.cloneNode(false);
+  ghost.src = previousSource;
+  ghost.alt = "";
+  ghost.setAttribute("aria-hidden", "true");
+  ghost.classList.add("hero-character--fading");
+  ghost.style.translate = heroCharacter.style.translate;
+  heroCharacter.after(ghost);
+  const fade = ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: "ease-out", fill: "forwards" });
+  fade.onfinish = () => ghost.remove();
+};
+
 let lastSource = heroCharacter?.getAttribute("src") ?? null;
 const showFrame = (source) => {
   if (!heroCharacter || source === lastSource) return;
+  const previousSource = lastSource;
+  const previousOutfit = heroCharacter.dataset.character;
   heroCharacter.src = source;
   heroCharacter.dataset.character = source.startsWith("assets/Factual Character/") ? "factual" : "creative";
   lastSource = source;
+  if (previousOutfit && heroCharacter.dataset.character !== previousOutfit) crossfadeHeroCharacter(previousSource);
 };
+
 
 const modeControl = document.querySelector(".mode-control");
 const modeButtons = modeControl ? Array.from(modeControl.querySelectorAll("[data-mode-option]")) : [];
@@ -430,6 +455,13 @@ let modeTransitionTimer = 0;
 // the moment the wipe covers the most. Until the files load, the old fade is used.
 const heroWipeCanvas = document.querySelector(".hero-wipe");
 const heroWipe = heroWipeCanvas && window.HeroWipe ? new window.HeroWipe(heroWipeCanvas) : null;
+// Factual pillars: 10 on wider screens, 6 on phones.
+if (heroWipe) {
+  const phoneWipe = window.matchMedia("(max-width: 767px)");
+  const setPillars = () => { heroWipe.factualOptions = { ...heroWipe.factualOptions, count: phoneWipe.matches ? 6 : 10 }; };
+  setPillars();
+  phoneWipe.addEventListener("change", setPillars);
+}
 let heroWipeReady = false;
 // Factual's pillar wave plays at half speed; Creative's ribbons at the file's own 1s.
 const HERO_WIPE_SECONDS = { creative: 1, factual: 2 };
@@ -454,6 +486,11 @@ const applyMode = (mode, assets) => {
   aiseeHeroBackground?.setActive(mode === "neutral");
   modeIcon.src = assets.icon;
   modeIndicator.src = assets.indicator;
+  window.cancelAnimationFrame(heroTurnMotion.raf);
+  heroTurnMotion.raf = 0;
+  heroTurnMotion.pos = 0;
+  heroTurnMotion.goal = 0;
+  heroTurnMotion.rest = null;
   showFrame(mode === "neutral" ? characterSets.factual.neutral : characterSets[mode].neutral);
   modeButtons.forEach((button) => {
     const isSelected = button.dataset.modeOption === mode;
@@ -475,6 +512,8 @@ const selectMode = (mode) => {
   modeHandoffTimer = 0;
   modeTransitionTimer = 0;
   if (cursorModeBubble) cursorModeBubble.hidden = true;
+  // Face forward before the wipe changes the mode (the switch moment is 0.4s or later).
+  window.heroTurnHome?.(mode);
 
   if (!hero || document.documentElement.dataset.mode === mode || reducedMotionPreference.matches) {
     hero?.classList.remove("is-mode-fading");
@@ -574,15 +613,69 @@ const showTurn = (direction, index) => {
   showFrame(shown === 0 ? character.neutral : frames[shown]);
 };
 
-const turnHeroTo = (clientX) => {
+// Shows the frame for a signed turn position (negative = left); 0 is the rest pose.
+const showTurnPosition = (position) => {
+  const index = Math.round(Math.abs(position));
+  if (index === 0) showHeroNeutral();
+  else showTurn(position < 0 ? "left" : "right", index);
+};
+
+// Eases the character towards `heroTurnMotion.goal` a little each frame, so it turns
+// smoothly instead of jumping when the cursor moves fast, leaves, or a mode switch starts.
+const stepHeroTurn = (last) => (now) => {
+  const motion = heroTurnMotion;
+  const elapsed = Math.min(64, now - last);
+  const follow = 1 - Math.pow(1 - 0.22, elapsed / 16.7);
+  motion.pos += (motion.goal - motion.pos) * follow;
+  if (Math.abs(motion.goal - motion.pos) < 0.5) motion.pos = motion.goal;
+  showTurnPosition(motion.pos);
+  motion.raf = motion.pos === motion.goal ? 0 : window.requestAnimationFrame(stepHeroTurn(now));
+};
+const easeHeroTurnTo = (goal) => {
+  heroTurnMotion.goal = goal;
+  if (reducedMotionPreference.matches) {
+    window.cancelAnimationFrame(heroTurnMotion.raf);
+    heroTurnMotion.raf = 0;
+    heroTurnMotion.pos = goal;
+    showTurnPosition(goal);
+    return;
+  }
+  if (!heroTurnMotion.raf) heroTurnMotion.raf = window.requestAnimationFrame(stepHeroTurn(performance.now()));
+};
+// `towardsMode`: the mode a switch is heading to. Turning back for a switch to Creative
+// lands on Creative's rest pose, so the outfit doesn't change twice in half a second.
+const heroTurnHome = (towardsMode) => {
+  if (!heroCharacter) return;
+  heroTurnMotion.rest = towardsMode === "creative" ? "creative" : null;
+  easeHeroTurnTo(0);
+  resetHeroDrift();
+};
+window.heroTurnHome = heroTurnHome;
+
+// While a mode switch is under way, the character stays facing forward.
+const heroModeSwitching = () => Boolean(modeHandoffTimer || modeTransitionTimer);
+
+const turnGoalFor = (clientX) => {
   const bounds = hero.getBoundingClientRect();
   const horizontalPosition = (clientX - bounds.left) / bounds.width;
-  const direction = horizontalPosition < 0.5 ? "left" : "right";
   const distanceFromCenter = Math.min(1, Math.abs(horizontalPosition - 0.5) * 2);
-  showTurn(direction, Math.round(distanceFromCenter * (frameCount - 1)));
+  return (horizontalPosition < 0.5 ? -1 : 1) * distanceFromCenter * (frameCount - 1);
+};
+
+// Mouse: ease towards the cursor. Touch drags follow the finger exactly.
+const turnHeroTo = (clientX, { immediate = false } = {}) => {
+  if (heroModeSwitching()) return;
+  const goal = turnGoalFor(clientX);
+  if (!immediate) { easeHeroTurnTo(goal); return; }
+  window.cancelAnimationFrame(heroTurnMotion.raf);
+  heroTurnMotion.raf = 0;
+  heroTurnMotion.pos = goal;
+  heroTurnMotion.goal = goal;
+  showTurnPosition(goal);
 };
 
 const driftHero = (clientX, clientY) => {
+  if (heroModeSwitching()) return;
   const bounds = hero.getBoundingClientRect();
   const horizontalOffset = (clientX - bounds.left) / bounds.width - 0.5;
   const verticalOffset = (clientY - bounds.top) / bounds.height - 0.5;
@@ -598,7 +691,7 @@ const resetHeroDrift = () => {
 };
 
 const showHeroNeutral = () => {
-  const selectedMode = modeControl?.dataset.mode ?? "neutral";
+  const selectedMode = heroTurnMotion.rest ?? modeControl?.dataset.mode ?? "neutral";
   heroTurn = { direction: heroTurn.direction, index: 0 };
   showFrame(selectedMode === "neutral" ? characterSets.factual.neutral : characterSets[selectedMode].neutral);
 };
@@ -612,8 +705,7 @@ if (hero && heroCharacter && supportsMouse) {
 
   hero.addEventListener("pointerleave", (event) => {
     if (event.pointerType !== "mouse") return;
-    showHeroNeutral();
-    resetHeroDrift();
+    heroTurnHome();
   });
 }
 
@@ -622,7 +714,6 @@ if (hero && heroCharacter) {
   // Outer share of the hero, on each side, where releasing a drag switches mode.
   const switchZone = 0.12;
   let touch = null;
-  let glideFrame = 0;
   let suppressTapUntil = 0;
 
   // Phones: a fixed pill above the character, styled like the desktop cursor tag.
@@ -697,30 +788,8 @@ if (hero && heroCharacter) {
     if (modeControl) new MutationObserver(() => { syncModeHint(); placeModeHint(); }).observe(modeControl, { attributes: true, attributeFilter: ["data-mode"] });
   }
 
-  // Glide back to facing forward, one frame at a time.
-  const glideToNeutral = () => {
-    window.cancelAnimationFrame(glideFrame);
-    const startIndex = heroTurn.index;
-    const direction = heroTurn.direction;
-    if (!startIndex || reducedMotionPreference.matches) {
-      showHeroNeutral();
-      return;
-    }
-    const duration = 340;
-    const startTime = performance.now();
-    const step = (now) => {
-      const progress = Math.min(1, (now - startTime) / duration);
-      const eased = 1 - (1 - progress) ** 3;
-      const index = Math.round(startIndex * (1 - eased));
-      if (index === 0) {
-        showHeroNeutral();
-        return;
-      }
-      showTurn(direction, index);
-      glideFrame = window.requestAnimationFrame(step);
-    };
-    glideFrame = window.requestAnimationFrame(step);
-  };
+  // Glide back to facing forward.
+  const glideToNeutral = () => heroTurnHome();
 
   // Which switch zone (if any) a point is in; only neutral mode can switch.
   const zoneAt = (clientX) => {
@@ -745,10 +814,9 @@ if (hero && heroCharacter) {
       const dy = Math.abs(event.clientY - touch.y);
       if (dx < 8 || dx < dy) return;
       touch.dragging = true;
-      window.cancelAnimationFrame(glideFrame);
       try { hero.setPointerCapture(event.pointerId); } catch {}
     }
-    turnHeroTo(event.clientX);
+    turnHeroTo(event.clientX, { immediate: true });
     driftHero(event.clientX, event.clientY);
 
     const zone = zoneAt(event.clientX);
@@ -769,7 +837,6 @@ if (hero && heroCharacter) {
     setModeHint();
     // Released inside a switch zone: change mode (a cancelled gesture never does).
     if (zone && event.type === "pointerup" && !modeHandoffTimer && !modeTransitionTimer) {
-      window.cancelAnimationFrame(glideFrame);
       selectMode(zone === "left" ? "factual" : "creative");
       return;
     }
@@ -832,6 +899,7 @@ if (hero && cursorModeBubble && supportsMouse && !reducedMotionPreference.matche
     if (modeHandoffTimer || modeTransitionTimer) return;
 
     const nextMode = event.clientX < window.innerWidth / 2 ? "factual" : "creative";
+    heroTurnHome(nextMode);
     modeHandoffTimer = window.setTimeout(() => {
       modeHandoffTimer = 0;
       selectMode(nextMode);

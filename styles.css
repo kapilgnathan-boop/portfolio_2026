@@ -240,6 +240,15 @@ a:focus-visible {
 
 /* Mode-switch wipe (assets/hero-wipe): above the background and the "I like to move it"
    copy, below the character and the brands strip. */
+/* The old outfit fading out on top of the new one during a mode switch. */
+.hero-character-float > .hero-character {
+  grid-area: 1 / 1;
+}
+
+.hero-character--fading {
+  pointer-events: none;
+}
+
 .hero-wipe {
   position: absolute;
   z-index: 2;

@@ -111,7 +111,7 @@
     // `count` pillars spread across the full width with equal gaps, edges included
     // (gap is a share of one pillar's width). Pillars keep the file's height; their width
     // stretches to fit, which is safe because each pillar is plain gradient rectangles.
-    draw(ctx, width, height, progress, { columnShare = this.columnShare, count = 10, gap = 0.6 } = {}) {
+    draw(ctx, width, height, progress, { columnShare = this.columnShare, count = 10, gap = 0 } = {}) {
       const scaleY = height / this.anim.height;
       const colW = width / (count + (count + 1) * gap);
       const gapW = colW * gap;
@@ -142,7 +142,7 @@
       this.wipes = {};
       this.coverage = {};
       this.raf = 0;
-      this.factualOptions = { count: 10, gap: 0.6, eased: true };
+      this.factualOptions = { count: 10, gap: 0, eased: true };
       this.resize = this.resize.bind(this);
       new ResizeObserver(this.resize).observe(canvas);
       this.resize();
