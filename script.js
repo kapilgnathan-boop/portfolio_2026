@@ -424,6 +424,28 @@ const modeAssets = {
 let modeHandoffTimer = 0;
 let modeTransitionTimer = 0;
 
+// Mode-switch wipes (prototyped in lab/hero-wipe): Neutral → Creative plays the ribbon
+// pass-over, Neutral → Factual a wave of six pillars on the same easing curve, and going
+// back to Neutral plays the one you're leaving in reverse. The mode changes underneath at
+// the moment the wipe covers the most. Until the files load, the old fade is used.
+const heroWipeCanvas = document.querySelector(".hero-wipe");
+const heroWipe = heroWipeCanvas && window.HeroWipe ? new window.HeroWipe(heroWipeCanvas) : null;
+let heroWipeReady = false;
+const HERO_WIPE_SECONDS = 1;
+if (heroWipe) {
+  const loadHeroWipe = () => heroWipe.load({
+    creative: "assets/hero-wipe/normal-to-creative.lottie?v=1",
+    factual: "assets/hero-wipe/normal-to-factual.lottie?v=1",
+  }).then(() => {
+    heroWipeReady = true;
+    // Work out each wipe's swap moment now, so the first click starts at once.
+    heroWipe.peak("creative");
+    heroWipe.peak("factual");
+  }).catch(() => { heroWipeReady = false; });
+  if (document.readyState === "complete") loadHeroWipe();
+  else window.addEventListener("load", loadHeroWipe, { once: true });
+}
+
 const applyMode = (mode, assets) => {
   document.documentElement.dataset.mode = mode;
   modeControl.dataset.mode = mode;
@@ -456,6 +478,26 @@ const selectMode = (mode) => {
   if (!hero || document.documentElement.dataset.mode === mode || reducedMotionPreference.matches) {
     hero?.classList.remove("is-mode-fading");
     applyMode(mode, assets);
+    return;
+  }
+
+  const from = document.documentElement.dataset.mode;
+  const wipeName = mode === "neutral" ? from : mode;
+  heroWipe?.stop();
+  if (heroWipeReady && heroWipe.wipes[wipeName]) {
+    hero.classList.remove("is-mode-fading");
+    // Keeps other input (drag, cursor zones) waiting while the wipe plays.
+    modeTransitionTimer = window.setTimeout(() => { modeTransitionTimer = 0; }, HERO_WIPE_SECONDS * 1000 + 100);
+    heroWipe.play(wipeName, {
+      duration: HERO_WIPE_SECONDS,
+      reverse: mode === "neutral",
+      swapAt: heroWipe.peak(wipeName).at,
+      onSwap: () => applyMode(mode, assets),
+      onEnd: () => {
+        window.clearTimeout(modeTransitionTimer);
+        modeTransitionTimer = 0;
+      },
+    });
     return;
   }
 
@@ -2413,12 +2455,11 @@ if (projectPage) {
       const hint = createTextElement("p", "compare-view__hint", "");
       view.append(backdrop, stage, tools, hint);
 
-      // One magnifier at 2×, on whichever image the pointer (or finger) is over.
+      // Synced magnifiers at 2×: the same spot is enlarged on both images at once,
+      // wherever the pointer (or finger) is on either of them.
       const showLens = (point) => {
-        panes.forEach(({ frame, lens }, index) => {
-          const active = index === point.index;
-          lens.classList.toggle("is-active", active);
-          if (!active) return;
+        panes.forEach(({ frame, lens }) => {
+          lens.classList.add("is-active");
           const box = frame.getBoundingClientRect();
           const size = lens.offsetWidth || 160;
           const x = point.x * box.width;
@@ -2479,7 +2520,7 @@ if (projectPage) {
       });
 
       const isTouch = window.matchMedia("(hover: none)").matches;
-      hint.textContent = isTouch ? "Touch and drag on an image to magnify it" : "Point at an image to magnify it";
+      hint.textContent = isTouch ? "Touch and drag on an image to magnify the same spot on both" : "Point at an image to magnify the same spot on both";
       return { view, backdrop, panes, tools, hint, close };
     };
 
