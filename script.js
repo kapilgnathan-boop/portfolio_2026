@@ -425,13 +425,14 @@ let modeHandoffTimer = 0;
 let modeTransitionTimer = 0;
 
 // Mode-switch wipes (prototyped in lab/hero-wipe): Neutral → Creative plays the ribbon
-// pass-over, Neutral → Factual a wave of six pillars on the same easing curve, and going
+// pass-over (1s), Neutral → Factual a wave of ten pillars on the same easing curve (2s), and going
 // back to Neutral plays the one you're leaving in reverse. The mode changes underneath at
 // the moment the wipe covers the most. Until the files load, the old fade is used.
 const heroWipeCanvas = document.querySelector(".hero-wipe");
 const heroWipe = heroWipeCanvas && window.HeroWipe ? new window.HeroWipe(heroWipeCanvas) : null;
 let heroWipeReady = false;
-const HERO_WIPE_SECONDS = 1;
+// Factual's pillar wave plays at half speed; Creative's ribbons at the file's own 1s.
+const HERO_WIPE_SECONDS = { creative: 1, factual: 2 };
 if (heroWipe) {
   const loadHeroWipe = () => heroWipe.load({
     creative: "assets/hero-wipe/normal-to-creative.lottie?v=1",
@@ -487,9 +488,9 @@ const selectMode = (mode) => {
   if (heroWipeReady && heroWipe.wipes[wipeName]) {
     hero.classList.remove("is-mode-fading");
     // Keeps other input (drag, cursor zones) waiting while the wipe plays.
-    modeTransitionTimer = window.setTimeout(() => { modeTransitionTimer = 0; }, HERO_WIPE_SECONDS * 1000 + 100);
+    modeTransitionTimer = window.setTimeout(() => { modeTransitionTimer = 0; }, HERO_WIPE_SECONDS[wipeName] * 1000 + 100);
     heroWipe.play(wipeName, {
-      duration: HERO_WIPE_SECONDS,
+      duration: HERO_WIPE_SECONDS[wipeName],
       reverse: mode === "neutral",
       swapAt: heroWipe.peak(wipeName).at,
       onSwap: () => applyMode(mode, assets),
