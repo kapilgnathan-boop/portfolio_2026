@@ -1135,9 +1135,9 @@ const localDraftProjects = [
     color: "#f1eee8",
     displayLines: ["DINE IN", "TAKE AWAY"],
     backdrop: {
-      src: "assets/showcase/hongs-kitchen/card-cover.jpg?v=4",
-      width: 1641,
-      height: 1509,
+      src: "assets/showcase/hongs-kitchen/card-cover.jpg?v=5",
+      width: 1737,
+      height: 1542,
     },
   },
   {
@@ -1149,9 +1149,9 @@ const localDraftProjects = [
     year: "2023",
     color: "#f7f7f7",
     backdrop: {
-      src: "assets/showcase/dominos-address-fix/card-cover.jpg",
-      width: 2400,
-      height: 1800,
+      src: "assets/showcase/dominos-address-fix/card-cover.jpg?v=2",
+      width: 1001,
+      height: 795,
     },
   },
   {
@@ -1271,9 +1271,9 @@ const showcasePreviews = [
     color: "#f1eee8",
     displayLines: ["DINE IN", "TAKE AWAY"],
     backdrop: {
-      src: "assets/showcase/hongs-kitchen/card-cover.jpg?v=4",
-      width: 1641,
-      height: 1509,
+      src: "assets/showcase/hongs-kitchen/card-cover.jpg?v=5",
+      width: 1737,
+      height: 1542,
     },
   },
   {
@@ -1285,9 +1285,9 @@ const showcasePreviews = [
     year: "2023",
     color: "#f7f7f7",
     backdrop: {
-      src: "assets/showcase/dominos-address-fix/card-cover.jpg",
-      width: 2400,
-      height: 1800,
+      src: "assets/showcase/dominos-address-fix/card-cover.jpg?v=2",
+      width: 1001,
+      height: 795,
     },
   },
 ];
