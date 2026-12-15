@@ -1149,7 +1149,7 @@ const localDraftProjects = [
     year: "2023",
     color: "#f7f7f7",
     backdrop: {
-      src: "assets/showcase/dominos-address-fix/card-cover.jpg?v=2",
+      src: "assets/showcase/dominos-address-fix/card-cover.jpg?v=3",
       width: 1001,
       height: 795,
     },
@@ -1285,7 +1285,7 @@ const showcasePreviews = [
     year: "2023",
     color: "#f7f7f7",
     backdrop: {
-      src: "assets/showcase/dominos-address-fix/card-cover.jpg?v=2",
+      src: "assets/showcase/dominos-address-fix/card-cover.jpg?v=3",
       width: 1001,
       height: 795,
     },
