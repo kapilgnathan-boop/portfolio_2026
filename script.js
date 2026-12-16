@@ -1114,6 +1114,20 @@ const localDraftProjects = [
     },
   },
   {
+    slug: "ai-design-tooling",
+    title: "Cursor Configurator",
+    displayTitle: "YOUR WALLPAPER, YOUR CURSOR",
+    displayLines: ["YOUR", "WALLPAPER,", "YOUR CURSOR"],
+    category: "Design Technology",
+    year: "2025 — 2026",
+    color: "#f0efeb",
+    backdrop: {
+      src: "assets/showcase/ai-cursor-creator/card-cover.jpg?v=2",
+      width: 1737,
+      height: 1542,
+    },
+  },
+  {
     slug: "microsoft-family",
     title: "Microsoft Family",
     displayTitle: "ONE FAMILY, EVERY SCREEN",
@@ -1187,20 +1201,6 @@ const localDraftProjects = [
       src: "assets/showcase/family-reporting/card-cover.jpg",
       width: 2400,
       height: 1744,
-    },
-  },
-  {
-    slug: "ai-design-tooling",
-    title: "Cursor Configurator",
-    displayTitle: "YOUR WALLPAPER, YOUR CURSOR",
-    displayLines: ["YOUR", "WALLPAPER,", "YOUR CURSOR"],
-    category: "Design Technology",
-    year: "2025 — 2026",
-    color: "#f0efeb",
-    backdrop: {
-      src: "assets/showcase/ai-cursor-creator/card-cover.jpg?v=2",
-      width: 1737,
-      height: 1542,
     },
   },
 ];
