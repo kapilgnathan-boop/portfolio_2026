@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Interactive prototype: turn a wallpaper into a matching Windows cursor set." />
+    <title>Cursor Configurator prototype | Kapil Gopinathan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css?v=showcase-122" />
+    <link rel="stylesheet" href="prototype.css?v=2" />
+  </head>
+  <body class="project-page cc-page">
+    <header class="site-header">
+      <a class="wordmark" href="../../index.html#top" data-label="KG" aria-label="Kapil Gopinathan portfolio home">KG</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="../../work.html" data-label="Work">Work</a>
+        <a href="../../case-studies.html" aria-current="page" data-label="Case studies">Case studies</a>
+        <a href="../../index.html#about" data-label="About">About</a>
+        <a href="../../index.html#blog" data-label="Blog">Blog</a>
+        <a href="../../index.html#contact" data-label="Contact">Contact</a>
+      </nav>
+      <a class="booking-link" href="../../index.html#contact">
+        <span data-label="BOOK A CALL">BOOK A CALL</span>
+        <span class="booking-arrow" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.7" /></svg>
+        </span>
+      </a>
+    </header>
+
+    <!-- Password screen: same password and session unlock as the case studies -->
+    <main class="case-lock" data-case-lock hidden>
+      <div class="case-lock__inner">
+        <p class="section-label case-lock__label">
+          <svg class="case-lock__key" viewBox="0 0 20 20" aria-hidden="true"><circle cx="6.5" cy="10" r="3.5" /><path d="M10 10h8M15 10v3M17.5 10v2" /></svg>
+          LOCKED PROTOTYPE
+        </p>
+        <h1 class="case-lock__title">Cursor Configurator</h1>
+        <p class="case-lock__text">This interactive prototype isn’t public yet. Enter the case-study password to try it.</p>
+        <form class="case-lock__form" data-case-lock-form novalidate>
+          <label class="case-lock__field-label" for="case-lock-password">Password</label>
+          <div class="case-lock__row">
+            <input class="case-lock__input" id="case-lock-password" name="password" type="password" autocomplete="current-password" required aria-describedby="case-lock-error" />
+            <button class="case-lock__submit" type="submit">
+              UNLOCK
+              <svg class="case-lock__key" viewBox="0 0 20 20" aria-hidden="true"><circle cx="6.5" cy="10" r="3.5" /><path d="M10 10h8M15 10v3M17.5 10v2" /></svg>
+            </button>
+          </div>
+          <p class="case-lock__error" id="case-lock-error" data-case-lock-error aria-live="polite"></p>
+        </form>
+        <p class="case-lock__help">Don’t have the password? <a href="../../index.html#contact">Get in touch</a> and I’ll share it.</p>
+        <a class="case-lock__back" data-cc-back href="../../project.html?preview=ai-design-tooling"><span aria-hidden="true">←</span> <span data-cc-back-label>BACK TO THE CASE STUDY</span></a>
+      </div>
+    </main>
+
+    <main class="cc" id="cc" hidden>
+      <section class="cc-intro">
+        <a class="cc-back" data-cc-back href="../../project.html?preview=ai-design-tooling"><span aria-hidden="true">←</span> <span data-cc-back-label>BACK TO THE CASE STUDY</span></a>
+        <p class="section-label">INTERACTIVE PROTOTYPE</p>
+        <h1 class="cc-title">Your wallpaper, your cursor</h1>
+        <p class="cc-lede">Pick a wallpaper. The prototype finds its accent colours, recolours a full Windows cursor set and lets you try it before you take it home. Everything runs in your browser; your photo never leaves your device.</p>
+      </section>
+
+      <p class="cc-touch-note" id="ccTouchNote" hidden>You’re on a touch screen, so there’s no mouse pointer to swap. You can still recolour and download the set; the live previews need a mouse.</p>
+
+      <div class="cc-tool">
+        <aside class="cc-panel" aria-label="Settings">
+          <section class="cc-step">
+            <h2 class="cc-step__title"><span>01</span> Wallpaper</h2>
+            <div class="cc-walls" id="ccWalls" role="radiogroup" aria-label="Wallpaper"></div>
+            <label class="cc-upload">
+              <input type="file" id="ccUpload" accept="image/*" />
+              Use your own photo <span aria-hidden="true">↑</span>
+            </label>
+          </section>
+
+          <section class="cc-step">
+            <h2 class="cc-step__title"><span>02</span> Colours</h2>
+            <p class="cc-small">Found in the wallpaper. Pick one, then the part it should colour.</p>
+            <div class="cc-chips" id="ccChips" aria-label="Colours found in the wallpaper"></div>
+            <div class="cc-zones">
+              <label class="cc-zone" data-zone="light"><input type="color" id="zone-light" /><span>Fill</span><code></code></label>
+              <label class="cc-zone" data-zone="mid"><input type="color" id="zone-mid" /><span>Accent</span><code></code></label>
+              <label class="cc-zone" data-zone="dark"><input type="color" id="zone-dark" /><span>Outline</span><code></code></label>
+            </div>
+            <div class="cc-seg" role="group" aria-label="Outline">
+              <button type="button" id="outlineBlack" aria-pressed="true">Dark outline</button>
+              <button type="button" id="outlineWhite" aria-pressed="false">Light outline</button>
+            </div>
+            <label class="cc-check"><input type="checkbox" id="translucent" /> Slightly see-through</label>
+            <p class="cc-small" id="contrastNote" aria-live="polite"></p>
+          </section>
+
+          <section class="cc-step">
+            <h2 class="cc-step__title"><span>03</span> Get the set</h2>
+            <label class="cc-field-label" for="schemeName">Name your set</label>
+            <input class="cc-input" type="text" id="schemeName" value="MyCursors" spellcheck="false" maxlength="40" />
+            <div class="cc-actions">
+              <button type="button" class="cc-btn cc-btn--primary" id="exportBtn">
+                <svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M7.5 1v9M4 7l3.5 3.5L11 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 11v2a1 1 0 001 1h11a1 1 0 001-1v-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                DOWNLOAD SET
+              </button>
+              <button type="button" class="cc-btn" id="applyBtn">
+                <svg viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2 7.5A5.5 5.5 0 1013 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M10 4l3 3.5L10 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                APPLY TO WINDOWS
+              </button>
+            </div>
+            <p class="cc-small">The download is a .zip of 16 Windows cursors (.cur and animated .ani, 32–128 px) with an installer. On Windows: unzip, right-click <code>install.inf</code> → Install. <em>Apply to Windows</em> shows what the desktop app does; in a browser it’s a demo.</p>
+          </section>
+        </aside>
+
+        <section class="cc-stage" aria-label="Preview">
+          <div class="cc-tabs" role="tablist">
+            <button type="button" class="cc-tab" role="tab" id="tab-cursors" data-tab="cursors" aria-selected="true" aria-controls="pane-cursors">Cursors</button>
+            <button type="button" class="cc-tab" role="tab" id="tab-desktop" data-tab="desktop" aria-selected="false" aria-controls="pane-desktop" tabindex="-1">Desktop preview</button>
+            <button type="button" class="cc-tab" role="tab" id="tab-live" data-tab="live" aria-selected="false" aria-controls="pane-live" tabindex="-1">Live preview</button>
+            <span class="cc-tabs__end" data-for="cursors">
+              <label class="cc-check cc-check--inline"><input type="checkbox" id="showHotspots" /> Show click points</label>
+            </span>
+          </div>
+
+          <!-- Cursors -->
+          <div class="cc-pane" id="pane-cursors" role="tabpanel" aria-labelledby="tab-cursors">
+            <div class="cc-grid" id="grid"></div>
+            <p class="cc-small">Hover a tile to use that cursor for real. Click it to preview it in the other tabs.</p>
+          </div>
+
+          <!-- Desktop preview -->
+          <div class="cc-pane" id="pane-desktop" role="tabpanel" aria-labelledby="tab-desktop" hidden>
+            <div class="dp-hero">
+              <p class="cc-label" id="dpHeroLabel">Arrow — Normal select</p>
+              <div class="dp-hero-cards">
+                <div class="dp-hero-card dark"><span class="dp-tag">Dark theme</span><canvas id="dpHeroDark"></canvas></div>
+                <div class="dp-hero-card light"><span class="dp-tag">Light theme</span><canvas id="dpHeroLight"></canvas></div>
+              </div>
+            </div>
+            <p class="cc-label">Cursor states</p>
+            <div class="dp-state-row" id="dpStateRow"></div>
+            <div class="dp-scene-header">
+              <p class="cc-label">Desktop scene · move your mouse over it</p>
+              <div class="cc-seg cc-seg--small" role="group" aria-label="Scene theme">
+                <button type="button" data-scene="dark" aria-pressed="true">Dark</button>
+                <button type="button" data-scene="light" aria-pressed="false">Light</button>
+              </div>
+            </div>
+            <div class="dp-stage dark" id="dpStage">
+              <div class="dp-window">
+                <div class="dp-win-resize dp-win-nw" data-cursor="SizeNWSE"></div>
+                <div class="dp-win-resize dp-win-ne" data-cursor="SizeNESW"></div>
+                <div class="dp-win-resize dp-win-sw" data-cursor="SizeNESW"></div>
+                <div class="dp-win-resize dp-win-se" data-cursor="SizeNWSE"></div>
+                <div class="dp-win-resize dp-win-n" data-cursor="SizeNS"></div>
+                <div class="dp-win-resize dp-win-s" data-cursor="SizeNS"></div>
+                <div class="dp-win-resize dp-win-w" data-cursor="SizeWE"></div>
+                <div class="dp-win-resize dp-win-e" data-cursor="SizeWE"></div>
+                <div class="dp-titlebar" data-cursor="SizeAll">
+                  <span class="dp-app-ico" aria-hidden="true">📝</span>
+                  <div class="dp-window-title">Notes.txt – Notepad</div>
+                  <div class="dp-window-controls" data-cursor="Arrow"><span>─</span><span>□</span><span>✕</span></div>
+                </div>
+                <div class="dp-menu-bar" data-cursor="Arrow"><span>File</span><span>Edit</span><span>View</span><span data-cursor="Help">Help ?</span></div>
+                <div class="dp-content" data-cursor="IBeam">
+                  <p class="dp-text-line">The cursor is on screen every second, so it should <span class="dp-text-sel">fit the look</span> you chose.</p>
+                  <p class="dp-text-line">Point at things to see each cursor: <span class="dp-link" data-cursor="Hand">open a link →</span></p>
+                  <p class="dp-text-line">Tools: <span class="dp-chip" data-cursor="NWPen">✎ Pen</span> <span class="dp-chip" data-cursor="Crosshair">✛ Select region</span> <span class="dp-chip" data-cursor="Pin">📍 Drop pin</span></p>
+                  <div class="dp-button-row">
+                    <span class="dp-btn" data-cursor="Arrow">OK</span>
+                    <span class="dp-btn outline is-disabled" data-cursor="No">Save (read-only)</span>
+                    <span class="dp-btn outline" data-cursor="AppStarting">Open recent…</span>
+                    <span class="dp-btn outline" data-cursor="Wait">Sync ⟳</span>
+                  </div>
+                  <span class="dp-drag" data-cursor="SizeAll">⠿ Drag me</span>
+                </div>
+              </div>
+              <div class="dp-taskbar" data-cursor="Arrow">
+                <span class="dp-taskbar-ico">⊞</span><span class="dp-taskbar-ico active">📝</span><span class="dp-taskbar-ico">🌐</span><span class="dp-taskbar-ico" data-cursor="UpArrow">⬆</span>
+                <span class="dp-taskbar-clock">12:34</span>
+              </div>
+              <canvas class="dp-cursor-canvas" id="dpCursorCanvas" hidden></canvas>
+              <span class="dp-readout" id="dpReadout" aria-live="polite">Arrow</span>
+            </div>
+          </div>
+
+          <!-- Live preview -->
+          <div class="cc-pane" id="pane-live" role="tabpanel" aria-labelledby="tab-live" hidden>
+            <p class="cc-small">Your real mouse pointer becomes the chosen cursor over the wallpaper, at its true size.</p>
+            <div class="live-picker" id="livePicker" role="radiogroup" aria-label="Cursor to try"></div>
+            <div class="live-stage" id="liveStage"><span class="live-hint" id="liveHint">Move your mouse here</span></div>
+          </div>
+          <p class="cc-status" id="status" role="status"></p>
+        </section>
+      </div>
+    </main>
+
+    <dialog class="cc-dialog" id="applyDialog" aria-labelledby="applyTitle">
+      <p class="section-label">DEMO</p>
+      <h2 id="applyTitle">Apply to Windows</h2>
+      <p class="cc-small">A browser can’t change Windows settings, so this shows the steps the desktop app runs.</p>
+      <ol class="apply-steps" id="applySteps"></ol>
+      <p class="apply-result" id="applyResult" aria-live="polite"></p>
+      <form method="dialog"><button class="cc-btn cc-btn--primary" id="applyClose">CLOSE</button></form>
+    </dialog>
+
+    <script src="engine/cursor-engine.js?v=1" defer></script>
+    <script src="engine/palette.js?v=1" defer></script>
+    <script src="engine/zip.js?v=1" defer></script>
+    <script src="prototype.js?v=3" defer></script>
+  </body>
+</html>

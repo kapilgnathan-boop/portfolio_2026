@@ -27,6 +27,7 @@ window.portfolioShowcase["ai-cursor-creator"] = {
   year: "2025 — 2026",
   area: { label: "WINDOWS PERSONALIZATION / ", value: "Desktop tool" },
   category: "Design Technology",
+  prototype: { label: "TRY THE PROTOTYPE", href: "prototypes/cursor-configurator/" },
   intro:
     "A desktop tool that turns any photo into a matching Windows cursor set: it picks accent colours from the image, recolours a full cursor pack, previews it on a desktop and applies it in one click. I built it with AI-assisted coding as part of my AI tooling experiments.",
   gallery: [

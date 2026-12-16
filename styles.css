@@ -1321,6 +1321,11 @@ footer[id] {
   object-fit: cover;
 }
 
+.flagship-artwork__image--natural {
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
 .flagship-artwork--diagram {
   width: min(1200px, calc(100% - 48px));
 }
@@ -3687,6 +3692,83 @@ a.blog-status:hover,
   margin: 0 auto 72px;
   border-top: 1px solid var(--line);
   padding-top: 28px;
+}
+
+.flagship-prototype {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  width: min(1000px, calc(100% - 48px));
+  margin: -24px auto 72px;
+  padding: 28px 32px;
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.flagship-prototype--in-chapter {
+  width: min(900px, calc(100% - 48px));
+  margin: 0 auto 40px;
+}
+
+.flagship-prototype .section-label {
+  margin: 0 0 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.flagship-prototype__title {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.flagship-prototype__text {
+  max-width: 560px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.flagship-prototype__link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 24px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.075em;
+  text-decoration: none;
+}
+
+.flagship-prototype__link:hover {
+  background: #ececec;
+}
+
+.flagship-prototype__link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.flagship-prototype__arrow {
+  transition: transform 180ms ease;
+}
+
+.flagship-prototype__link:hover .flagship-prototype__arrow {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 720px) {
+  .flagship-prototype {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+  }
 }
 
 .flagship-glance__title {
@@ -6806,6 +6888,11 @@ body[class] .site-header {
 /* Coming-soon previews: Next project sits alone, on the right. */
 .sc-actions--next-only {
   justify-content: flex-end;
+}
+
+/* With a prototype button, it sits on the left and Next project on the right. */
+.sc-actions--next-only:has(.sc-cta--prototype) {
+  justify-content: space-between;
 }
 
 /* Gallery thumbnails: rounded like the preview window, with a little

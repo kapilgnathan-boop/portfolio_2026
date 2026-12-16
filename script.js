@@ -1089,10 +1089,10 @@ const createDraftCard = (project, href = `project.html?preview=${encodeURICompon
 };
 
 // These case studies are open to everyone: no password screen, and their cards keep "VIEW CASE STUDY ↗".
-const OPEN_CASE_STUDIES = new Set(["windows-ai-personalization", "hongs-kitchen-dine-in-takeaway", "dominos-address-fix"]);
+const OPEN_CASE_STUDIES = new Set(["windows-ai-personalization", "hongs-kitchen-dine-in-takeaway", "dominos-address-fix", "ai-design-tooling"]);
 // Case studies still being written: listed and reachable only on localhost, so they
 // can be edited there. Remove a slug once its case study is finished to publish it.
-const IN_PROGRESS_CASE_STUDIES = new Set(["microsoft-family", "windows-motion", "family-reporting", "ai-design-tooling"]);
+const IN_PROGRESS_CASE_STUDIES = new Set(["microsoft-family", "windows-motion", "family-reporting"]);
 const isCaseStudyPublished = (slug) => isLocalMachine || !IN_PROGRESS_CASE_STUDIES.has(slug);
 // showcase.js uses this to hide the "full case study" button for unfinished ones.
 // It follows the live rule even on localhost, so previews never link to a draft.
@@ -1198,9 +1198,9 @@ const localDraftProjects = [
     year: "2025 — 2026",
     color: "#f0efeb",
     backdrop: {
-      src: "assets/showcase/ai-cursor-creator/card-cover.jpg",
-      width: 2400,
-      height: 1875,
+      src: "assets/showcase/ai-cursor-creator/card-cover.jpg?v=2",
+      width: 1737,
+      height: 1542,
     },
   },
 ];
@@ -1243,9 +1243,9 @@ const showcasePreviews = [
     year: "2025 — 2026",
     color: "#f0efeb",
     backdrop: {
-      src: "assets/showcase/ai-cursor-creator/card-cover.jpg",
-      width: 2400,
-      height: 1875,
+      src: "assets/showcase/ai-cursor-creator/card-cover.jpg?v=2",
+      width: 1737,
+      height: 1542,
     },
   },
   {
@@ -2006,12 +2006,12 @@ if (projectPage) {
   }
   const previewDataSources = {
     "dominos-address-fix": "assets/portfolio-migration/projects/dominos-address-fix/case-study-data.js",
-    "hongs-kitchen-dine-in-takeaway": "assets/hk-migration/projects/hongs-kitchen-dine-in-takeaway/case-study-data.js?v=19",
+    "hongs-kitchen-dine-in-takeaway": "assets/hk-migration/projects/hongs-kitchen-dine-in-takeaway/case-study-data.js?v=20",
     "windows-ai-personalization": "assets/case-studies/06-windows-ai-personalization/case-study-data.js?v=25",
     "microsoft-family": "assets/case-studies/01-family-mobile-rearchitecture/case-study-data.js",
     "family-reporting": "assets/case-studies/03-family-reporting-mailers/case-study-data.js",
     "windows-motion": "assets/case-studies/08-windows-oobe-hello-motion/case-study-data.js",
-    "ai-design-tooling": "assets/case-studies/12-ai-design-tooling/case-study-data.js?v=5",
+    "ai-design-tooling": "assets/case-studies/12-ai-design-tooling/case-study-data.js?v=11",
   };
   const title = projectPage.querySelector("[data-project-title]");
   const category = projectPage.querySelector("[data-project-category]");
@@ -3206,11 +3206,11 @@ if (projectPage) {
       controls.className = "flagship-carousel__controls";
       const previous = createTextElement("button", "flagship-carousel__button", "←");
       previous.type = "button";
-      previous.setAttribute("aria-label", "Previous research image");
+      previous.setAttribute("aria-label", `Previous ${asset.slideLabel ?? "research image"}`);
       const status = createTextElement("span", "flagship-carousel__status", `01 / ${String(asset.slides.length).padStart(2, "0")}`);
       const next = createTextElement("button", "flagship-carousel__button", "→");
       next.type = "button";
-      next.setAttribute("aria-label", "Next research image");
+      next.setAttribute("aria-label", `Next ${asset.slideLabel ?? "research image"}`);
       controls.append(previous, status, next);
 
       let currentSlide = 0;
@@ -3317,7 +3317,8 @@ if (projectPage) {
         });
     } else if (asset.src) {
       const image = document.createElement("img");
-      image.className = "flagship-artwork__image";
+      // fit: "natural" shows the whole image at its own proportions instead of a 16:9 crop.
+      image.className = asset.fit === "natural" ? "flagship-artwork__image flagship-artwork__image--natural" : "flagship-artwork__image";
       image.src = asset.src;
       image.alt = asset.alt || asset.title;
       image.width = asset.width ?? 2880;
@@ -3477,6 +3478,25 @@ if (projectPage) {
     return block;
   };
 
+  // "Try the prototype" card: links a case study to its interactive prototype.
+  const renderPrototypeLink = (prototype) => {
+    const block = document.createElement("section");
+    block.className = "flagship-prototype";
+    block.setAttribute("aria-labelledby", "flagship-prototype-title");
+    const copy = document.createElement("div");
+    copy.append(createTextElement("p", "section-label", prototype.label ?? "INTERACTIVE PROTOTYPE"));
+    const heading = createTextElement("h2", "flagship-prototype__title", prototype.title);
+    heading.id = "flagship-prototype-title";
+    copy.append(heading, createTextElement("p", "flagship-prototype__text", prototype.text));
+    const link = createTextElement("a", "flagship-prototype__link", `${prototype.cta ?? "TRY THE PROTOTYPE"} `);
+    link.href = prototype.href;
+    const arrow = createTextElement("span", "flagship-prototype__arrow", "↗");
+    arrow.setAttribute("aria-hidden", "true");
+    link.append(arrow);
+    block.append(copy, link);
+    return block;
+  };
+
   const setupChapterNav = (navigation, content) => {
     const header = document.querySelector(".site-header");
     const links = [...navigation.querySelectorAll("a")];
@@ -3549,6 +3569,11 @@ if (projectPage) {
     if (caseStudy.atAGlance?.items?.length) {
       content.append(renderAtAGlance(caseStudy.atAGlance));
     }
+    // The prototype card goes after "At a glance", or inside a chapter when
+    // prototype.chapter names one (placed after that chapter's paragraphs).
+    if (caseStudy.prototype?.href && !caseStudy.prototype.chapter) {
+      content.append(renderPrototypeLink(caseStudy.prototype));
+    }
     const navigation = document.createElement("nav");
     navigation.className = "flagship-chapter-nav";
     navigation.setAttribute("aria-label", "Case study chapters");
@@ -3591,6 +3616,11 @@ if (projectPage) {
       (chapter.paragraphs ?? []).forEach((paragraph) => {
         section.append(createTextElement("p", "flagship-chapter__paragraph", paragraph));
       });
+      if (caseStudy.prototype?.href && caseStudy.prototype.chapter === chapter.id) {
+        const card = renderPrototypeLink(caseStudy.prototype);
+        card.classList.add("flagship-prototype--in-chapter");
+        section.append(card);
+      }
 
       // Optional sub-sections: a heading with paragraphs and/or a bulleted list.
       (chapter.blocks ?? []).forEach((block) => {
@@ -3762,6 +3792,9 @@ if (projectPage) {
           rows: caseStudy.tradeoffs.rows,
         }));
       }
+
+      // Optional images or films at the very end of the chapter (chapter.closingAssets).
+      appendAssetPlaceholders(section, chapter.closingAssets);
 
       if (chapter.outcomes) {
         const outcomes = document.createElement("section");

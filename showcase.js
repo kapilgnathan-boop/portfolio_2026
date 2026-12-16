@@ -10,7 +10,7 @@
     "microsoft-family": "assets/showcase/microsoft-family.js?v=showcase-9",
     "family-reporting": "assets/showcase/family-reporting.js?v=showcase-7",
     "dominos-address-fix": "assets/showcase/dominos-address-fix.js?v=showcase-6",
-    "ai-cursor-creator": "assets/showcase/ai-cursor-creator.js?v=showcase-10",
+    "ai-cursor-creator": "assets/showcase/ai-cursor-creator.js?v=showcase-11",
   };
 
   // "Next project" follows the Work page order and wraps round to the first.
@@ -163,6 +163,15 @@
       if (card) card.append(cta);
     } else {
       access.hidden = false;
+    }
+
+    // Interactive prototype, when a project has one (password protected on its own page).
+    if (data.prototype?.href) {
+      const tryIt = el("a", "sc-cta sc-cta--prototype", `${data.prototype.label || "TRY THE PROTOTYPE"} `);
+      tryIt.href = data.prototype.href;
+      tryIt.append(el("span", "sc-cta__arrow", "↗"));
+      tryIt.lastChild.setAttribute("aria-hidden", "true");
+      root.querySelector(".sc-actions").prepend(tryIt);
     }
 
     const next = root.querySelector("[data-sc-next-project]");

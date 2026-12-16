@@ -70,6 +70,13 @@ window.portfolioCaseStudies["ai-design-tooling"] = {
       value: "Landscape research, direction brief, flow design, AI-assisted prototyping, reflection",
     },
   ],
+  prototype: {
+    title: "Try it: your wallpaper, your cursor",
+    text: "A browser version of the desktop tool. Pick a wallpaper, recolour the full cursor set, try it on a desktop scene and download it for Windows.",
+    cta: "TRY THE PROTOTYPE",
+    href: "prototypes/cursor-configurator/",
+    chapter: "outcomes",
+  },
   atAGlance: {
     title: "At a glance",
     items: [
@@ -176,6 +183,7 @@ window.portfolioCaseStudies["ai-design-tooling"] = {
           src: "assets/showcase/ai-cursor-creator/gallery-02.jpg",
           width: 2000,
           height: 1298,
+          fit: "natural",
         },
       ],
     },
@@ -222,6 +230,7 @@ window.portfolioCaseStudies["ai-design-tooling"] = {
           src: "assets/showcase/ai-cursor-creator/gallery-05.jpg",
           width: 2000,
           height: 1298,
+          fit: "natural",
         },
       ],
     },
@@ -269,8 +278,20 @@ window.portfolioCaseStudies["ai-design-tooling"] = {
       leadAssets: [
         {
           id: "overview-image",
-          title: "Overview image",
-          description: "Image to come.",
+          title: "Where it started",
+          description: "Where it started: the ingredients of a personal look, scattered cursor settings, and the questions that followed.",
+          width: 2400,
+          height: 1350,
+          // Same stacked slideshow as the Windows case study ("Background settings, step by step").
+          // BEFORE PUBLISHING: the third slide shows Spider-Man and Bumblebee artwork (third-party characters).
+          loop: {
+            interval: 5000,
+            frames: [
+              { src: "assets/case-studies/12-ai-design-tooling/images/overview-ingredients.jpg", label: "OVERVIEW", alt: "Ingredients of a personal look: wallpaper, icons, cursors, accent colours, layouts and panels, surfaces and sound." },
+              { src: "assets/case-studies/12-ai-design-tooling/images/overview-fragmented.jpg", label: "OVERVIEW", alt: "Cursor settings split across four places in Windows: Personalization, Accessibility, Bluetooth and devices, and the legacy Mouse properties dialog." },
+              { src: "assets/case-studies/12-ai-design-tooling/images/overview-questions.jpg", label: "OVERVIEW", alt: "Four questions: can a cursor have more than one colour, what about a cursor can be customised, can AI generate cursors, and how do you match a cursor to a theme." },
+            ],
+          },
         },
       ],
       blocks: [
@@ -320,7 +341,7 @@ window.portfolioCaseStudies["ai-design-tooling"] = {
           points: [
             "A review of every cursor setting in Windows 11 and what it really changes.",
             "A look at how people get more today: third-party packs, installed by hand.",
-            "Feedback from the sprint team; no formal user or adoption study.",
+            "High downloads and adoption of third-party cursor sources such as RW Designer, Custom Cursor and Rainmeter.",
           ],
         },
         {

@@ -523,6 +523,19 @@ window.portfolioCaseStudies["hongs-kitchen-dine-in-takeaway"] = {
         "These considerations describe the operational questions the concept must account for; they are not claims about historical engineering decisions.",
       ],
       tradeoffs: true,
+      closingAssets: [
+        {
+          id: "app-film",
+          title: "App walkthrough",
+          description: "App walkthrough: browsing the menu and ordering in the Hong’s Kitchen app.",
+          tag: "WALKTHROUGH",
+          video: "assets/hk-migration/projects/hongs-kitchen-dine-in-takeaway/assets/app-film.mp4?v=1",
+          poster: "assets/hk-migration/projects/hongs-kitchen-dine-in-takeaway/assets/app-film-poster.jpg?v=1",
+          videoLabel: "App walkthrough: browsing the menu and ordering in the Hong’s Kitchen app.",
+          width: 1280,
+          height: 720,
+        },
+      ],
     },
     {
       id: "impact",
