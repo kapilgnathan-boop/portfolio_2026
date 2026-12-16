@@ -4454,7 +4454,16 @@ a.blog-status:hover,
 .project-detail-artwork.project-detail-artwork--video {
   width: min(1200px, calc(100% - 6.8vw));
   aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 16px;
   background: #000000;
+  isolation: isolate;
+}
+
+@media (max-width: 760px) {
+  .project-detail-artwork.project-detail-artwork--video {
+    border-radius: 12px;
+  }
 }
 
 .hero-video {
@@ -5303,8 +5312,17 @@ a.blog-status:hover,
 .flagship-video {
   position: relative;
   overflow: hidden;
-  border-radius: 4px;
+  /* Same rounding as the slideshow and before/after cards. */
+  border-radius: 16px;
   background: #000000;
+  /* Keeps the video clipped to the rounded corners while it plays. */
+  isolation: isolate;
+}
+
+@media (max-width: 760px) {
+  .flagship-video {
+    border-radius: 12px;
+  }
 }
 
 .flagship-video__tag {
